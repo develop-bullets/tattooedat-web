@@ -357,6 +357,8 @@ fieldset.field > legend { padding: 0; margin-bottom: 8px; }
   background: linear-gradient(var(--color-bg-deep), var(--color-bg-deep)) padding-box, var(--grad-line) border-box;
   color: var(--color-text-primary);
 }
+// 타투드앳 아이콘 (Figma 로고와 같은 티켓 모양)
+.join-done__badge img { display: block; width: auto; height: 36px; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)); }
 .join-done__eyebrow { line-height: normal; }
 .join-done__title { font-size: 30px; line-height: 1.35; font-weight: 700; letter-spacing: -0.6px; outline: none; }
 .join-done__en { font-size: 14px; line-height: normal; color: var(--color-text-secondary); }
