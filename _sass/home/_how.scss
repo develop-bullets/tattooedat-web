@@ -9,6 +9,8 @@
 .how__head { gap: 12px; }
 .how .eyebrow { line-height: normal; }
 .how .title-lg { font-size: 24px; line-height: 1.4; letter-spacing: -0.02em; }
+// 제목 바로 아래 한 줄 설명 (다른 섹션의 제목 아래 설명과 같은 글자)
+.how__lead { margin-top: -4px; }
 
 .steps { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
 .step {
@@ -57,7 +59,6 @@
 
 .how__cta { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 12px; }
 .how__cta .btn { min-height: 52px; height: 52px; white-space: pre; }
-.how__cta p { font-size: 13px; line-height: normal; color: var(--color-text-secondary); text-align: left; }
 
 // 태블릿 768–1023: 모바일 배치, 글자만 조금 큽니다.
 @media (min-width: 768px) {
@@ -67,7 +68,6 @@
   .step p { font-size: 14px; }
   .how__cta { align-items: flex-start; }
   .how__cta .btn { width: 360px; max-width: 100%; }
-  .how__cta p { font-size: 14px; }
 }
 
 // 데스크톱 1024+
