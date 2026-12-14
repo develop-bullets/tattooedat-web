@@ -73,6 +73,42 @@
   transform: translate(-50%, -50%);
   background: var(--glow);
 }
+// ── 은은한 빛 (시그니처 색이 옅게 번지는 원) ──────────────────────
+// 빛이 없던 섹션에 하나씩, 좌우 번갈아(가운데 가로 8% 또는 92%). 반지름 = 화면 폭 × 0.42 (280~620px).
+// 섹션 폭 안에서만 그려 가로 스크롤이 생기지 않고, 위아래로는 이웃 섹션까지 부드럽게 번집니다.
+:root { --spot-r: clamp(280px, 42vw, 620px); }
+@function spot($x, $y) {
+  @return radial-gradient(circle var(--spot-r) at #{$x} #{$y}, rgba(240, 169, 142, 0.12) 0%, rgba(214, 199, 178, 0.054) 40%, rgba(184, 196, 191, 0.014) 75%, rgba(184, 196, 191, 0) 100%);
+}
+.spot { position: relative; isolation: isolate; }
+.spot::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: var(--spot-y, 50%);
+  height: calc(var(--spot-r) * 2);
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: spot(8%, 50%);
+}
+.spot--r::after { background: spot(92%, 50%); }
+// 데스크톱에서 이미 큰 빛이 있는 섹션(미리보기, 고객께)은 은은한 빛을 빼서 겹치지 않게
+@media (min-width: 1024px) { .preview.spot::after, .clients.spot::after { display: none; } }
+// 약관처럼 긴 화면: 세로로 일정 간격마다 왼쪽·오른쪽 번갈아
+.spots-long { position: relative; isolation: isolate; }
+.spots-long::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image: spot(8%, 25%), spot(92%, 75%);
+  // 한 칸 = 빛 두 개(왼쪽 위·오른쪽 아래). 칸이 잘리지 않게 space로 놓습니다.
+  background-size: 100% calc((var(--spot-r) * 2 + 200px) * 2);
+  background-repeat: no-repeat space;
+}
 .section { padding: 56px 0; }
 @media (min-width: 768px) { .section { padding: 80px 0; } }
 @media (min-width: 1024px) { .section { padding: 104px 0; } }
