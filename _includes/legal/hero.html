@@ -1,0 +1,18 @@
+{%- comment -%}
+  법적 고지 머리 (Figma 05·06 hero). include.page: "terms" 또는 "privacy"
+  위쪽 탭으로 두 페이지를 오갑니다 (개발 메모 1번).
+{%- endcomment -%}
+{%- assign is_terms = false -%}
+{%- if include.page == "terms" -%}{%- assign is_terms = true -%}{%- endif -%}
+<div class="legal-hero">
+  {%- if is_terms %}
+  <h1 class="legal-hero__title">이용약관</h1>
+  {%- else %}
+  <h1 class="legal-hero__title">개인정보처리방침</h1>
+  {%- endif %}
+  <p class="legal-hero__meta">시행일 2026.12.14</p>
+  <nav class="legal-tabs" aria-label="이용약관 · 개인정보처리방침">
+    <a class="chip{% if is_terms %} is-selected{% endif %}" href="{{ '/terms/' | relative_url }}"{% if is_terms %} aria-current="page"{% endif %}>이용약관</a>
+    <a class="chip{% unless is_terms %} is-selected{% endunless %}" href="{{ '/privacy/' | relative_url }}"{% unless is_terms %} aria-current="page"{% endunless %}>개인정보처리방침</a>
+  </nav>
+</div>

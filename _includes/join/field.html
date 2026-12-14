@@ -1,0 +1,17 @@
+{%- comment -%}
+  글자 입력칸 하나. 매개변수:
+  id, name, label, en, en_same, req, cond, type, placeholder, helper, max, counter, ac(autocomplete), im(inputmode), area(textarea), err(오류 문구), pattern, minlen
+  helper 안의 ^ 는 1024 아래(375 이상)에서만 줄을 바꿉니다.
+{%- endcomment -%}
+<div class="field" data-field="{{ include.name }}">
+  {% include join/label.html for=include.id label=include.label en=include.en en_same=include.en_same req=include.req cond=include.cond %}
+  <div class="f-control{% if include.counter %} f-control--counter{% endif %}">
+    {%- if include.area %}
+    <textarea id="{{ include.id }}" name="{{ include.name }}" rows="4" placeholder="{{ include.placeholder }}"{% if include.max %} maxlength="{{ include.max }}"{% endif %}{% if include.req %} required{% endif %} aria-describedby="{{ include.id }}-help"></textarea>
+    {%- else %}
+    <input id="{{ include.id }}" name="{{ include.name }}" type="{{ include.type | default: 'text' }}" placeholder="{{ include.placeholder }}"{% if include.max %} maxlength="{{ include.max }}"{% endif %}{% if include.ac %} autocomplete="{{ include.ac }}"{% else %} autocomplete="off"{% endif %}{% if include.im %} inputmode="{{ include.im }}"{% endif %}{% if include.pattern %} pattern="{{ include.pattern }}"{% endif %}{% if include.req %} required{% endif %} aria-describedby="{{ include.id }}-help"{% if include.err %} data-err="{{ include.err }}"{% endif %}>
+    {%- endif %}
+    {%- if include.counter %}<span class="f-counter" aria-hidden="true" data-counter-for="{{ include.id }}">0 / {{ include.max }}</span>{% endif %}
+  </div>
+  <p class="f-help" id="{{ include.id }}-help" data-help="{{ include.helper | remove: '^' }}">{{ include.helper | replace: '^', '<br class="j-br">' }}</p>
+</div>

@@ -1,0 +1,123 @@
+// ── 첫 화면 ───────────────────────────────────────────────────
+// Figma: 모바일 55:1579/55:1614, 태블릿 76:3020/76:3049, 데스크톱 54:1579
+.hero { padding: 28px 0 40px; --glow-x: 62%; --glow-y: 34%; --glow-w: 640px; --glow-h: 560px; overflow: hidden; }
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "copy" "glance" "actions" "seats";
+  gap: 16px;
+}
+.hero__copy { grid-area: copy; display: flex; flex-direction: column; gap: 16px; }
+.hero__eyebrow { font-size: 12px; letter-spacing: 1.2px; }
+.hero__en { font-size: 16px; line-height: normal; }
+.hero__body { font-size: 15px; line-height: 1.6; letter-spacing: -0.01em; }
+.hero__actions { grid-area: actions; display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.hero__actions .btn { min-height: 52px; }
+.hero__more { align-self: center; font-size: 14px; font-weight: 500; white-space: pre; }
+.seats { grid-area: seats; margin: 24px 0 0; }
+.glance { grid-area: glance; }
+
+// 자리 세 개
+.seats__row { display: flex; align-items: flex-end; gap: 10px; }
+.seat {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 16px 14px;
+  border-radius: 18px;
+}
+.seat--first { height: 196px; background: var(--grad-signature-v); box-shadow: 0 16px 20px rgba(217, 115, 64, 0.25); }
+// 그라디언트 아래쪽(밝은 코랄) 글자는 어두운 색, 위쪽 번호는 밝은 색 그대로 (Figma)
+.seat--first .seat__bottom, .seat--first .seat__name { color: var(--color-text-on-accent); }
+.seat--empty { border: 1px dashed var(--sig-034); background: var(--color-bg-deep); color: var(--color-text-secondary); }
+.seat--empty:nth-child(2) { height: 172px; }
+.seat--empty:nth-child(3) { height: 148px; }
+.seat__top { display: flex; align-items: center; justify-content: space-between; }
+.seat__num { font-size: 12px; font-weight: 600; letter-spacing: 0.48px; }
+.seat__icon { height: 20px; width: auto; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)); }
+.seat--empty .seat__icon { height: 16px; opacity: 0.55; }
+.seat__bottom { display: flex; flex-direction: column; gap: 4px; }
+.seat__name { font-size: 15px; line-height: normal; font-weight: 700; color: var(--color-text-primary); }
+.seat--empty .seat__name { font-size: 13px; font-weight: 600; color: var(--color-text-secondary); }
+.seat__en { font-size: 11px; line-height: normal; }
+.seat__note { font-size: 13px; line-height: 1.5; }
+.seats__caption { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
+
+// 한눈에 보기
+.glance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  overflow: hidden;
+  background: linear-gradient(var(--color-bg-deep), var(--color-bg-deep)) padding-box, var(--grad-line) border-box;
+}
+.glance__cell { padding: 16px; display: flex; flex-direction: column; gap: 4px; background: var(--color-bg-deep); }
+.glance__cell:nth-child(odd) { border-right: 1px solid var(--color-border-subtle); }
+.glance__cell:nth-child(-n+2) { border-bottom: 1px solid var(--color-border-subtle); }
+.glance__num {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.78px;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  align-self: flex-start;
+}
+.glance__title { font-size: 15px; line-height: normal; font-weight: 700; letter-spacing: -0.01em; }
+.glance__en { font-size: 11px; line-height: normal; color: var(--color-text-secondary); }
+.glance__desc { font-size: 13px; line-height: 1.4; color: var(--color-text-secondary); }
+
+@media (min-width: 768px) {
+  .hero { padding-bottom: 40px; }
+  .hero__body { font-size: 16px; }
+  .hero__actions .btn--primary { align-self: flex-start; width: 360px; }
+  .hero__more { font-size: 15px; }
+  .seat__name { font-size: 16px; }
+  .seat--empty .seat__name { font-size: 14px; }
+  .seats__caption { font-size: 14px; }
+  .glance__title { font-size: 16px; }
+  .glance__desc { font-size: 14px; }
+}
+@media (min-width: 1024px) {
+  .hero { padding: 80px 0 56px; --glow-x: 72%; --glow-y: 40%; --glow-w: 1100px; --glow-h: 820px; }
+  .hero__grid {
+    grid-template-columns: minmax(0, 600px) auto;
+    grid-template-rows: 1fr auto auto 1fr auto;
+    grid-template-areas: ". seats" "copy seats" "actions seats" ". seats" "glance glance";
+    justify-content: space-between;
+    column-gap: 48px;
+    row-gap: 0;
+  }
+  .hero__copy { gap: 20px; }
+  .hero__eyebrow { font-size: 14px; letter-spacing: 1.96px; }
+  .hero__en { font-size: 22px; }
+  .hero__body { font-size: 19px; line-height: 1.65; }
+  .hero__actions { flex-direction: row; align-items: center; gap: 12px; margin-top: 32px; }
+  .hero__actions .btn { width: 248px; }
+  .seats { margin: 0; align-self: center; }
+  .seats__row { gap: 16px; }
+  .seat { flex: none; width: 150px; padding: 24px 22px; border-radius: var(--radius-3xl); }
+  .seat--first { height: 340px; box-shadow: 0 24px 30px rgba(217, 115, 64, 0.28); }
+  .seat--empty:nth-child(2) { height: 308px; }
+  .seat--empty:nth-child(3) { height: 276px; }
+  .seat__bottom { gap: 6px; }
+  .seat__num { font-size: 15px; letter-spacing: 0.6px; }
+  .seat__icon { height: 28px; }
+  .seat--empty .seat__icon { height: 22px; }
+  .seat__name { font-size: 22px; letter-spacing: -0.44px; }
+  .seat--empty .seat__name { font-size: 16px; }
+  .seat__en { font-size: 13px; }
+  .seat--empty .seat__en { font-size: 12px; }
+  .seats__caption { margin-top: 20px; font-size: 14px; }
+  .glance { margin-top: 56px; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--radius-2xl); }
+  .glance__cell { padding: 28px; gap: 8px; border: 0 !important; }
+  .glance__cell + .glance__cell { border-left: 1px solid var(--color-border-subtle) !important; }
+  .glance__title { font-size: 18px; letter-spacing: -0.18px; }
+  .glance__en { font-size: 13px; }
+  .glance__desc { font-size: 14px; line-height: 1.5; }
+}
+@media (min-width: 1280px) { .seat { width: 176px; } .seat--first { height: 372px; } .seat--empty:nth-child(2) { height: 336px; } .seat--empty:nth-child(3) { height: 300px; } }

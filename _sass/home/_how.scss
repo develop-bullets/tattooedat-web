@@ -1,0 +1,88 @@
+// ── 함께하는 방법 ─────────────────────────────────────────────
+// Figma: 모바일 390·360 (55:1714, 76:4464), 태블릿 768 (76:3124, 모바일 배치), 데스크톱 1440 (52:1702)
+.section.how {
+  // 모바일·태블릿: 왼쪽 가장자리의 가는 빛 (섹션 폭의 13.9%, 높이의 114%)
+  --glow-x: 5%; --glow-y: 45%; --glow-w: 13.89%; --glow-h: 114%;
+  overflow: hidden;
+  padding: 40px 0;
+}
+.how__head { gap: 12px; }
+.how .eyebrow { line-height: normal; }
+.how .title-lg { font-size: 24px; line-height: 1.4; letter-spacing: -0.02em; }
+// 제목 바로 아래 한 줄 설명 (다른 섹션의 제목 아래 설명과 같은 글자)
+.how__lead { margin-top: -4px; }
+
+.steps { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
+.step {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  // Figma 테두리(1px)가 안쪽 여백에 포함되어 글자가 19px 안쪽에서 시작합니다.
+  padding: 19px;
+  border-radius: var(--radius-lg);
+  background: none;
+}
+// 그라디언트 테두리 (gradient/line), 바탕은 비워 둡니다.
+.step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--grad-line);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.step__num {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-coral);
+  color: var(--color-text-on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: normal;
+  font-weight: 700;
+}
+.step__text { position: relative; flex: 1 1 0; min-width: 0; }
+.step h3 { font-size: 15px; line-height: normal; font-weight: 600; }
+.step p { margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
+
+.how__cta { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 12px; }
+.how__cta .btn { min-height: 52px; height: 52px; white-space: pre; }
+
+// 태블릿 768–1023: 모바일 배치, 글자만 조금 큽니다.
+@media (min-width: 768px) {
+  .how .title-lg { font-size: 31px; }
+  .step__num { font-size: 14px; }
+  .step h3 { font-size: 16px; }
+  .step p { font-size: 14px; }
+  .how__cta { align-items: flex-start; }
+  .how__cta .btn { width: 360px; max-width: 100%; }
+}
+
+// 데스크톱 1024+
+@media (min-width: 1024px) {
+  .section.how {
+    --glow-x: 18%; --glow-y: 55%; --glow-w: 720px; --glow-h: 778px;
+    padding: 104px 0;
+  }
+  .how .eyebrow { line-height: 24px; }
+  .how .title-lg { font-size: 40px; line-height: 1.35; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+  .step { flex-direction: column; gap: 14px; min-height: 176px; padding: 29px; border-radius: var(--radius-md); }
+  .step__num { width: 40px; height: 40px; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .step h3 { font-size: 22px; line-height: 30px; font-weight: 700; }
+  .step p { margin-top: 14px; font-size: 14px; line-height: 20px; }
+  .how__cta { flex-direction: row; align-items: center; gap: 16px; margin-top: 48px; }
+  .how__cta .btn { width: 248px; }
+}

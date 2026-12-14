@@ -3,7 +3,7 @@ title_en: TattooedAt
 tagline: 타투이스트가 머무는 곳
 description: >-
   타투드앳은 타투이스트 한 분 한 분의 작업 세계와 그 작업이 태어나는 공간을
-  깊이 있게 소개하는 곳입니다. 함께하기는 무료입니다.
+  깊이 있게 소개하는 곳입니다.
 url: "https://tattooedat.com"
 lang: ko
 logo: /assets/img/icon-512.png
@@ -19,10 +19,13 @@ join_endpoint: ""
 
 # 바닥글 "문의하기"에 쓸 공개 문의 이메일. 정해지면 적어 주세요.
 # 비워 두면 "문의하기"는 링크 없이 글자만 보입니다.
-contact_email: ""
+contact_email: "develop@bullets.co.kr"
 
 # jekyll-seo-tag 와 jekyll-sitemap 은 github-pages gem 안에 들어 있어서
 # 이 목록만으로 깃헙 페이지가 켜 줍니다. 따로 빌드 과정은 없습니다.
+# 깃헙 페이지 기본 테마(primer)를 끕니다. 쓰지 않는 style.css가 따로 만들어지지 않게 합니다.
+theme: null
+
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap

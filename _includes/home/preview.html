@@ -1,0 +1,73 @@
+<!-- 함께하면 이렇게 보입니다 -->
+{%- assign example = '/example/' | relative_url -%}
+<section class="section preview glow" id="preview" aria-labelledby="preview-title">
+  <span id="about" class="anchor" aria-hidden="true"></span>
+  <div class="container preview__grid">
+    <div class="preview__copy">
+      <p class="badge preview__badge"><span class="badge__dot" aria-hidden="true"></span><span class="preview__badge-text pre">함께하면 이렇게 보입니다</span></p>
+      <h2 class="preview__title" id="preview-title">타투이스트님의 <span class="preview__accent">자리</span>를<br>준비해 두었습니다</h2>
+      <p class="preview__subline d-only-block">Your place, at TattooedAt.</p>
+      <p class="preview__lead">
+        <span class="d-only">작품과 공간, 작업에 담긴 생각까지.<br>타투이스트님의 이야기를 한 편의 기록처럼 담아 드립니다.<br>고객의 상담은 타투이스트님의 인스타그램과 카카오톡으로 곧바로 이어집니다.</span>
+        <span class="m-only">작품과 공간, 작업에 담긴 생각까지<br>한 페이지에 담고, 고객의 상담은<br>인스타그램과 카카오톡으로 곧바로 이어집니다.</span>
+      </p>
+      <div class="preview__actions show-d-flex">
+        <a class="btn btn--primary btn--lg pre" href="{{ join }}">함께하기</a>
+        <a class="btn btn--secondary btn--lg" href="#how">함께하기 안내 보기</a>
+      </div>
+    </div>
+
+    <!-- 1024 이상: 브라우저 모양 미리보기 -->
+    <div class="mock" role="img" aria-label="예시: 타투이스트 @moonline.example의 페이지 미리보기">
+      <div class="mock__bar">
+        <span class="mock__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mock__url">
+          <span class="mock__url-text">타투드앳 / @moonline.example</span>
+          <span class="mock__chip">예시</span>
+        </span>
+      </div>
+      <div class="mock__cover"></div>
+      <div class="mock__body">
+        <div class="mock__profile">
+          <div class="mock__avatar"><img src="{{ icon }}" alt=""></div>
+          <div class="mock__who">
+            <p class="mock__name">@moonline.example · 스튜디오 달선</p>
+            <p class="mock__meta">서울 성동구 · 파인라인 · 5년차</p>
+          </div>
+          <span class="mock__dm">DM 상담 ↗</span>
+        </div>
+        <div class="mock__tags"><span class="mock__tag">파인라인</span><span class="mock__tag">미니 타투</span><span class="mock__tag">레터링</span></div>
+        <div class="mock__tiles">
+          <div class="mock__tile mock__tile--1"><img src="{{ icon }}" alt=""></div>
+          <div class="mock__tile mock__tile--2"><img src="{{ icon }}" alt=""></div>
+          <div class="mock__tile mock__tile--3"><img src="{{ icon }}" alt=""></div>
+          <div class="mock__tile mock__tile--4"><img src="{{ icon }}" alt=""></div>
+          <div class="mock__tile mock__tile--5"><img src="{{ icon }}" alt=""></div>
+          <div class="mock__tile mock__tile--6"><img src="{{ icon }}" alt=""></div>
+        </div>
+        <div class="mock__story"><span class="mock__pill"><img src="{{ icon }}" alt="">이야기</span><p>“얇은 선 하나도 그 사람의 이야기가 되도록 그려요.”</p></div>
+      </div>
+      <span class="mock__pill mock__callout mock__callout--shop" aria-hidden="true"><img src="{{ icon }}" alt="">샵 정보</span>
+      <span class="mock__pill mock__callout mock__callout--works" aria-hidden="true"><img src="{{ icon }}" alt="">대표 작품</span>
+    </div>
+
+    <!-- 1023 이하: 예시 카드 -->
+    <div class="pcard" aria-label="예시: 스튜디오 결의 페이지 미리보기">
+      <div class="pcard__cover">
+        <img class="pcard__icon" src="{{ icon }}" alt="">
+        <p class="pcard__caption">대표 작품 자리 · 예시</p>
+      </div>
+      <div class="pcard__info">
+        <p class="pcard__eyebrow pre">예시</p>
+        <p class="pcard__name">스튜디오 결</p>
+        <p class="pcard__meta pre">@gyeol.example  ·  서울 마포구</p>
+        <div class="pcard__genres"><span class="chip">파인라인</span><span class="chip">블랙워크</span><span class="chip">레터링</span></div>
+        <p class="pcard__quote">“선 하나로 오래 남는 그림을 그려요.”</p>
+        <div class="pcard__actions">
+          <a class="btn btn--primary pcard__btn" href="{{ example }}">예시 페이지 보기</a>
+          <a class="btn btn--secondary pcard__btn pcard__dm" href="{{ example }}#contact">{% include icons/instagram.html size=18 %}DM 상담</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

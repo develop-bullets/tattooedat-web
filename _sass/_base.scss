@@ -16,6 +16,7 @@ body {
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
+input::placeholder, textarea::placeholder, optgroup, option, code, kbd, pre, samp { font-family: inherit; }
 button { cursor: pointer; }
 h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -27,15 +28,16 @@ ul, ol { padding: 0; list-style: none; }
 .pre { white-space: pre-wrap; }
 
 // 폭별로 보이고 숨기기 (짧은 모바일 문구 등)
+// Figma 태블릿(768) 화면은 모바일 문구와 배치를 쓰므로, 데스크톱 전환은 1024에서 합니다.
 .m-only { display: inline; }
 .d-only { display: none; }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .m-only { display: none; }
   .d-only { display: inline; }
 }
 .show-d, .show-d-flex, .d-only-block { display: none !important; }
 .show-m { display: inline-flex; }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .show-d { display: inline-flex !important; }
   .show-d-flex { display: flex !important; }
   .d-only-block { display: block !important; }

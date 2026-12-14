@@ -1,0 +1,316 @@
+// 03 타투이스트 페이지 (예시)
+// Figma: 데스크톱 1440 21:991 · 태블릿 768 76:3653 · 모바일 390 76:2336 · 모바일 360 76:5250
+// 768(태블릿)은 모바일 배치(세로로 쌓기)에 글자 15px · 버튼 가로 줄 · 작품 3칸을 씁니다. 두 단 배치는 1024부터.
+
+// 그라디언트 테두리 (속이 비치는 상자용). 바탕 빛 번짐이 그대로 보이도록 테두리만 그립니다.
+@mixin ex-grad-border($grad, $w: 1px) {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    padding: $w;
+    border-radius: inherit;
+    background: $grad;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+// 작품 사진 자리 타일 (Figma 그대로)
+$ex-tile-a: linear-gradient(143.13deg, var(--color-surface-2) 14.286%, var(--compact-1) 85.714%);
+$ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--color-surface-2) 85.714%);
+
+.example { position: relative; }
+.example .pre, .ex-tab, .ex-sec__title { white-space: pre-wrap; }
+.ex-br-m { display: inline; }
+@media (min-width: 1024px) { .ex-br-m { display: none; } }
+
+// 타투드앳 아이콘 (사진 자리): 정사각형 상자 안에 티켓 모양 (63:132)
+.ex-tk { --s: 24px; display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--s); height: var(--s); }
+.ex-tk img { width: auto; height: 100%; max-width: none; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)); }
+.ex-tk--photo { opacity: 0.92; }
+
+// ── 대표 사진 자리 ────────────────────────────────────────────
+.ex-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 200px;
+  background: var(--grad-signature-v);
+}
+.ex-cover__caption { font-size: 14px; line-height: 20px; color: var(--color-text-on-accent); white-space: nowrap; }
+
+// ── 소개 머리 ─────────────────────────────────────────────────
+.ex-profile {
+  background: radial-gradient(30.556% 69.444% at 78% 50%, rgba(209, 112, 79, 0.26) 0%, rgba(168, 133, 107, 0.12) 35%, rgba(97, 112, 112, 0.035) 70%, rgba(97, 112, 112, 0) 100%);
+}
+.ex-profile__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 20px; padding-bottom: 28px; }
+.ex-avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 70px;
+  border: 2px solid transparent;
+  background: linear-gradient(var(--color-bg-deep), var(--color-bg-deep)) padding-box, var(--grad-line) border-box;
+  overflow: hidden;
+}
+.ex-tk--avatar { --s: 60px; }
+.ex-profile__info { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; min-width: 0; }
+
+.ex-badge {
+  @include ex-grad-border(var(--grad-line-soft));
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  background: var(--grad-tint);
+  overflow: hidden;
+}
+.ex-badge__text {
+  position: relative;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.44px;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ex-name { font-size: 32px; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; color: var(--color-text-primary); }
+.ex-intro { font-size: 17px; line-height: normal; color: var(--color-text-secondary); }
+.ex-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; width: 100%; }
+.ex-meta li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); white-space: nowrap; }
+.ex-meta .ico { flex: none; }
+.ex-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.ex-tag {
+  @include ex-grad-border(var(--grad-line-soft));
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 17px;
+  border-radius: var(--radius-md);
+  background: var(--grad-tint);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+// 연락 버튼 (Figma TA/ContactButton): 높이 52, 옆 여백 14, 아이콘 18 + 6
+.example .btn.ex-cbtn { min-height: 52px; height: 52px; padding: 0 14px; gap: 6px; }
+.example .btn.ex-cbtn .ico { flex: none; }
+.ex-profile__actions { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.ex-profile__actions .ex-cbtn { width: 100%; }
+
+// ── 탭 ─────────────────────────────────────────────────────────
+.ex-tabs { position: relative; }
+.ex-tabs::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--grad-line-soft); pointer-events: none; }
+.ex-tabs__inner { display: flex; align-items: flex-start; gap: 32px; height: 55px; }
+.ex-tab {
+  display: block;
+  padding: 14px 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  white-space: pre;
+}
+.ex-tab__en { font-size: 9px; font-weight: 400; color: var(--color-text-secondary); }
+.ex-tab:hover { color: var(--color-text-primary); }
+.ex-tab.is-active { position: relative; z-index: 1; border-bottom: 2px solid var(--color-text-primary); color: var(--color-text-primary); }
+.ex-tab:focus-visible { border-radius: 4px; }
+
+// ── 본문 ───────────────────────────────────────────────────────
+.ex-body {
+  background: radial-gradient(20.833% 19.444% at 15% 86%, rgba(209, 112, 79, 0.208) 0%, rgba(168, 133, 107, 0.096) 35%, rgba(97, 112, 112, 0.028) 70%, rgba(97, 112, 112, 0) 100%);
+}
+.ex-body__inner { display: flex; flex-direction: column; align-items: stretch; gap: 40px; padding-top: 32px; padding-bottom: 48px; }
+.ex-main { display: flex; flex-direction: column; gap: 64px; min-width: 0; }
+.ex-sec { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.ex-sec__head { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.ex-sec__title { font-size: 18px; line-height: 26px; font-weight: 700; color: var(--color-text-primary); }
+.ex-sec__en { font-size: 10px; font-weight: 400; color: var(--color-text-secondary); }
+.ex-sec__desc { font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+
+// 작품
+.ex-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.example .ex-filter .chip { font-family: inherit; }
+.example .ex-filter .chip.is-selected {
+  min-height: 43px;
+  padding: 10px 16px;
+}
+.ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.ex-grid[data-filter="all"] .ex-grid__item:nth-child(n+7) { display: none; }
+.ex-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: $ex-tile-a;
+  overflow: hidden;
+  position: relative;
+}
+.ex-tile--b { background: $ex-tile-b; }
+.ex-tile::after { content: ""; position: absolute; inset: 0; background: transparent; transition: background 0.15s ease; pointer-events: none; }
+.ex-tile:hover::after { background: var(--color-state-hover); }
+.ex-tile:focus-visible { border-radius: var(--radius-xs); }
+.ex-works__foot { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; }
+.example .btn.ex-more { width: 100%; min-height: 52px; height: 52px; }
+.ex-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+.ex-origin:hover { color: var(--color-text-secondary); }
+
+// 이야기
+.ex-qa { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 20px; border-radius: var(--radius-md); background: var(--color-surface-1); }
+.ex-qa__q { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--color-text-primary); }
+.ex-qa__a { font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+
+// 샵 정보
+.ex-studio { gap: 16px; }
+.ex-map { display: flex; align-items: center; justify-content: center; width: 100%; height: 200px; border-radius: var(--radius-md); background: var(--color-surface-2); color: var(--color-text-secondary); }
+.ex-rows { display: flex; flex-direction: column; gap: 16px; }
+.ex-rows li { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; color: var(--color-text-primary); }
+.ex-rows .ico { flex: none; }
+
+// 상담 문의 상자
+.ex-card {
+  @include ex-grad-border(var(--grad-line));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 29px 25px;
+  border-radius: var(--radius-md);
+}
+.ex-card > * { position: relative; z-index: 1; }
+.ex-card__title { font-size: 22px; line-height: 30px; font-weight: 700; color: var(--color-text-primary); }
+.ex-card__lead { font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+.ex-prep {
+  @include ex-grad-border(var(--grad-line-soft));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 21px;
+  border-radius: var(--radius-md);
+  background: var(--grad-tint);
+}
+.ex-prep__title { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--color-text-primary); }
+.ex-prep__list { display: flex; flex-direction: column; gap: 10px; }
+.ex-prep__list li { font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+.ex-card__note { font-size: 12px; line-height: 18px; color: var(--color-text-secondary); }
+
+// ── 타투이스트께 · 예시 안내 띠 ───────────────────────────────
+.ex-band { background: var(--color-bg-deep); }
+.ex-band__inner { display: flex; flex-direction: column; align-items: stretch; padding-top: 24px; padding-bottom: 24px; }
+.ex-band__copy { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--color-text-primary); }
+.ex-band__copy .ex-tk { margin-top: 1px; }
+.example .btn.ex-band__btn { min-height: 40px; height: 40px; padding: 0 20px; color: var(--color-bg-base); }
+
+// ── 안내 토스트 ────────────────────────────────────────────────
+.ex-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: linear-gradient(var(--color-surface-2), var(--color-surface-2)) padding-box, var(--grad-line-soft) border-box;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  text-align: center;
+  transform: translateX(-50%);
+  animation: ex-toast-in 0.2s ease;
+}
+@keyframes ex-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translateX(-50%); } }
+
+// ── 태블릿 (768–1023): 모바일 배치 + 15px 글자 ────────────────
+@media (min-width: 768px) {
+  .ex-cover { height: 240px; }
+  .ex-name { font-size: 42px; }
+  .ex-meta li, .ex-sec__desc, .ex-qa__a, .ex-origin, .ex-card__lead, .ex-prep__title, .ex-prep__list li, .ex-band__copy { font-size: 15px; }
+  .ex-profile__actions { flex-direction: row; gap: 12px; }
+  .ex-profile__actions .ex-cbtn { flex: 1 1 0; min-width: 0; }
+  .ex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .example .btn.ex-more { width: 360px; max-width: 100%; }
+  .ex-map { height: 240px; }
+  .ex-band__inner { align-items: flex-start; }
+  .example .btn.ex-band__btn { width: 360px; max-width: 100%; }
+}
+
+// ── 데스크톱 (1024 이상): 두 단 ─────────────────────────────
+@media (min-width: 1024px) {
+  .ex-cover { height: 260px; }
+
+  .ex-profile__inner {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 32px;
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+  .ex-avatar { width: 140px; height: 140px; }
+  .ex-tk--avatar { --s: 87px; }
+  .ex-badge__text { font-size: 12px; letter-spacing: 1.68px; }
+  .ex-name { font-size: 36px; }
+  .ex-meta { gap: 8px 20px; }
+  .ex-meta li, .ex-sec__desc, .ex-qa__a, .ex-origin, .ex-card__lead, .ex-prep__title, .ex-prep__list li, .ex-band__copy { font-size: 14px; }
+  .ex-profile__actions { flex-direction: row; gap: 10px; width: auto; }
+  .ex-profile__actions .ex-cbtn { flex: none; }
+  .ex-profile__actions .ex-cbtn--dm { width: 170px; }
+  .ex-profile__actions .ex-cbtn--kakao, .ex-profile__actions .ex-cbtn--ig { width: 140px; }
+
+  .ex-body__inner { flex-direction: row; align-items: flex-start; gap: 48px; padding-top: 48px; padding-bottom: 96px; }
+  .ex-main { flex: 1 1 0; }
+  .ex-card { flex: none; width: 360px; position: sticky; top: calc(var(--header-h) + 24px); }
+  .ex-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ex-grid[data-filter="all"] .ex-grid__item:nth-child(n+7) { display: block; }
+  .ex-works__foot { flex-direction: row; align-items: center; gap: 20px; }
+  .example .btn.ex-more { width: 220px; }
+
+  .ex-band__inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; padding-bottom: 28px; } // 아래 구분선에 붙지 않게 위아래 28 (02 소개 페이지 띠와 같은 값)
+  .ex-band__copy { align-items: center; }
+  .ex-band__copy .ex-tk { margin-top: 0; }
+  .example .btn.ex-band__btn { flex: none; width: 140px; }
+}
+
+// 1024–1279: 연락 버튼 셋이 들어갈 자리가 좁아 소개 아래 줄로 내립니다.
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ex-profile__inner { grid-template-columns: 140px minmax(0, 1fr); }
+  .ex-profile__actions { grid-column: 2; }
+}

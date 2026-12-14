@@ -1,52 +1,105 @@
 // ── 머리글 ─────────────────────────────────────────────────────
+// Figma TA/Header: 모바일·태블릿 56 / 데스크톱 72 (아래 테두리 1px 포함)
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(8, 9, 10, 0.82);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--sig-034);
+  background: var(--color-bg-deep);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
-.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-h); }
-.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; flex: none; }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: calc(var(--header-h) - 1px); }
+
+// 로고 (머리글: 모바일 32 / 데스크톱 40)
+.logo { display: inline-flex; align-items: center; gap: 8px; flex: none; font-weight: 700; font-size: 17.6px; line-height: normal; letter-spacing: -0.02em; color: var(--color-text-primary); white-space: nowrap; }
 .logo img { width: auto; height: 32px; }
+.logo__name { line-height: normal; }
 .logo__en-inline { font-weight: 700; }
-@media (min-width: 1024px) { .logo { font-size: 22px; gap: 10px; } .logo img { height: 40px; } }
+.logo--menu { gap: 10px; font-size: 22px; }
+.logo--menu img { height: 40px; }
+
 .site-nav { display: none; }
-@media (min-width: 1024px) {
-  .site-nav { display: flex; gap: 32px; margin-left: auto; margin-right: 32px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--color-text-secondary); }
-  .site-nav a:hover { color: var(--color-text-primary); }
-}
-.site-header__actions { display: flex; align-items: center; gap: 8px; }
-.site-header__actions .btn--sm { min-width: 0; }
-@media (min-width: 1024px) { .site-header__actions .btn--sm { width: 140px; } }
-.menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-text-primary); }
+.site-header__actions { display: flex; align-items: center; gap: 12px; }
+.btn.site-header__join { min-height: 0; height: 32px; padding: 8px 14px; border-radius: 10px; font-size: 13px; line-height: normal; font-weight: 600; }
+.btn.site-header__join:focus-visible { border-radius: 10px; }
+// 24px 메뉴 아이콘은 옆 여백에 딱 붙이고, 누르는 자리는 40px로 둡니다.
+.menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0 -8px 0 -8px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-text-primary); }
 .menu-btn:hover { background: var(--color-state-hover); }
-.menu-btn__close { display: none; }
-.menu-btn[aria-expanded="true"] .menu-btn__open { display: none; }
-.menu-btn[aria-expanded="true"] .menu-btn__close { display: block; }
-@media (min-width: 1024px) { .menu-btn, .mobile-menu { display: none !important; } }
-.mobile-menu { border-top: 1px solid var(--color-border-subtle); background: var(--color-bg-deep); }
-.mobile-menu__inner { display: flex; flex-direction: column; padding-top: 8px; padding-bottom: 20px; }
-.mobile-menu__inner a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle); font-size: 16px; font-weight: 500; }
-.mobile-menu__inner .btn { margin-top: 16px; }
+
+@media (min-width: 1024px) {
+  .site-header { border-bottom-color: var(--sig-034); }
+  .site-header__inner { gap: 0; }
+  .logo { gap: 10px; font-size: 22px; letter-spacing: -0.44px; }
+  .logo img { height: 40px; }
+  .site-nav { display: flex; gap: 32px; margin-left: 48px; margin-right: auto; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--color-text-primary); }
+  .site-nav a { white-space: nowrap; }
+  .site-nav a:hover { color: var(--color-text-secondary); }
+  .site-header__actions { gap: 24px; }
+  .btn.site-header__join { width: 140px; height: 40px; padding: 0 20px; border-radius: var(--radius-md); font-size: 16px; line-height: 24px; }
+  .btn.site-header__join:focus-visible { border-radius: var(--radius-md); }
+  .menu-btn, .mobile-menu { display: none !important; }
+}
+
+// ── 모바일 메뉴 (Figma TA/MobileMenu) ─────────────────────────
+// 반투명 검은 막 위에 화면 가득 시트가 올라옵니다.
+html.is-menu-open, html.is-menu-open body { overflow: hidden; }
+.mobile-menu { position: fixed; inset: 0; z-index: 100; }
+.mobile-menu__scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); animation: menu-fade 0.2s ease; }
+.mobile-menu__sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 var(--side) calc(32px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-bg-deep);
+  animation: menu-in 0.2s ease;
+}
+@keyframes menu-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.mobile-menu__top { display: flex; align-items: center; justify-content: space-between; flex: none; height: 56px; }
+.mobile-menu__close { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-right: -8px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-text-primary); }
+.mobile-menu__close:hover { background: var(--color-state-hover); }
+.mobile-menu__links { display: flex; flex-direction: column; flex: none; }
+.mobile-menu__link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--color-border-subtle); }
+.mobile-menu__link .ico { flex: none; color: var(--color-text-tertiary); }
+.mobile-menu__link:focus-visible { border-radius: 0; }
+.mobile-menu__t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mobile-menu__ko { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--color-text-primary); }
+.mobile-menu__en { font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24px; color: var(--color-text-tertiary); }
+.mobile-menu__link:hover .mobile-menu__en { color: var(--color-text-secondary); }
+.btn.mobile-menu__join { flex: none; margin-top: auto; min-height: 52px; white-space: pre; }
+.mobile-menu__note { font-size: 12px; line-height: 18px; color: var(--color-text-tertiary); text-align: center; }
 
 // ── 바닥글 ─────────────────────────────────────────────────────
-.site-footer { border-top: 1px solid var(--color-border-subtle); padding: 32px 0 40px; color: var(--color-text-secondary); }
-.site-footer__top { display: flex; flex-direction: column; gap: 24px; }
-.logo--footer { font-size: 18px; color: var(--color-text-primary); }
-.logo--footer img { height: 32px; }
-.site-footer__tagline { margin-top: 10px; font-size: 13px; line-height: 20px; color: var(--color-text-tertiary); }
-.site-footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
-.site-footer__col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 20px; color: var(--color-text-tertiary); }
-.site-footer__col a:hover { color: var(--color-text-primary); }
-.site-footer__head { color: var(--color-text-primary); font-weight: 500; }
-.site-footer__copy { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-border-subtle); font-size: 12px; line-height: 18px; color: var(--color-text-tertiary); }
-@media (min-width: 768px) {
+// Figma TA/Footer. 1024 아래(모바일·태블릿)는 세로로 쌓인 짧은 배치를 씁니다.
+.site-footer { border-top: 1px solid var(--color-border-subtle); padding: 32px 0 40px; background: var(--color-bg-deep); color: var(--color-text-secondary); }
+.site-footer__top { display: flex; flex-direction: column; gap: 12px; }
+.site-footer__brand { display: flex; flex-direction: column; gap: 12px; }
+.logo.logo--footer { gap: 10px; font-size: 22px; line-height: normal; letter-spacing: -0.44px; color: var(--color-text-primary); }
+.logo--footer img { height: 40px; }
+.site-footer__tagline { font-size: 13px; line-height: normal; color: var(--color-text-secondary); }
+.site-footer__rows { display: flex; flex-direction: column; gap: 12px; }
+.site-footer__row { font-size: 13px; line-height: normal; color: var(--color-text-secondary); }
+.site-footer__row--legal { font-size: 12px; }
+.site-footer__row a:hover { color: var(--color-text-primary); }
+.site-footer__sep { white-space: pre; }
+.site-footer__cols { display: none; }
+.site-footer__copy { margin-top: 12px; font-size: 11px; line-height: normal; color: var(--color-text-secondary); }
+
+@media (min-width: 1024px) {
   .site-footer { border-top-color: var(--sig-034); padding: 64px 0 48px; }
-  .site-footer__top { flex-direction: row; justify-content: space-between; gap: 48px; }
-  .site-footer__cols { display: flex; gap: 48px; }
-  .site-footer__copy { margin-top: 48px; padding-top: 24px; }
+  .site-footer__top { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 48px; }
+  .logo.logo--footer { font-size: 18px; line-height: 26px; letter-spacing: 0; }
+  .logo--footer .logo__name { line-height: 26px; }
+  .site-footer__tagline { font-size: 14px; line-height: 20px; color: var(--color-text-tertiary); }
+  .site-footer__rows { display: none; }
+  .site-footer__cols { display: flex; gap: 80px; font-size: 14px; line-height: 20px; white-space: nowrap; }
+  .site-footer__col { display: flex; flex-direction: column; gap: 12px; color: var(--color-text-tertiary); }
+  .site-footer__col a:hover { color: var(--color-text-primary); }
+  .site-footer__head { color: var(--color-text-primary); font-weight: 500; }
+  .site-footer__copy { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--color-border-subtle); font-size: 12px; line-height: 18px; color: var(--color-text-tertiary); }
 }
-@media (min-width: 1024px) { .site-footer__cols { gap: 80px; } .logo--footer img { height: 40px; } }

@@ -1,0 +1,167 @@
+// ── 법적 고지: 05 이용약관 · 06 개인정보처리방침 ─────────────
+// Figma 84:3684 · 87:3884 (데스크톱 1440), 84:3917 · 87:4150 (모바일 390).
+// 1024 미만(모바일·태블릿): 목차 없이 조항을 접고 펼치는 목록, 표는 줄마다 카드.
+// 1024 이상(데스크톱): 왼쪽 목차 카드 280 + 80 간격 + 본문, 조항은 모두 펼침.
+// 다른 페이지와 같이 낱말 중간에서 줄을 바꾸지 않습니다 (긴 주소는 overflow-wrap으로 넘김).
+
+.legal {
+  position: relative;
+  padding: 40px 0 56px;
+  // Figma 모바일 바탕 빛: 가운데 위쪽, 가로 반지름 270.83 · 세로 반지름 블록 높이의 26.95%
+  background: radial-gradient(270.83px 26.95% at 50% 20%, rgba(209, 112, 79, 0.26) 0%, rgba(168, 133, 107, 0.12) 35%, rgba(97, 112, 112, 0.035) 70%, rgba(97, 112, 112, 0) 100%);
+}
+.legal__inner { display: flex; flex-direction: column; gap: 28px; }
+
+// ── 머리 ───────────────────────────────────────────────────────
+.legal-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+// Figma 눈썹 글은 줄 너비 전체에 그라디언트를 깔아서, 글자 쪽은 앞부분 색만 보입니다.
+.legal-hero .eyebrow { display: block; align-self: stretch; line-height: normal; }
+.legal-hero__title { font-size: 30px; line-height: 1.35; font-weight: 700; color: var(--color-text-primary); }
+.legal-hero__en { font-size: 14px; line-height: normal; color: var(--color-text-secondary); }
+.legal-hero__meta { font-size: 12px; line-height: normal; color: var(--color-text-secondary); white-space: pre-wrap; }
+.legal-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.legal-tabs .chip.is-selected { min-height: 43px; padding: 10px 16px; }
+.legal-tabs .chip:focus-visible { border-radius: var(--radius-md); }
+
+// ── 목차 (데스크톱만) ─────────────────────────────────────────
+.legal-aside { display: none; }
+.legal-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-deep);
+  font-size: 13px;
+}
+.legal-toc__title { font-weight: 600; line-height: normal; color: var(--color-text-secondary); }
+.legal-toc__list { display: flex; flex-direction: column; gap: 10px; }
+.legal-toc__list a { display: block; line-height: 1.5; color: var(--color-text-secondary); }
+.legal-toc__list a:hover { color: var(--color-text-primary); }
+.legal-toc__list a.is-active {
+  background: var(--grad-warm);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// ── 본문 ───────────────────────────────────────────────────────
+.legal-body { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+// 조항: 모바일은 "조항 · 펼쳐 보기" 카드 안의 접는 목록
+.legal-arts {
+  padding: 4px 16px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-deep);
+}
+.legal-art { padding: 16px 0; border-bottom: 1px solid var(--color-border-subtle); }
+.legal-art:last-child { border-bottom: 0; }
+.legal-art__head { display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer; }
+.legal-art__head::-webkit-details-marker { display: none; }
+.legal-art__head::marker { content: ""; }
+.legal-art__head .ico { flex: none; color: var(--color-text-primary); transition: transform 0.2s ease; }
+.legal-art[open] > .legal-art__head .ico { transform: rotate(90deg); }
+.legal-art__title { flex: 1 1 auto; min-width: 0; font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--color-text-secondary); }
+.legal-art[open] .legal-art__title { color: var(--color-text-primary); }
+@media (hover: hover) { .legal-art__head:hover .legal-art__title { color: var(--color-text-primary); } }
+.legal-art__long { display: none; }
+.legal-art__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+.legal-art__body ol, .legal-art__body ul { display: flex; flex-direction: column; gap: 12px; }
+.legal-art__body li > ul { margin-top: 12px; }
+
+// 표: 모바일은 줄마다 카드
+.legal-table { display: none; }
+.legal-rows { display: flex; flex-direction: column; gap: 12px; }
+.legal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-deep);
+  font-size: 13px;
+}
+.legal-row__a { font-weight: 600; line-height: 1.5; color: var(--color-text-primary); }
+.legal-row__b { line-height: 1.55; color: var(--color-text-secondary); }
+.legal-sep { white-space: pre-wrap; }
+
+// 초안 안내 (InfoBox): Figma 아이콘은 흰색
+
+// ── 데스크톱 ───────────────────────────────────────────────────
+@media (min-width: 1024px) {
+  .legal {
+    padding: 96px 0 140px;
+    // Figma 데스크톱 바탕 빛: 가로 반지름 490 · 세로 반지름과 중심 모두 블록 높이의 32.1%
+    background: radial-gradient(490px 32.1% at 50% 32.1%, rgba(209, 112, 79, 0.26) 0%, rgba(168, 133, 107, 0.12) 35%, rgba(97, 112, 112, 0.035) 70%, rgba(97, 112, 112, 0) 100%);
+  }
+  .legal__inner { gap: 56px; }
+
+  .legal-hero { gap: 14px; }
+  .legal-hero__title { font-size: 44px; }
+  .legal-hero__en { font-size: 17px; }
+  .legal-hero__meta { font-size: 13px; }
+  .legal-tabs { margin-top: 8px; }
+
+  .legal-content { display: flex; gap: 80px; }
+  .legal-aside { display: block; flex: 0 0 280px; width: 280px; }
+  // Figma에는 고정 표시가 없지만, 긴 글이라 화면을 따라오게 둡니다 (맨 위에서는 Figma와 같은 자리).
+  .legal-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+    max-height: calc(100vh - var(--header-h) - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-subtle) transparent;
+  }
+  .legal-body { flex: 1 1 0; gap: 44px; }
+
+  .legal-arts { display: flex; flex-direction: column; gap: 44px; padding: 0; border: 0; border-radius: 0; background: none; }
+  .legal-art { padding: 0; border-bottom: 0; }
+  .legal-art__head { display: block; cursor: default; pointer-events: none; }
+  .legal-art__head .ico, .legal-art__short { display: none; }
+  .legal-art__long { display: inline; }
+  .legal-art__title, .legal-art[open] .legal-art__title { font-size: 18px; color: var(--color-text-primary); }
+  .legal-art__body { font-size: 15px; }
+
+  .legal-rows { display: none; }
+  .legal-table {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    line-height: 1.55;
+  }
+  .legal-table table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .legal-table th, .legal-table td {
+    padding: 12px 16px 12px 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+    vertical-align: top;
+    color: var(--color-text-secondary);
+  }
+  .legal-table tr > :first-child { padding-left: 16px; }
+  .legal-table thead th { background: var(--color-bg-deep); font-size: 13px; font-weight: 600; }
+  .legal-table tbody th { color: var(--color-text-primary); }
+  .legal-table tbody tr:last-child > * { border-bottom: 0; }
+  // 칸 너비: Figma 838 안에서 (왼쪽 16 +) 글 너비 + 사이 16 을 비율로 둡니다.
+  .legal-table--t5 thead th:nth-child(1) { width: 13.365%; }  // 16 + 80 + 16
+  .legal-table--t5 thead th:nth-child(2) { width: 37.709%; }  // 300 + 16
+  .legal-table--t5 thead th:nth-child(3) { width: 10.263%; }  // 70 + 16
+  .legal-table--t5 thead th:nth-child(4) { width: 25.776%; }  // 200 + 16
+  .legal-table--t2 thead th:nth-child(1) { width: 34.845%; }  // 16 + 260 + 16
+  .legal-table--t3 thead th:nth-child(1) { width: 18.138%; }  // 16 + 120 + 16
+}

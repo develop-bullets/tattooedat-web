@@ -1,3 +1,17 @@
+// 그라디언트 테두리 링 (바탕은 투명하게 두고 테두리만 그라디언트로 그릴 때)
+@mixin grad-ring($grad, $w) {
+  content: "";
+  position: absolute;
+  inset: -$w;
+  border-radius: inherit;
+  padding: $w;
+  background: $grad;
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000, #000) content-box exclude, linear-gradient(#000, #000);
+  pointer-events: none;
+}
+
 // ── 글자 스타일 ───────────────────────────────────────────────
 .eyebrow {
   display: inline-block;
@@ -6,11 +20,12 @@
   font-weight: 600;
   letter-spacing: 1.2px;
   white-space: pre-wrap;
-  background: var(--grad-line);
+  background: var(--grad-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+.eyebrow--warm { background: none; color: var(--color-text-warm); text-transform: uppercase; }
 @media (min-width: 1024px) { .eyebrow--lg { font-size: 16px; line-height: 24px; letter-spacing: 2.24px; } }
 .grad-text {
   background: var(--grad-warm);
@@ -100,11 +115,23 @@
 .btn--block { width: 100%; }
 .btn[disabled], .btn.is-disabled {
   background: var(--color-surface-disabled);
-  color: var(--color-text-disabled);
+  color: var(--color-text-disabled-readable);
   cursor: not-allowed;
   border-color: var(--color-border-subtle);
 }
-.btn[disabled]::after { display: none; }
+// Figma: Secondary 비활성은 바탕 그대로 + 옅은 실선 테두리, Ghost 비활성은 글자만 흐리게
+.btn--secondary[disabled], .btn--secondary.is-disabled { background: var(--color-bg-base); border: 1px solid var(--color-border-subtle); }
+.btn--ghost[disabled], .btn--ghost.is-disabled { background: transparent; }
+.btn[disabled]::after, .btn.is-disabled::after { display: none; }
+// 예약 (추후 열림): 항상 회색, 점선 테두리, 누를 수 없음
+.btn--booking {
+  background: var(--color-surface-disabled);
+  border: 1px dashed var(--color-border-subtle);
+  color: var(--color-text-disabled-readable);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.btn--booking::after { display: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 519px) { .btn-row > .btn { flex: 1 1 100%; } }
 .text-link { color: var(--color-text-secondary); font-size: 14px; font-weight: 500; }
@@ -133,38 +160,62 @@
 .chip.is-selected, .chip[aria-selected="true"] {
   border-width: 1.5px;
   padding: 10.5px 16.5px;
-  background: var(--grad-tint) padding-box, linear-gradient(var(--color-surface-2), var(--color-surface-2)) padding-box, var(--grad-line) border-box;
+  background: var(--grad-warm) border-box;
+  color: var(--color-text-on-accent);
   font-weight: 700;
+}
+// Figma Chip State=Selected: gradient/warm 채움, 글자 text/on-accent Bold (대비 5.6 이상)
+.chip.is-selected:hover, .chip[aria-selected="true"]:hover { background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)) border-box, var(--grad-warm) border-box; }
+.chip[disabled], .chip.is-disabled, .chip[aria-disabled="true"] {
+  color: var(--color-text-tertiary);
+  cursor: not-allowed;
+  background: var(--color-surface-2);
+  border-color: var(--color-border-subtle);
 }
 .chip--sm { min-height: 32px; padding: 5px 12px; font-size: 12px; line-height: 18px; border-radius: var(--radius-full); }
 
+// 장르 태그 (Figma Tag): 높이 42, 모서리 12, gradient/tint 바탕 + gradient/line-soft 1px 테두리, label/md
 .tag {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  background: var(--grad-tint);
+  gap: 6px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--grad-tint) padding-box;
   color: var(--color-text-primary);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 500;
+  white-space: nowrap;
 }
+.tag::before { @include grad-ring(var(--grad-line-soft), 1px); }
+.tag .ico { flex: none; }
 
+// 배지 (Figma Badge). Brand: 흰색 3% 바탕 + gradient/line 테두리 + warm 점, en/caption 글자
+// 테두리를 배경으로 그리므로 아래 바탕색은 --badge-under (기본 color/bg/base)
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
+  gap: 6px;
+  padding: 6px 12px;
   border-radius: var(--radius-full);
-  background: var(--grad-tint) padding-box, var(--grad-line-soft) border-box;
+  background: linear-gradient(var(--color-surface-tint), var(--color-surface-tint)) padding-box, linear-gradient(var(--badge-under, var(--color-bg-base)), var(--badge-under, var(--color-bg-base))) padding-box, var(--grad-line) border-box;
   border: 1px solid transparent;
+  color: var(--color-text-warm);
   font-size: 12px;
   line-height: 18px;
-  font-weight: 600;
-  letter-spacing: 0.6px;
+  font-weight: 500;
+  letter-spacing: 0.24px;
   white-space: pre-wrap;
 }
 .badge__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--grad-warm); flex: none; }
+.badge--neutral { background: var(--color-surface-2); border-color: var(--color-border-subtle); color: var(--color-text-secondary); }
+.badge--neutral .badge__dot { background: var(--color-text-tertiary); }
+.badge--success, .badge--live { background: var(--color-surface-1); border-color: var(--color-border-subtle); }
+.badge--success .badge__dot { background: var(--color-state-success); }
+.badge--live .badge__dot { background: var(--color-accent-coral); }
 
 // ── 정보 상자 ──────────────────────────────────────────────────
 .infobox {
@@ -179,7 +230,7 @@
   line-height: 18px;
   color: var(--color-text-primary);
 }
-.infobox .ico { flex: none; color: var(--sig-091); }
+.infobox .ico { flex: none; color: var(--color-text-primary); }
 .infobox p + p { margin-top: 2px; }
 
 // ── 사진 자리 (타투드앳 아이콘) ──────────────────────────────
@@ -190,11 +241,24 @@
   overflow: hidden;
   background: linear-gradient(143.13deg, var(--compact-2) 0%, var(--compact-4) 100%);
 }
-.ph-img img { width: auto; height: var(--ph-icon, 40%); max-height: 72px; opacity: 0.9; }
-.ph-img--a { background: linear-gradient(143.13deg, var(--compact-1) 0%, var(--compact-3) 100%); }
-.ph-img--b { background: linear-gradient(143.13deg, var(--compact-2) 0%, var(--compact-4) 100%); }
-.ph-img--c { background: linear-gradient(143.13deg, var(--compact-3) 0%, var(--compact-5) 100%); }
-.ph-img--d { background: linear-gradient(143.13deg, var(--compact-4) 0%, var(--compact-1) 100%); }
-.ph-img--e { background: linear-gradient(143.13deg, var(--compact-5) 0%, var(--compact-2) 100%); }
-.ph-img--f { background: linear-gradient(143.13deg, var(--compact-1) 0%, var(--compact-4) 100%); }
+.ph-img img { width: auto; height: var(--ph-icon, 40%); max-height: 72px; opacity: 0.9; filter: drop-shadow(var(--shadow-sm)); }
+// Figma 작품 칸은 그라디언트 지점이 14.286% → 85.714% 입니다
+.ph-img--a { background: linear-gradient(143.13deg, var(--compact-1) 14.286%, var(--compact-3) 85.714%); }
+.ph-img--b { background: linear-gradient(143.13deg, var(--compact-2) 14.286%, var(--compact-4) 85.714%); }
+.ph-img--c { background: linear-gradient(143.13deg, var(--compact-3) 14.286%, var(--compact-5) 85.714%); }
+.ph-img--d { background: linear-gradient(143.13deg, var(--compact-4) 14.286%, var(--compact-1) 85.714%); }
+.ph-img--e { background: linear-gradient(143.13deg, var(--compact-5) 14.286%, var(--compact-2) 85.714%); }
+.ph-img--f { background: linear-gradient(143.13deg, var(--compact-1) 14.286%, var(--compact-4) 85.714%); }
 .ph-img--sig { background: var(--grad-signature-v); }
+// Figma TA/PortfolioTile · TA/ArtistCard/Works 칸과 같은 색 조합
+.ph-img--w1 { background: linear-gradient(143.13deg, var(--compact-1) 14.286%, var(--compact-2) 85.714%); }
+.ph-img--w2 { background: linear-gradient(143.13deg, var(--compact-2) 14.286%, var(--compact-3) 85.714%); }
+.ph-img--w3 { background: linear-gradient(143.13deg, var(--compact-3) 14.286%, var(--compact-4) 50%, var(--compact-5) 85.714%); }
+.ph-img--w4 { background: linear-gradient(143.13deg, var(--compact-3) 14.286%, var(--compact-4) 85.714%); }
+// Figma ImagePlaceholder: surface/1 위 gradient/tint, 옅은 테두리, 모서리 12, 아이콘 40px
+.ph-img--tint {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--grad-tint), var(--color-surface-1);
+}
+.ph-img--tint img { height: 40px; }
