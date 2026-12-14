@@ -51,6 +51,8 @@
 .seat__sub { font-size: 12px; line-height: 1.5; color: var(--color-text-tertiary); }
 .seat__line { white-space: nowrap; }
 @media (max-width: 374px) { .seat__sub { font-size: 11px; } }
+// 520~559는 카드가 좁아 "한곳에서 보여 드립니다."가 13px로 한 줄에 들어가지 않아 12px
+@media (min-width: 520px) and (max-width: 559px) { .seat__sub { font-size: 12px !important; } }
 // 520 이상: 세 카드가 폭을 나눠 가짐 (Figma Duo 520, 태블릿 768)
 @media (min-width: 520px) {
   .seat { flex: 1 1 0; width: auto; }
@@ -135,4 +137,6 @@
   .glance__en { font-size: 13px; }
   .glance__desc { font-size: 14px; line-height: 1.5; }
 }
+// 1024~1279는 카드 폭 150px이라 "한곳에서 보여 드립니다."가 들어가도록 좌우 여백 16px, 글자 12px
+@media (min-width: 1024px) and (max-width: 1279px) { .seat { padding-left: 16px; padding-right: 16px; } .seat__sub { font-size: 12px; } }
 @media (min-width: 1280px) { .seat { width: 176px; padding: 24px 22px; } .seat--first .seat__name { font-size: 22px; letter-spacing: -0.44px; } .seat--first { height: 372px; } .seat--empty:nth-child(2) { height: 336px; } .seat--empty:nth-child(3) { height: 300px; } }
