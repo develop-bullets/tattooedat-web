@@ -45,7 +45,7 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
   height: 200px;
   background: var(--grad-signature-v);
 }
-.ex-cover__caption { font-size: 14px; line-height: 20px; color: var(--color-text-primary); white-space: nowrap; }
+.ex-cover__caption { font-size: 14px; line-height: 20px; color: var(--color-text-on-accent); white-space: nowrap; }
 
 // ── 소개 머리 ─────────────────────────────────────────────────
 .ex-profile {
@@ -85,7 +85,10 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
   line-height: 18px;
   font-weight: 600;
   letter-spacing: 0.44px;
-  color: var(--color-text-warm); // 그라디언트 알약 위라 글자는 단색
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .ex-name { font-size: 32px; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; color: var(--color-text-primary); }
 .ex-intro { font-size: 17px; line-height: normal; color: var(--color-text-secondary); }

@@ -29,6 +29,8 @@
   border-radius: 18px;
 }
 .seat--first { height: 196px; background: var(--grad-signature-v); box-shadow: 0 16px 20px rgba(217, 115, 64, 0.25); }
+// 그라디언트 아래쪽(밝은 코랄) 글자는 어두운 색, 위쪽 번호는 밝은 색 그대로 (Figma)
+.seat--first .seat__bottom, .seat--first .seat__name { color: var(--color-text-on-accent); }
 .seat--empty { border: 1px dashed var(--sig-034); background: var(--color-bg-deep); color: var(--color-text-secondary); }
 .seat--empty:nth-child(2) { height: 172px; }
 .seat--empty:nth-child(3) { height: 148px; }

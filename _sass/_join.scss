@@ -250,7 +250,7 @@ fieldset.field > legend { padding: 0; margin-bottom: 8px; }
   appearance: none;
 }
 .f-control textarea { min-height: 120px; resize: vertical; }
-.f-control input::placeholder, .f-control textarea::placeholder { color: var(--color-text-secondary); opacity: 1; }
+.f-control input::placeholder, .f-control textarea::placeholder { color: var(--color-text-tertiary); opacity: 1; }
 .f-control input:focus, .f-control select:focus, .f-control textarea:focus {
   outline: none;
   box-shadow: none;
