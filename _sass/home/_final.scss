@@ -13,10 +13,10 @@
 // 4px 간격 칸 + 위아래 14px 간격 = 32px
 .final__actions { order: 4; width: 100%; margin-top: 18px; justify-content: center; }
 .final__actions .btn { white-space: pre; }
-.final__actions .btn--lg { flex: 0 1 auto; width: 100%; min-height: 52px; }
+.final__actions .btn { flex: 0 1 auto; width: 100%; }
 .final__client { order: 6; margin: 0; font-size: 16px; line-height: 24px; color: var(--color-text-tertiary); }
 @media (min-width: 520px) {
-  .final__actions .btn--lg { width: 360px; max-width: 100%; }
+  .final__actions .btn { width: 360px; max-width: 100%; }
 }
 @media (min-width: 768px) {
   .final__title { font-size: 34px; }
@@ -31,7 +31,7 @@
   .final .final__sub { width: auto; font-size: 18px; letter-spacing: 0.01em; }
   .final__note { width: auto; order: 0; font-size: 16px; line-height: 24px; color: var(--color-text-tertiary); }
   .final__actions { order: 0; width: auto; margin: 0; gap: 12px; flex-wrap: nowrap; }
-  .final__actions .btn--lg { width: 248px; min-height: 60px; height: 60px; }
+  .final__actions .btn { width: 248px; } // 본문 버튼은 모든 화면에서 높이 52px
   .final__client { order: 0; }
 }
 

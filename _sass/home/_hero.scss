@@ -11,9 +11,9 @@
 .hero__eyebrow { font-size: 12px; letter-spacing: 1.2px; }
 .hero__en { font-size: 16px; line-height: normal; }
 .hero__body { font-size: 15px; line-height: 1.6; letter-spacing: -0.01em; }
-.hero__actions { grid-area: actions; display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+// 1023 이하: 함께하기와 예시 보기 버튼을 세로로 쌓습니다(높이 52px, 간격 12px)
+.hero__actions { grid-area: actions; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
 .hero__actions .btn { min-height: 52px; }
-.hero__more { align-self: center; font-size: 14px; font-weight: 500; white-space: pre; }
 .seats { grid-area: seats; margin: 24px 0 0; }
 .glance { grid-area: glance; }
 
@@ -120,8 +120,7 @@
 @media (min-width: 768px) {
   .hero { padding-bottom: 40px; }
   .hero__body { font-size: 16px; }
-  .hero__actions .btn--primary { align-self: flex-start; width: 360px; }
-  .hero__more { font-size: 15px; }
+  .hero__actions .btn { align-self: flex-start; width: 360px; }
   .seat__name { font-size: 16px; }
   .seat--empty .seat__name { font-size: 14px; }
   .seats__caption { font-size: 14px; }

@@ -299,7 +299,8 @@ fieldset.field > legend { padding: 0; margin-bottom: 8px; }
 .f-consents { display: flex; flex-direction: column; gap: 20px; }
 .consent { display: flex; flex-direction: column; gap: 10px; }
 .consent__row { display: flex; justify-content: space-between; align-items: flex-start; gap: 0; }
-.check { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 14px; line-height: 1.5; color: var(--color-text-primary); }
+// 글자를 빠르게 두 번 누르면 글자가 선택돼 칠해지지 않도록 user-select: none (칩과 같음)
+.check { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; -webkit-user-select: none; user-select: none; font-size: 14px; line-height: 1.5; color: var(--color-text-primary); }
 @media (min-width: 520px) and (max-width: 1023px) { .check, .consent__row .consent__more { font-size: 15px; line-height: 1.5; } }
 @media (min-width: 1024px) {
   .consent__row { align-items: center; }
@@ -413,4 +414,42 @@ fieldset.field > legend { padding: 0; margin-bottom: 8px; }
   .done-summary dl > div { font-size: 14px; }
   .join-done__btn { width: 240px; }
   .join-done__note { font-size: 13px; }
+}
+
+// ── 샵 주소 (카카오 우편번호 검색) ─────────────────────────────
+// Figma: 신청서 "샵 주소" 칸, 04-3 주소 검색 열림, 04-4 주소 고른 뒤
+.f-control--search input { padding-left: 48px; }
+.f-control--search.has-clear input { padding-right: 48px; }
+.f-control--search input[readonly] { cursor: pointer; }
+.f-prefix { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); display: flex; color: var(--color-text-secondary); pointer-events: none; }
+.f-clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-md);
+  background: transparent; color: var(--color-text-secondary);
+}
+.f-clear:hover { color: var(--color-text-primary); }
+.field--address.is-abroad .f-control--search input { padding-left: 17px; }
+.field--address.is-abroad .f-prefix { display: none; }
+
+// 주소 검색 창: 1023 이하는 아래에서 올라오는 창, 1024 이상은 가운데 창
+html.is-sheet-open, html.is-sheet-open body { overflow: hidden; }
+.addr-sheet { position: fixed; inset: 0; z-index: 1000; }
+.addr-sheet__scrim { position: absolute; inset: 0; background: var(--color-overlay-scrim); }
+.addr-sheet__panel {
+  position: absolute; left: 0; right: 0; bottom: 0; top: 56px;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  border-radius: 20px 20px 0 0;
+  background: var(--color-bg-base);
+}
+.addr-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.addr-sheet__title { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--color-text-primary); }
+.addr-sheet__close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -10px -10px -10px 0; padding: 0; border: 0; background: transparent; color: var(--color-text-primary); }
+.addr-sheet__body { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 12px; background: var(--color-surface-1); }
+.addr-sheet__loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 20px; font-size: 14px; color: var(--color-text-secondary); text-align: center; }
+.addr-sheet__tip { margin: 0; font-size: 13px; line-height: 20px; color: var(--color-text-secondary); }
+.addr-sheet__manual { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 1024px) {
+  .addr-sheet__panel { left: 50%; right: auto; top: 50%; bottom: auto; width: 520px; height: 640px; max-height: calc(100vh - 80px); padding: 24px; border-radius: 20px; transform: translate(-50%, -50%); }
 }

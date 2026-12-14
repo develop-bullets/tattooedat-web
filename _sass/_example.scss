@@ -170,10 +170,6 @@
 // 작품
 .ex-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
 .example .ex-filter .chip { font-family: inherit; }
-.example .ex-filter .chip.is-selected {
-  min-height: 43px;
-  padding: 10px 16px;
-}
 .ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
 // 전체 보기에서 처음에는 모바일·태블릿 6장, 데스크톱 12장. "작품 더 보기"를 누르면 24장 모두.
 .ex-grid[data-filter="all"]:not(.is-expanded) .ex-grid__item:nth-child(n+7) { display: none; }
@@ -322,8 +318,7 @@
   .ex-meta li, .ex-sec__desc, .ex-qa__a, .ex-origin, .ex-card__lead, .ex-prep__title, .ex-prep__list li, .ex-band__copy { font-size: 14px; }
   .ex-profile__actions { flex-direction: row; gap: 12px; width: auto; }
   .ex-profile__actions .ex-cbtn { flex: none; }
-  .ex-profile__actions .ex-cbtn--dm { width: 170px; }
-  .ex-profile__actions .ex-cbtn--kakao, .ex-profile__actions .ex-cbtn--ig { width: 140px; }
+  .ex-profile__actions .ex-cbtn { width: 152px; } // 세 버튼 같은 폭
 
   .ex-body__inner { flex-direction: row; align-items: flex-start; gap: 48px; padding-top: 48px; padding-bottom: 96px; }
   .ex-main { flex: 1 1 0; }
