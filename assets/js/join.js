@@ -88,6 +88,31 @@
   };
   syncKakao();
 
+  // ── 주 장르 "직접 입력"을 고르면 입력칸이 열리고 필수 ─
+  var OTHER = "직접 입력";
+  var otherOn = function () { return checkedValues("styles").indexOf(OTHER) !== -1; };
+  var otherBox = $("[data-styles-other]", form);
+  var syncOther = function () {
+    var on = otherOn();
+    otherBox.hidden = !on;
+    form.elements.styles_other.required = on;
+    form.elements.styles_other.disabled = !on;
+  };
+  // 적어 주신 장르를 쉼표 따위로 나눠 목록으로 만듭니다 (한 개당 30자까지)
+  var otherList = function () {
+    var out = [];
+    val("styles_other").split(/[,，、·]/).forEach(function (v) {
+      v = v.replace(/\s+/g, " ").trim().slice(0, 30);
+      if (v && out.indexOf(v) === -1) out.push(v);
+    });
+    return out;
+  };
+  syncOther();
+  $('[data-field="styles"]', form).addEventListener("change", function (ev) {
+    syncOther();
+    if (ev.target.value === OTHER && ev.target.checked) form.elements.styles_other.focus();
+  });
+
   // ── 동의 "내용 보기" ─────────────────────────────────
   $$("button.consent__more", form).forEach(function (b) {
     b.addEventListener("click", function () {
@@ -120,6 +145,7 @@
     }
     var styles = checkedValues("styles").length;
     if (!styles) e.styles = "empty";
+    if (otherOn() && !otherList().length) e.styles_other = "empty";
     var y = val("since_year");
     var now = new Date().getFullYear();
     if (!y) e.since_year = "empty";
@@ -153,7 +179,7 @@
 
   var render = function () {
     var e = check();
-    var names = ["applicant_type", "artist_name", "intro", "country", "city", "instagram", "channels", "booking_status", "kakao_link", "styles", "since_year", "contact_name", "email", "phone"];
+    var names = ["applicant_type", "artist_name", "intro", "country", "city", "instagram", "channels", "booking_status", "kakao_link", "styles", "styles_other", "since_year", "contact_name", "email", "phone"];
     names.forEach(function (n) { showField(n, (attempted || touched[n]) && e[n]); });
     var consentBad = false;
     ["privacy", "photos", "terms", "age"].forEach(function (c) {
@@ -259,6 +285,15 @@
       var n = el.name;
       if (!n || done[n]) return;
       if (!optionalOk && OPTIONAL.indexOf(n) !== -1) { done[n] = 1; return; }
+      if (n === "styles_other") { done[n] = 1; return; }
+      if (n === "styles") {
+        // "직접 입력" 대신 적어 주신 장르를 넣습니다
+        var list = checkedValues("styles").filter(function (v) { return v !== OTHER; });
+        if (otherOn()) {
+          otherList().forEach(function (v) { if (list.indexOf(v) === -1) list.push(v); });
+        }
+        data.append(n, list.join(" · ")); done[n] = 1; return;
+      }
       if (multi[n]) { data.append(n, checkedValues(n).join(" · ")); done[n] = 1; return; }
       if (el.type === "radio") { data.append(n, checkedValues(n)[0] || ""); done[n] = 1; return; }
       if (el.type === "checkbox") { data.append(n, el.checked ? "yes" : "no"); done[n] = 1; return; }
