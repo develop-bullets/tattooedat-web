@@ -418,9 +418,15 @@ fieldset.field > legend { padding: 0; margin-bottom: 8px; }
 
 // ── 샵 주소 (카카오 우편번호 검색) ─────────────────────────────
 // Figma: 신청서 "샵 주소" 칸, 04-3 주소 검색 열림, 04-4 주소 고른 뒤
-.f-control--search input { padding-left: 48px; }
-.f-control--search.has-clear input { padding-right: 48px; }
-.f-control--search input[readonly] { cursor: pointer; }
+// 돋보기·지우기 자리. 누름(포커스)·오류 상태는 테두리가 두꺼워지는 만큼 여백을 줄이는 규칙이 있어서,
+// 같은 상태마다 여기서 다시 정합니다(테두리 1 / 1.5 / 2px → 48 / 47.5 / 47px).
+.f-control.f-control--search input { padding-left: 48px; }
+.f-control.f-control--search input:focus { padding-left: 47.5px; }
+.field.is-error .f-control.f-control--search input { padding-left: 47px; }
+.f-control.f-control--search.has-clear input { padding-right: 48px; }
+.f-control.f-control--search.has-clear input:focus { padding-right: 47.5px; }
+.field.is-error .f-control.f-control--search.has-clear input { padding-right: 47px; }
+.f-control--search input[readonly] { cursor: pointer; caret-color: transparent; } // 누르면 검색 창이 열리는 칸이라 깜빡이는 커서를 숨깁니다
 .f-prefix { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); display: flex; color: var(--color-text-secondary); pointer-events: none; }
 .f-clear {
   position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
@@ -429,7 +435,9 @@ fieldset.field > legend { padding: 0; margin-bottom: 8px; }
   background: transparent; color: var(--color-text-secondary);
 }
 .f-clear:hover { color: var(--color-text-primary); }
-.field--address.is-abroad .f-control--search input { padding-left: 17px; }
+.field--address.is-abroad .f-control.f-control--search input { padding-left: 17px; }
+.field--address.is-abroad .f-control.f-control--search input:focus { padding-left: 16.5px; }
+.field--address.is-abroad.is-error .f-control.f-control--search input { padding-left: 16px; }
 .field--address.is-abroad .f-prefix { display: none; }
 
 // 주소 검색 창: 1023 이하는 아래에서 올라오는 창, 1024 이상은 가운데 창
