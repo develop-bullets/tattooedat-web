@@ -8,7 +8,7 @@
 .faq__tabs { display: none; }
 .faq__tabs .chip { white-space: pre; }
 
-.faq__panel { display: flex; flex-direction: column; width: 100%; max-width: 960px; margin: 16px auto 0; }
+.faq__panel { display: flex; flex-direction: column; width: 100%; max-width: 960px; margin: 24px auto 0; }
 .qa { border-bottom: 1px solid var(--color-border-subtle); }
 .qa--cost { order: -1; }   // 스크립트 없이도 모바일에서는 비용 질문이 먼저 (faq.js가 문서 순서도 맞춥니다)
 .qa--d { display: none; }  // 고객 상담 질문은 데스크톱에만
@@ -49,7 +49,7 @@
   .faq .eyebrow { line-height: 24px; }
   .faq__eyebrow-ko { letter-spacing: 0.32px; }
   .faq .title-lg { font-size: 40px; line-height: 1.35; }
-  .faq__tabs { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
+  .faq__tabs { display: flex; justify-content: center; gap: 8px; margin-top: 48px; }  // 다른 섹션의 제목–내용 간격 48과 맞춤
   .faq__panel { margin-top: 32px; }
   .qa--cost { order: 0; }
   .qa--d { display: block; }
