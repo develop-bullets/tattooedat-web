@@ -89,7 +89,7 @@ join_endpoint: "https://script.google.com/macros/s/AKfy...../exec"
 
 다른 사람이 같은 도메인을 자기 페이지에 쓰지 못하게 막는 단계입니다.
 
-1. 깃헙 오른쪽 위 프로필 또는 조직(`develop-bullets`) **Settings > Pages > Add a domain**에 `tattooedat.com`을 넣습니다.
+1. 깃헙 오른쪽 위 프로필 또는 조직(`develop-bullets`) **Settings > Pages > Add a domain**에 `tattooedat.com`을 넣습니다. (www 없이 넣어야 `www.tattooedat.com`까지 함께 보호됩니다.)
 2. 깃헙이 알려 주는 TXT 레코드(이름 `_github-pages-challenge-…`, 값 한 줄)를 아래 3-2에서 함께 추가합니다.
 3. 레코드가 퍼지면 **Verify**를 누릅니다.
 
@@ -110,12 +110,12 @@ IP 주소는 깃헙 공식 문서("Managing a custom domain for your GitHub Page
 
 ### 3-3. 저장소에 도메인 넣기
 
-1. 저장소 **Settings > Pages > Custom domain**에 `tattooedat.com`을 넣고 저장합니다. (저장소에 이미 `CNAME` 파일이 들어 있습니다.)
+1. 저장소 **Settings > Pages > Custom domain**에 `www.tattooedat.com`을 넣고 저장합니다. (저장소의 `CNAME` 파일에도 같은 주소가 들어 있습니다.) 대표 주소는 www가 붙은 주소이고, `tattooedat.com`으로 들어오면 깃헙이 `www.tattooedat.com`으로 넘겨 줍니다.
 2. DNS 확인이 끝나면 **Enforce HTTPS**를 켭니다. 인증서 발급에 몇 분에서 하루 정도 걸릴 수 있습니다.
 
 ### 확인
 
-- `https://tattooedat.com`과 `https://www.tattooedat.com`이 모두 사이트로 열리면 끝입니다.
+- `https://www.tattooedat.com`이 열리고, `https://tattooedat.com`으로 들어가면 `https://www.tattooedat.com`으로 넘어가면 끝입니다.
 - 신청서에서 시험 신청을 한 번 보내고, 시트에 한 줄이 생기고 알림 메일이 오는지 확인합니다. 확인한 뒤 시험 줄은 지워 주세요.
 
 ---
