@@ -20,7 +20,7 @@
 // 자리 세 개
 .seats__row { display: flex; align-items: flex-end; gap: 10px; }
 .seats { min-width: 0; }
-// 폰(390·360)에서는 Figma처럼 카드 폭을 고정해 둘째 줄이 두 줄을 지키고, 셋째 카드는 화면 오른쪽에 살짝 걸립니다.
+// 폰(390·360)에서는 Figma처럼 카드 폭을 고정해 둘째 줄이 두 줄을 지키고, 셋째 카드는 화면 오른쪽에 살짝 걸려 좌우로 밀 수 있음을 알려 줍니다.
 .seat {
   flex: none;
   width: 150px;
@@ -51,9 +51,25 @@
 .seat__sub { font-size: 12px; line-height: 1.5; color: var(--color-text-tertiary); }
 .seat__line { white-space: nowrap; }
 @media (max-width: 374px) { .seat__sub { font-size: 11px; } }
+// 1023 이하: 카드가 화면보다 넓으면 좌우로 밀어서 봅니다. 화면 끝까지 밀리도록 좌우 여백만큼 바깥으로 늘리고,
+// 첫 카드 그림자가 잘리지 않게 아래 여백을 두었다가 같은 만큼 당깁니다. 마지막 카드 뒤 여백은 ::after로 둡니다(iOS Safari).
+@media (max-width: 1023px) {
+  .seats__row {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--side);
+    scrollbar-width: none;
+    margin: -8px calc(var(--side) * -1) -28px;
+    padding: 8px 0 28px var(--side);
+  }
+  .seats__row::-webkit-scrollbar { display: none; }
+  .seats__row::after { content: ""; flex: none; width: calc(var(--side) - 10px); height: 1px; }
+  .seat { scroll-snap-align: start; }
+}
 // 520 이상: 세 카드가 폭을 나눠 가짐 (Figma Duo 520, 태블릿 768)
 @media (min-width: 520px) {
-  // Figma 520: 카드 최소 160px. 화면이 좁으면 390처럼 셋째 카드가 살짝 잘려 보이고, 넓으면 늘어남
+  // Figma 520: 카드 최소 160px. 화면이 좁으면 390처럼 셋째 카드가 살짝 걸리고(좌우로 밀어서 봄), 넓으면 늘어남
   .seat { flex: 1 0 160px; width: auto; }
   .seat__name { font-size: 16px; }
   .seat--empty .seat__name { font-size: 14px; }

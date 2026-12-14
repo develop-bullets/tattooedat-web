@@ -56,9 +56,10 @@
 .pcard__genres { display: flex; flex-wrap: wrap; gap: 8px; }
 .pcard__genres .chip { cursor: default; pointer-events: none; }
 .pcard__quote { font-size: 15px; line-height: 1.5; color: var(--color-text-primary); }
-.pcard__actions { align-self: stretch; display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+// 세로로 쌓는 버튼은 사이트 전체에서 높이 52px, 간격 12px로 맞춥니다
+.pcard__actions { align-self: stretch; display: flex; flex-direction: column; gap: 12px; padding-top: 6px; }
 .pcard__btn { width: 100%; }
-.pcard__dm { min-height: 48px; height: 48px; padding: 0 14px; gap: 6px; }
+.pcard__dm { padding: 0 14px; gap: 6px; }
 @media (min-width: 768px) {
   .pcard__name { font-size: 31px; }
   .pcard__meta { font-size: 14px; }

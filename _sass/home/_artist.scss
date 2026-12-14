@@ -85,6 +85,7 @@ $artist-tiles: (
   .feature__visual--rows p { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
   .feature__visual--rows img { flex: none; }
   .feature__visual--rows .feature__shop { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--color-text-primary); }
+  .feature__shop-row { display: flex; align-items: center; gap: 8px; }
 
   // 이야기
   .feature__visual--quote { gap: 12px; }

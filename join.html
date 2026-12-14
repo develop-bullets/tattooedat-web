@@ -28,8 +28,8 @@ scripts:
         <li class="join-steps__pill"><span class="join-steps__num">3</span><span class="pre">페이지 공개</span></li>
       </ol>
       <ul class="join-facts j-m-flex" aria-label="함께하기 안내">
-        <li>{% include icons/shield-check.html size=14 %}수수료 없음</li>
-        <li>{% include icons/shield-check.html size=14 %}해외 신청 가능</li>
+        <li>{% include icons/check.html size=14 stroke=2 %}비용·수수료 없음</li>
+        <li>{% include icons/check.html size=14 stroke=2 %}해외에서도 신청 가능</li>
       </ul>
     </div>
 
@@ -207,7 +207,7 @@ scripts:
         {% include join/field.html id="f-favs" name="favorite_posts" label="꼭 싣고 싶은 작품" placeholder="인스타그램 게시물 링크, 3개까지" max=400 helper="비워 두시면 타투드앳이 고르고,^ 페이지 공개 전에 함께 확인합니다." %}
         {% include join/field.html id="f-since" name="since_year" label="활동 시작 연도" req=true placeholder="예: 2016" max=4 im="numeric" pattern="[0-9]{4}" err="활동을 시작한 연도를 네 자리 숫자로 적어 주세요." %}
         {% include join/field.html id="f-awards" name="awards" label="수상 · 경력 · 전시" placeholder="예: 2023 서울 타투 컨벤션 참가" max=300 %}
-        {% include join/field.html id="f-story" name="story" label="이야기" area=true placeholder="무엇을, 왜 그리는지 자유롭게 적어 주세요" max=2000 helper="비워 두셔도 됩니다. 인터뷰에서 함께 채웁니다." %}
+        {% include join/field.html id="f-story" name="story" label="이야기" area=true placeholder="주로 하시는 작업과, 작업할 때 가장 신경 쓰시는 점을 편하게 적어 주세요" max=2000 helper="비워 두셔도 됩니다. 인터뷰에서 함께 채웁니다." %}
       </section>
 
       <!-- 5. 연락받을 곳 -->
@@ -296,7 +296,7 @@ scripts:
       </div>
     </form>
   </div>
-  <p class="container join-after j-m">신청서를 살펴본 뒤 이메일이나 휴대폰으로 직접 연락드립니다.</p>
+  <p class="container join-after j-m">보내주신 작품을 살펴보고, 적어 주신 이메일이나 휴대폰으로 연락드립니다.</p>
 </section>
 </div>
 
