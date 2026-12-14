@@ -41,7 +41,6 @@
 .seat__bottom { display: flex; flex-direction: column; gap: 4px; }
 .seat__name { font-size: 15px; line-height: normal; font-weight: 700; color: var(--color-text-primary); }
 .seat--empty .seat__name { font-size: 13px; font-weight: 600; color: var(--color-text-secondary); }
-.seat__en { font-size: 11px; line-height: normal; }
 .seat__note { font-size: 13px; line-height: 1.5; }
 .seats__caption { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
 
@@ -109,8 +108,6 @@
   .seat--empty .seat__icon { height: 22px; }
   .seat__name { font-size: 22px; letter-spacing: -0.44px; }
   .seat--empty .seat__name { font-size: 16px; }
-  .seat__en { font-size: 13px; }
-  .seat--empty .seat__en { font-size: 12px; }
   .seats__caption { margin-top: 20px; font-size: 14px; }
   .glance { margin-top: 56px; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--radius-2xl); }
   .glance__cell { padding: 28px; gap: 8px; border: 0 !important; }
