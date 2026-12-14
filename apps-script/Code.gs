@@ -51,10 +51,10 @@ var FIELDS = [
 ];
 
 // 선택 동의가 없으면 저장하지 않는 항목 (사이트의 join.js OPTIONAL 과 같아야 합니다)
-var OPTIONAL = ['studio_name', 'studio_address', 'resume_when', 'other_links', 'hours', 'languages', 'favorite_posts', 'awards', 'story'];
+var OPTIONAL = ['studio_name', 'studio_address', 'resume_when', 'other_links', 'languages', 'favorite_posts', 'awards', 'story'];
 
 var REQUIRED = ['applicant_type', 'artist_name', 'intro', 'country', 'city', 'instagram', 'channels',
-  'booking_status', 'styles', 'since_year', 'contact_name', 'email', 'phone'];
+  'booking_status', 'hours', 'styles', 'since_year', 'contact_name', 'email', 'phone'];
 
 var REQUIRED_CONSENTS = ['agree_privacy', 'agree_photos', 'agree_terms', 'agree_age'];
 
