@@ -152,7 +152,6 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
 .example .ex-filter .chip.is-selected {
   min-height: 43px;
   padding: 10px 16px;
-  background: var(--grad-tint) padding-box, linear-gradient(var(--color-bg-deep), var(--color-bg-deep)) padding-box, var(--grad-line) border-box;
 }
 .ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
 .ex-grid[data-filter="all"] .ex-grid__item:nth-child(n+7) { display: none; }

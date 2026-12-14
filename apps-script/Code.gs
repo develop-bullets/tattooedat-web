@@ -29,6 +29,7 @@ var FIELDS = [
   ['instagram', '인스타그램 계정'],
   ['channels', '상담 받는 곳'],
   ['booking_status', '상담 여부'],
+  ['resume_when', '다시 상담 받는 시기'],
   ['kakao_link', '카카오톡 오픈채팅 링크'],
   ['other_links', '그 밖의 상담 링크'],
   ['hours', '운영 시간'],
@@ -50,7 +51,7 @@ var FIELDS = [
 ];
 
 // 선택 동의가 없으면 저장하지 않는 항목 (사이트의 join.js OPTIONAL 과 같아야 합니다)
-var OPTIONAL = ['studio_name', 'studio_address', 'other_links', 'hours', 'languages', 'favorite_posts', 'awards', 'story'];
+var OPTIONAL = ['studio_name', 'studio_address', 'resume_when', 'other_links', 'hours', 'languages', 'favorite_posts', 'awards', 'story'];
 
 var REQUIRED = ['applicant_type', 'artist_name', 'intro', 'country', 'city', 'instagram', 'channels',
   'booking_status', 'styles', 'since_year', 'contact_name', 'email', 'phone'];
@@ -60,7 +61,7 @@ var REQUIRED_CONSENTS = ['agree_privacy', 'agree_photos', 'agree_terms', 'agree_
 // 항목별 최대 길이 (사이트의 maxlength 와 같음)
 var MAX = {
   applicant_type: 20, artist_name: 40, intro: 40, country: 40, city: 60, studio_name: 60,
-  studio_address: 120, instagram: 30, channels: 200, booking_status: 20, kakao_link: 200,
+  studio_address: 120, instagram: 30, channels: 200, booking_status: 20, resume_when: 60, kakao_link: 200,
   other_links: 300, hours: 100, languages: 200, styles: 300, favorite_posts: 400, since_year: 4,
   awards: 300, story: 2000, contact_name: 40, email: 120, phone: 30
 };

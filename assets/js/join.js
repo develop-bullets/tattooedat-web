@@ -25,7 +25,7 @@
   $$(".f-help", form).forEach(function (h) { h.setAttribute("data-help-html", h.innerHTML); });
 
   // 선택 동의가 있어야 보내는 항목
-  var OPTIONAL = ["studio_name", "studio_address", "other_links", "hours", "languages", "favorite_posts", "awards", "story"];
+  var OPTIONAL = ["studio_name", "studio_address", "resume_when", "other_links", "hours", "languages", "favorite_posts", "awards", "story"];
 
   var CHIP_ERR = {
     applicant_type: "신청 유형을 골라 주세요.",
@@ -121,6 +121,18 @@
       if (ev.target.value === OTHER && ev.target.checked) form.elements[OTHER_FIELD[name]].focus();
     });
   });
+
+  // ── "잠시 쉬는 중"을 고르면 다시 상담 받는 시기 칸이 열립니다 (선택) ─
+  var PAUSE = "잠시 쉬는 중";
+  var syncPause = function () {
+    var on = checkedValues("booking_status")[0] === PAUSE;
+    var input = form.elements.resume_when;
+    $('[data-pause-for="booking_status"]', form).hidden = !on;
+    input.disabled = !on;
+    if (!on) input.value = "";
+  };
+  syncPause();
+  $('[data-field="booking_status"]', form).addEventListener("change", syncPause);
 
   // ── 국가 "직접 입력"을 고르면 입력칸이 열리고 필수 ─────
   var countryOn = function () { return form.elements.country.value === OTHER; };

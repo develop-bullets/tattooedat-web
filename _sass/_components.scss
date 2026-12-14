@@ -160,12 +160,12 @@
 .chip.is-selected, .chip[aria-selected="true"] {
   border-width: 1.5px;
   padding: 10.5px 16.5px;
-  background: var(--grad-tint) padding-box;
+  background: var(--grad-warm) border-box;
+  color: var(--color-text-on-accent);
   font-weight: 700;
 }
-// Figma: 선택된 칩은 바탕 없이 gradient/tint만, 테두리는 gradient/line 1.5px
-.chip.is-selected::before, .chip[aria-selected="true"]::before { @include grad-ring(var(--grad-line), 1.5px); }
-.chip.is-selected:hover, .chip[aria-selected="true"]:hover { background: linear-gradient(var(--color-state-hover), var(--color-state-hover)) padding-box, var(--grad-tint) padding-box; }
+// Figma Chip State=Selected: gradient/warm 채움, 글자 text/on-accent Bold (대비 5.6 이상)
+.chip.is-selected:hover, .chip[aria-selected="true"]:hover { background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)) border-box, var(--grad-warm) border-box; }
 .chip[disabled], .chip.is-disabled, .chip[aria-disabled="true"] {
   color: var(--color-text-tertiary);
   cursor: not-allowed;

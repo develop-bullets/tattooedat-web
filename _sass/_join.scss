@@ -278,9 +278,11 @@ fieldset.field > legend { padding: 0; margin-bottom: 8px; }
 .chip--input.is-on {
   border-width: 1.5px;
   padding: 10.5px 16.5px;
-  background: var(--grad-tint) padding-box, linear-gradient(var(--color-surface-2), var(--color-surface-2)) padding-box, var(--grad-line) border-box;
+  background: var(--grad-warm) border-box;
+  color: var(--color-text-on-accent);
   font-weight: 700;
 }
+.chip--input.is-on:hover { background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)) border-box, var(--grad-warm) border-box; }
 .chip--input.is-focus { box-shadow: var(--focus-ring); }
 .chip--input.is-disabled { color: var(--color-text-tertiary); cursor: not-allowed; background: var(--color-surface-2); border-color: var(--color-border-subtle); }
 .field--chips.is-error .chip--input:not(.is-on) { background: linear-gradient(var(--color-surface-2), var(--color-surface-2)) padding-box, linear-gradient(var(--color-state-error), var(--color-state-error)) border-box; }

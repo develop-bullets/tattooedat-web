@@ -175,6 +175,9 @@ scripts:
           {% include join/field.html id="f-channels-other" name="channels_other" label="직접 입력한 상담 채널" req=true placeholder="상담 받는 곳을 적어 주세요. 예: 라인, 텔레그램" max=60 helper="여러 개는 쉼표로 나눠 적어 주세요." err="직접 입력할 상담 채널을 적어 주세요." %}
         </div>
         {% include join/chips.html id="f-status" name="booking_status" label="지금 상담을 받으시나요?" req=true kind="radio" options="상담 받는 중|잠시 쉬는 중" checked="상담 받는 중" helper="타투이스트 카드에 상담 가능 여부로 보입니다.^ 바뀌면 언제든 알려 주세요." %}
+        <div class="f-sub" data-pause-for="booking_status" hidden>
+          {% include join/field.html id="f-resume" name="resume_when" label="다시 상담 받는 시기" placeholder="예: 2027년 3월부터, 아직 미정" max=60 helper="정해지지 않았다면 비워 두셔도 됩니다." %}
+        </div>
         {% include join/field.html id="f-kakao" name="kakao_link" label="카카오톡 오픈채팅 링크" cond=true type="url" placeholder="open.kakao.com/…" max=200 helper="카카오톡을 고르면 꼭 적어 주세요." err="카카오톡을 고르셨다면 오픈채팅 링크를 적어 주세요." im="url" %}
         {% include join/field.html id="f-links" name="other_links" label="그 밖의 상담 링크" placeholder="이메일, 웹사이트 주소, 그 밖의 연락처" max=300 helper="고른 채널의 연락처나 링크를 적어 주세요." %}
         {% include join/field.html id="f-hours" name="hours" label="운영 시간" placeholder="예: 화–토 12:00–20:00 · 일·월 휴무" max=100 %}
@@ -247,7 +250,7 @@ scripts:
           <div class="consent__detail" id="c-optional" hidden>
             <dl>
               <dt>목적</dt><dd>소개 페이지에 샵 정보, 상담 안내, 경력과 이야기를 더 자세히 싣기 위해</dd>
-              <dt>항목</dt><dd>샵 이름, 샵 상세 주소, 그 밖의 상담 링크, 운영 시간, 상담 가능 언어, 꼭 싣고 싶은 작품, 수상·경력·전시, 이야기</dd>
+              <dt>항목</dt><dd>샵 이름, 샵 상세 주소, 그 밖의 상담 링크, 다시 상담 받는 시기, 운영 시간, 상담 가능 언어, 꼭 싣고 싶은 작품, 수상·경력·전시, 이야기</dd>
               <dt>보유 기간</dt><dd>필수 항목과 같습니다.</dd>
               <dt>거부할 권리</dt><dd>동의하지 않으셔도 함께하기를 신청하실 수 있습니다. 이때 선택 항목은 빼고 보냅니다.</dd>
             </dl>
