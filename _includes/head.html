@@ -4,6 +4,9 @@
   <meta name="theme-color" content="#08090a">
   <meta name="color-scheme" content="dark">
   {% seo %}
+  {%- assign og_img = page.image.path | default: site.defaults[0].values.image.path | default: '/assets/img/og-card.png' -%}
+  <meta property="og:image:secure_url" content="{{ og_img | absolute_url }}">
+  <meta property="og:image:type" content="image/png">
   <link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" sizes="32x32">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/fonts/pretendard/pretendard.css' | relative_url }}">
