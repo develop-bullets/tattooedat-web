@@ -395,7 +395,7 @@
 
   // ── 미리보기 ─────────────────────────────────────────
   // ?state=error: 빈 칸 두 곳(활동명, 한 줄 소개)이 표시된 화면
-  // ?state=done: 가상 예시로 채운 완료 화면
+  // ?state=done: 예시로 채운 완료 화면
   var setVal = function (name, v) { if (form.elements[name]) form.elements[name].value = v; };
   var tick = function (name, v) {
     $$('input[name="' + name + '"]', form).forEach(function (i) { if (i.value === v) i.checked = true; });
@@ -405,7 +405,7 @@
     setVal("instagram", "gyeol.example");
     tick("styles", "블랙워크");
     setVal("since_year", "2016");
-    setVal("contact_name", "가상 예시");
+    setVal("contact_name", "예시");
     setVal("email", "name@example.com");
     setVal("phone", "+82 10-0000-0000");
     ["agree_privacy", "agree_photos", "agree_terms", "agree_age"].forEach(function (n) { form.elements[n].checked = true; });
@@ -414,7 +414,7 @@
     render();
   } else if (previewState === "done") {
     var sumTitle = $("[data-summary-title]");
-    if (sumTitle) sumTitle.textContent = "보내주신 내용  ·  가상 예시";
+    if (sumTitle) sumTitle.textContent = "보내주신 내용  ·  예시";
     var demo = new URLSearchParams();
     demo.append("artist_name", "스튜디오 결");
     demo.append("instagram", "gyeol.example");

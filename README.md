@@ -8,7 +8,7 @@ tattooedat.com 의 정적 사이트입니다. 깃헙 페이지가 Jekyll 로 그
 |---|---|---|
 | `/` | 오픈 첫 화면 | `index.html`, `_includes/home/`, `_sass/home/` |
 | `/join/` | 함께하기 신청서 (오류·완료 화면 포함) | `join.html`, `_includes/join/`, `_sass/_join.scss`, `assets/js/join.js` |
-| `/example/` | 타투이스트 페이지 가상 예시 | `example.html`, `_includes/example/`, `_sass/_example.scss` |
+| `/example/` | 타투이스트 페이지 예시 | `example.html`, `_includes/example/`, `_sass/_example.scss` |
 | `/terms/` | 이용약관 (초안) | `terms.html`, `_includes/legal/`, `_sass/_legal.scss` |
 | `/privacy/` | 개인정보처리방침 (초안) | `privacy.html` |
 

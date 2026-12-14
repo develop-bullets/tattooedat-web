@@ -14,7 +14,7 @@
   </div>
   <ul class="ex-grid" data-filter="all">
     {%- for g in genres %}
-    <li class="ex-grid__item" data-genre="{{ g }}"><button class="ex-tile ex-tile--{{ tones[forloop.index0] }}" type="button" data-ex-demo aria-label="작품 {{ forloop.index }} · 사진 자리 · 가상 예시">{% include example/tk.html size=48 class="ex-tk--photo" %}</button></li>
+    <li class="ex-grid__item" data-genre="{{ g }}"><button class="ex-tile ex-tile--{{ tones[forloop.index0] }}" type="button" data-ex-demo aria-label="작품 {{ forloop.index }} · 사진 자리 · 예시">{% include example/tk.html size=48 class="ex-tk--photo" %}</button></li>
     {%- endfor %}
   </ul>
   <div class="ex-works__foot">
