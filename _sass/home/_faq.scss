@@ -2,13 +2,13 @@
 // Figma: 모바일 390·360 (57:1603, 76:4488), 태블릿 768 (76:3148, 모바일 배치), 데스크톱 1440 (52:1722)
 // 1024 아래: 탭 없음, 바탕 없음, 다섯 질문(비용 먼저, 펼침) · 1024 이상: 탭, 모든 답 펼침, 화살표 없음
 .section.faq { background: transparent; padding: 40px 0; }
-.faq__head { gap: 10px; }
+.faq__head { gap: 10px; align-items: center; text-align: center; }  // 사용자 요청: 제목·탭·질문 목록을 가운데 열에
 .faq .eyebrow { line-height: normal; }
 .faq .title-lg { font-size: 24px; line-height: 1.4; letter-spacing: -0.02em; }
 .faq__tabs { display: none; }
 .faq__tabs .chip { white-space: pre; }
 
-.faq__panel { display: flex; flex-direction: column; margin-top: 16px; }
+.faq__panel { display: flex; flex-direction: column; width: 100%; max-width: 960px; margin: 16px auto 0; }
 .qa { border-bottom: 1px solid var(--color-border-subtle); }
 .qa--cost { order: -1; }   // 스크립트 없이도 모바일에서는 비용 질문이 먼저 (faq.js가 문서 순서도 맞춥니다)
 .qa--d { display: none; }  // 고객 상담 질문은 데스크톱에만
@@ -45,12 +45,12 @@
 // 데스크톱 1024+
 @media (min-width: 1024px) {
   .section.faq { background: var(--color-surface-1); padding: 104px 0; }
-  .faq__head { gap: 12px; align-items: flex-start; text-align: left; }
+  .faq__head { gap: 12px; }
   .faq .eyebrow { line-height: 24px; }
   .faq__eyebrow-ko { letter-spacing: 0.32px; }
   .faq .title-lg { font-size: 40px; line-height: 1.35; }
-  .faq__tabs { display: flex; justify-content: flex-start; gap: 8px; margin-top: 12px; }
-  .faq__panel { max-width: 960px; margin: 32px 0 0; }
+  .faq__tabs { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
+  .faq__panel { margin-top: 32px; }
   .qa--cost { order: 0; }
   .qa--d { display: block; }
   .qa summary { padding: 24px 0 0; font-size: 16px; line-height: 24px; cursor: default; }
