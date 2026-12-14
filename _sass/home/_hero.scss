@@ -34,8 +34,8 @@
 .seat--empty { border: 1px dashed var(--sig-034); background: var(--color-bg-deep); color: var(--color-text-secondary); }
 .seat--empty:nth-child(2) { height: 172px; }
 .seat--empty:nth-child(3) { height: 148px; }
-.seat__top { display: flex; align-items: center; justify-content: space-between; }
-.seat__num { font-size: 12px; font-weight: 600; letter-spacing: 0.48px; }
+// 순서를 매기지 않도록 번호 없이 아이콘만 둡니다
+.seat__top { display: flex; align-items: center; justify-content: flex-end; }
 .seat__icon { height: 20px; width: auto; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)); }
 .seat--empty .seat__icon { height: 16px; opacity: 0.55; }
 .seat__bottom { display: flex; flex-direction: column; gap: 4px; }
@@ -105,8 +105,7 @@
   .seat--empty:nth-child(2) { height: 308px; }
   .seat--empty:nth-child(3) { height: 276px; }
   .seat__bottom { gap: 6px; }
-  .seat__num { font-size: 15px; letter-spacing: 0.6px; }
-  .seat__icon { height: 28px; }
+    .seat__icon { height: 28px; }
   .seat--empty .seat__icon { height: 22px; }
   .seat__name { font-size: 22px; letter-spacing: -0.44px; }
   .seat--empty .seat__name { font-size: 16px; }
