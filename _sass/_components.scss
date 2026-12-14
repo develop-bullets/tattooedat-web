@@ -20,7 +20,7 @@
   font-weight: 600;
   letter-spacing: 1.2px;
   white-space: pre-wrap;
-  background: var(--grad-line);
+  background: var(--grad-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -115,7 +115,7 @@
 .btn--block { width: 100%; }
 .btn[disabled], .btn.is-disabled {
   background: var(--color-surface-disabled);
-  color: var(--color-text-disabled);
+  color: var(--color-text-disabled-readable);
   cursor: not-allowed;
   border-color: var(--color-border-subtle);
 }
@@ -127,7 +127,7 @@
 .btn--booking {
   background: var(--color-surface-disabled);
   border: 1px dashed var(--color-border-subtle);
-  color: var(--color-text-disabled);
+  color: var(--color-text-disabled-readable);
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -167,7 +167,7 @@
 .chip.is-selected::before, .chip[aria-selected="true"]::before { @include grad-ring(var(--grad-line), 1.5px); }
 .chip.is-selected:hover, .chip[aria-selected="true"]:hover { background: linear-gradient(var(--color-state-hover), var(--color-state-hover)) padding-box, var(--grad-tint) padding-box; }
 .chip[disabled], .chip.is-disabled, .chip[aria-disabled="true"] {
-  opacity: 0.4;
+  color: var(--color-text-tertiary);
   cursor: not-allowed;
   background: var(--color-surface-2);
   border-color: var(--color-border-subtle);

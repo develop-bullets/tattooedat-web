@@ -16,7 +16,10 @@
   --color-text-warm: #d1ccc4;
   --color-text-disabled: #5c5f63;
   --color-text-on-accent: #0d0e0f;
-  --color-text-error: #c62f3a;
+  // 글자용 오류 빨강: Figma #c62f3a는 어두운 바탕에서 대비 3.1~3.7이라, 글자에만 밝힌 값(대비 5.0 이상)을 씁니다. 테두리는 --color-state-error 그대로.
+  --color-text-error: #ec6a72;
+  // 비활성 글자: Figma #5c5f63은 회색 바탕에서 대비 2.4라 읽기 어려워 tertiary(대비 4.7 이상)로 올립니다.
+  --color-text-disabled-readable: #8d8f93;
   --color-focus-ring: #d39248;
   --color-state-error: #c62f3a;
   --color-state-success: #2e7a63;
@@ -64,6 +67,8 @@
   --grad-warm: linear-gradient(90deg, #c57759 0%, #d16f4f 18.182%, #d5704c 36.364%, #d48c46 72.727%, #d39248 100%);
   --grad-line: linear-gradient(90deg, #61706f 0%, #888577 35%, #d16f4f 70%, #d39248 100%);
   --grad-line-soft: linear-gradient(90deg, rgba(97, 112, 111, 0.55) 0%, rgba(136, 133, 119, 0.5) 35%, rgba(209, 111, 79, 0.5) 70%, rgba(211, 146, 72, 0.5) 100%);
+  // 글자에 쓰는 그라디언트: --grad-line과 같은 흐름을 밝힌 값. 모든 지점이 어두운 바탕에서 대비 6.3 이상.
+  --grad-text: linear-gradient(90deg, #a3ada8 0%, #b2ad9d 35%, #e3896b 70%, #e2a463 100%);
   --grad-tint: linear-gradient(90deg, rgba(115, 128, 121, 0.14) 0%, rgba(197, 119, 89, 0.14) 55%, rgba(212, 140, 70, 0.14) 100%);
   --grad-signature-v: linear-gradient(180deg, #39393b 0%, #3b3c3e 8%, #61706f 34%, #738079 47%, #888577 53%, #a8846a 60%, #c57759 67%, #d16f4f 73%, #d5704c 79%, #d48c46 91%, #d39248 100%);
   --grad-signature-h: linear-gradient(90deg, #39393b 0%, #3b3c3e 8%, #61706f 34%, #738079 47%, #888577 53%, #a8846a 60%, #c57759 67%, #d16f4f 73%, #d5704c 79%, #d48c46 91%, #d39248 100%);

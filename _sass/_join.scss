@@ -282,7 +282,7 @@ fieldset.field > legend { padding: 0; margin-bottom: 8px; }
   font-weight: 700;
 }
 .chip--input.is-focus { box-shadow: var(--focus-ring); }
-.chip--input.is-disabled { opacity: 0.4; cursor: not-allowed; background: var(--color-surface-2); border-color: var(--color-border-subtle); }
+.chip--input.is-disabled { color: var(--color-text-tertiary); cursor: not-allowed; background: var(--color-surface-2); border-color: var(--color-border-subtle); }
 .field--chips.is-error .chip--input:not(.is-on) { background: linear-gradient(var(--color-surface-2), var(--color-surface-2)) padding-box, linear-gradient(var(--color-state-error), var(--color-state-error)) border-box; }
 
 // 동의
@@ -336,7 +336,7 @@ fieldset.field > legend { padding: 0; margin-bottom: 8px; }
 .join-submit { display: flex; flex-direction: column; gap: 36px; }
 .join-submit .btn { width: 100%; }
 // Figma Disabled 버튼: 회색 바탕, 흐린 글자, 마우스를 올려도 변하지 않음
-.page-join .btn.is-disabled { background: var(--color-surface-disabled); color: var(--color-text-disabled); cursor: not-allowed; }
+.page-join .btn.is-disabled { background: var(--color-surface-disabled); color: var(--color-text-disabled-readable); cursor: not-allowed; }
 .page-join .btn.is-disabled::after { display: none; }
 @media (min-width: 768px) and (max-width: 1023px) { .join-submit .btn { width: 360px; } }
 .join-note { font-size: 12px; line-height: 1.6; color: var(--color-text-secondary); }
