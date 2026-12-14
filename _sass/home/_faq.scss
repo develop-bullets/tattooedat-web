@@ -49,7 +49,7 @@
   .faq .eyebrow { line-height: 24px; }
   .faq__eyebrow-ko { letter-spacing: 0.32px; }
   .faq .title-lg { font-size: 40px; line-height: 1.35; }
-  .faq__tabs { display: flex; justify-content: center; gap: 8px; margin-top: 48px; }  // 다른 섹션의 제목–내용 간격 48과 맞춤
+  .faq__tabs { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }  // Figma space/24
   .faq__panel { margin-top: 32px; }
   .qa--cost { order: 0; }
   .qa--d { display: block; }
