@@ -60,7 +60,7 @@ var REQUIRED_CONSENTS = ['agree_privacy', 'agree_photos', 'agree_terms', 'agree_
 // 항목별 최대 길이 (사이트의 maxlength 와 같음)
 var MAX = {
   applicant_type: 20, artist_name: 40, intro: 40, country: 40, city: 60, studio_name: 60,
-  studio_address: 120, instagram: 30, channels: 120, booking_status: 20, kakao_link: 200,
+  studio_address: 120, instagram: 30, channels: 200, booking_status: 20, kakao_link: 200,
   other_links: 300, hours: 100, languages: 120, styles: 300, favorite_posts: 400, since_year: 4,
   awards: 300, story: 2000, contact_name: 40, email: 120, phone: 30
 };

@@ -168,10 +168,13 @@ scripts:
           <p class="f-group__desc">페이지의 상담 버튼이 이곳으로 바로 연결됩니다.<br class="j-br"> 상담은 타투이스트님과 고객이 직접 나눕니다.</p>
         </header>
         {% include join/field.html id="f-instagram" name="instagram" label="인스타그램 계정" req=true placeholder="@ 없이 계정 이름만" max=30 helper="프로필·작품·작업 공간 사진은 타투드앳이^ 이 계정의 게시물에서 골라 싣습니다." err="인스타그램 계정 이름을 적어 주세요. 영문, 숫자, 마침표, 밑줄만 쓸 수 있습니다." %}
-        {% include join/chips.html id="f-channels" name="channels" label="상담 받는 곳" req=true kind="checkbox" options="인스타그램 DM|카카오톡|WhatsApp|이메일|웹사이트·예약 페이지" checked="인스타그램 DM" helper="여러 개를 고를 수 있습니다." %}
+        {% include join/chips.html id="f-channels" name="channels" label="상담 받는 곳" req=true kind="checkbox" options="인스타그램 DM|카카오톡|이메일|웹사이트·예약 페이지|직접 입력" checked="인스타그램 DM" helper="여러 개를 고를 수 있습니다." %}
+        <div class="f-sub" data-other-for="channels" hidden>
+          {% include join/field.html id="f-channels-other" name="channels_other" label="직접 입력한 상담 채널" req=true placeholder="예: 라인, 위챗" max=60 helper="여러 개는 쉼표로 나눠 적어 주세요." err="직접 입력할 상담 채널을 적어 주세요." %}
+        </div>
         {% include join/chips.html id="f-status" name="booking_status" label="지금 상담을 받으시나요?" req=true kind="radio" options="상담 받는 중|잠시 쉬는 중" checked="상담 받는 중" helper="타투이스트 카드에 상담 가능 여부로 보입니다.^ 바뀌면 언제든 알려 주세요." %}
         {% include join/field.html id="f-kakao" name="kakao_link" label="카카오톡 오픈채팅 링크" cond=true type="url" placeholder="open.kakao.com/…" max=200 helper="카카오톡을 고르면 꼭 적어 주세요." err="카카오톡을 고르셨다면 오픈채팅 링크를 적어 주세요." im="url" %}
-        {% include join/field.html id="f-links" name="other_links" label="그 밖의 상담 링크" placeholder="WhatsApp 번호, 이메일, 웹사이트 주소" max=300 helper="고른 채널의 연락처나 링크를 적어 주세요." %}
+        {% include join/field.html id="f-links" name="other_links" label="그 밖의 상담 링크" placeholder="이메일, 웹사이트 주소, 그 밖의 연락처" max=300 helper="고른 채널의 연락처나 링크를 적어 주세요." %}
         {% include join/field.html id="f-hours" name="hours" label="운영 시간" placeholder="예: 화–토 12:00–20:00 · 일·월 휴무" max=100 %}
         {% include join/chips.html id="f-langs" name="languages" label="상담 가능 언어" kind="checkbox" options="한국어|영어|일본어|중국어|그 밖의 언어" checked="한국어" helper="해외 고객에게 상담 가능한 언어를 안내해 드립니다." %}
       </section>
@@ -183,7 +186,7 @@ scripts:
           <p class="f-group__desc">고객이 타투이스트님을 찾게 되는 가장 큰 이유입니다.</p>
         </header>
         {% include join/chips.html id="f-styles" name="styles" label="주 장르" req=true kind="checkbox" options="블랙워크|파인라인|블랙앤그레이|이레즈미|레터링|컬러|도트워크|미니 타투|커버업|직접 입력" %}
-        <div class="f-sub" data-styles-other hidden>
+        <div class="f-sub" data-other-for="styles" hidden>
           {% include join/field.html id="f-styles-other" name="styles_other" label="직접 입력한 장르" req=true placeholder="예: 트래디셔널, 일러스트" max=60 helper="여러 개는 쉼표로 나눠 적어 주세요." err="직접 입력할 장르를 적어 주세요." %}
         </div>
         <div class="infobox">

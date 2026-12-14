@@ -88,29 +88,38 @@
   };
   syncKakao();
 
-  // ── 주 장르 "직접 입력"을 고르면 입력칸이 열리고 필수 ─
+  // ── "직접 입력"을 고르면 입력칸이 열리고 필수 (주 장르, 상담 받는 곳) ─
   var OTHER = "직접 입력";
-  var otherOn = function () { return checkedValues("styles").indexOf(OTHER) !== -1; };
-  var otherBox = $("[data-styles-other]", form);
-  var syncOther = function () {
-    var on = otherOn();
-    otherBox.hidden = !on;
-    form.elements.styles_other.required = on;
-    form.elements.styles_other.disabled = !on;
+  var OTHER_FIELD = { styles: "styles_other", channels: "channels_other" };
+  var otherOn = function (name) { return checkedValues(name).indexOf(OTHER) !== -1; };
+  var syncOther = function (name) {
+    var on = otherOn(name);
+    var input = form.elements[OTHER_FIELD[name]];
+    $('[data-other-for="' + name + '"]', form).hidden = !on;
+    input.required = on;
+    input.disabled = !on;
   };
-  // 적어 주신 장르를 쉼표 따위로 나눠 목록으로 만듭니다 (한 개당 30자까지)
-  var otherList = function () {
+  // 적어 주신 값을 쉼표 따위로 나눠 목록으로 만듭니다 (한 개당 30자까지)
+  var otherList = function (name) {
     var out = [];
-    val("styles_other").split(/[,，、·]/).forEach(function (v) {
+    val(OTHER_FIELD[name]).split(/[,，、·]/).forEach(function (v) {
       v = v.replace(/\s+/g, " ").trim().slice(0, 30);
       if (v && out.indexOf(v) === -1) out.push(v);
     });
     return out;
   };
-  syncOther();
-  $('[data-field="styles"]', form).addEventListener("change", function (ev) {
-    syncOther();
-    if (ev.target.value === OTHER && ev.target.checked) form.elements.styles_other.focus();
+  // 고른 칩에서 "직접 입력"을 빼고 적어 주신 값을 더합니다
+  var withOther = function (name) {
+    var list = checkedValues(name).filter(function (v) { return v !== OTHER; });
+    if (otherOn(name)) otherList(name).forEach(function (v) { if (list.indexOf(v) === -1) list.push(v); });
+    return list;
+  };
+  Object.keys(OTHER_FIELD).forEach(function (name) {
+    syncOther(name);
+    $('[data-field="' + name + '"]', form).addEventListener("change", function (ev) {
+      syncOther(name);
+      if (ev.target.value === OTHER && ev.target.checked) form.elements[OTHER_FIELD[name]].focus();
+    });
   });
 
   // ── 동의 "내용 보기" ─────────────────────────────────
@@ -145,7 +154,9 @@
     }
     var styles = checkedValues("styles").length;
     if (!styles) e.styles = "empty";
-    if (otherOn() && !otherList().length) e.styles_other = "empty";
+    Object.keys(OTHER_FIELD).forEach(function (name) {
+      if (otherOn(name) && !otherList(name).length) e[OTHER_FIELD[name]] = "empty";
+    });
     var y = val("since_year");
     var now = new Date().getFullYear();
     if (!y) e.since_year = "empty";
@@ -179,7 +190,7 @@
 
   var render = function () {
     var e = check();
-    var names = ["applicant_type", "artist_name", "intro", "country", "city", "instagram", "channels", "booking_status", "kakao_link", "styles", "styles_other", "since_year", "contact_name", "email", "phone"];
+    var names = ["applicant_type", "artist_name", "intro", "country", "city", "instagram", "channels", "channels_other", "booking_status", "kakao_link", "styles", "styles_other", "since_year", "contact_name", "email", "phone"];
     names.forEach(function (n) { showField(n, (attempted || touched[n]) && e[n]); });
     var consentBad = false;
     ["privacy", "photos", "terms", "age"].forEach(function (c) {
@@ -285,15 +296,8 @@
       var n = el.name;
       if (!n || done[n]) return;
       if (!optionalOk && OPTIONAL.indexOf(n) !== -1) { done[n] = 1; return; }
-      if (n === "styles_other") { done[n] = 1; return; }
-      if (n === "styles") {
-        // "직접 입력" 대신 적어 주신 장르를 넣습니다
-        var list = checkedValues("styles").filter(function (v) { return v !== OTHER; });
-        if (otherOn()) {
-          otherList().forEach(function (v) { if (list.indexOf(v) === -1) list.push(v); });
-        }
-        data.append(n, list.join(" · ")); done[n] = 1; return;
-      }
+      if (n === "styles_other" || n === "channels_other") { done[n] = 1; return; }
+      if (OTHER_FIELD[n]) { data.append(n, withOther(n).join(" · ")); done[n] = 1; return; }
       if (multi[n]) { data.append(n, checkedValues(n).join(" · ")); done[n] = 1; return; }
       if (el.type === "radio") { data.append(n, checkedValues(n)[0] || ""); done[n] = 1; return; }
       if (el.type === "checkbox") { data.append(n, el.checked ? "yes" : "no"); done[n] = 1; return; }
