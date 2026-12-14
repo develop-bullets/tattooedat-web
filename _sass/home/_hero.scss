@@ -64,7 +64,7 @@
 // 둘째 카드: 셋째와의 높이 차. 첫 카드: 높이 차에서 첫 카드 내용이 더 큰 만큼(이름 글자 차 1.194배, PC는 두 줄 문장+간격 45px)을 뺀 값.
 // 셋째 카드 글 아래 여백: 폰·태블릿 28px(카드 안쪽 16 + 12), PC 40px(24 + 16). 디자인 값.
 .seat__bottom { margin-bottom: 12px; }
-.seat--first .seat__bottom { margin-bottom: 57.6px; }        // 12 + 48 - 2×1.194
+.seat--first .seat__bottom { margin-bottom: 59.5px; }        // 제목 baseline 맞춤: 12 + 48 - 2×1.194 + 0.952×(15-13)
 .seat--empty:nth-child(2) .seat__bottom { margin-bottom: 36px; }
 .seats__caption { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
 
@@ -146,11 +146,11 @@
 @media (min-width: 1024px) and (max-width: 1279px) { .seat { padding-left: 16px; padding-right: 16px; } .seat__sub { font-size: 12px; } }
 @media (min-width: 1024px) {
   .seat__bottom { margin-bottom: 16px; }
-  .seat--first .seat__bottom { margin-bottom: 30.2px; }      // 16 + 64 - (4×1.194 + 45)
+  .seat--first .seat__bottom { margin-bottom: 34px; }      // baseline: 16 + 64 - (4×1.194 + 45) + 0.952×(20-16)
   .seat--empty:nth-child(2) .seat__bottom { margin-bottom: 48px; }
 }
 @media (min-width: 1280px) {
-  .seat--first .seat__bottom { margin-bottom: 35.8px; }      // 16 + 72 - (6×1.194 + 45)
+  .seat--first .seat__bottom { margin-bottom: 41.5px; }      // baseline: 16 + 72 - (6×1.194 + 45) + 0.952×(22-16)
   .seat--empty:nth-child(2) .seat__bottom { margin-bottom: 52px; }
 }
 @media (min-width: 1280px) { .seat { width: 176px; padding: 24px 22px; } .seat--first .seat__name { font-size: 22px; letter-spacing: -0.44px; } .seat--first { height: 372px; } .seat--empty:nth-child(2) { height: 336px; } .seat--empty:nth-child(3) { height: 300px; } }
