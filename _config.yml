@@ -23,6 +23,9 @@ contact_email: ""
 
 # jekyll-seo-tag 와 jekyll-sitemap 은 github-pages gem 안에 들어 있어서
 # 이 목록만으로 깃헙 페이지가 켜 줍니다. 따로 빌드 과정은 없습니다.
+# 깃헙 페이지 기본 테마(primer)를 끕니다. 쓰지 않는 style.css가 따로 만들어지지 않게 합니다.
+theme: null
+
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
