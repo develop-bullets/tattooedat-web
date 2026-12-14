@@ -77,7 +77,7 @@ join_endpoint: "https://script.google.com/macros/s/AKfy...../exec"
 
 1. 저장소가 **공개**인지 확인합니다. 깃헙 무료 요금제에서는 비공개 저장소로 페이지를 켤 수 없습니다. 비공개로 두려면 조직(`develop-bullets`)에 유료 요금제가 필요하고, 이때 페이지 자체는 누구나 볼 수 있습니다.
    공개로 바꾸려면 **Settings > General > Danger Zone > Change repository visibility**에서 바꿉니다. 저장소에는 비밀값이나 개인정보가 없습니다.
-2. 사이트로 내보낼 브랜치를 정합니다. 보통은 `main` 브랜치를 만들어 검토가 끝난 내용만 합치고, 그 브랜치를 내보냅니다.
+2. 사이트로 내보낼 브랜치는 `main`입니다. 검토가 끝난 내용만 `main`에 합칩니다. (선택) **Settings > General > Default branch**를 `main`으로 바꿔 두면 편합니다.
 3. 저장소 **Settings > Pages**에서 **Build and deployment > Source: Deploy from a branch**, **Branch: (2에서 정한 브랜치) / `(root)`**를 고르고 저장합니다.
 4. 몇 분 뒤 `https://develop-bullets.github.io/tattooedat-web/`에서 열립니다. 도메인을 연결하면 그 주소로 바뀝니다.
 
@@ -120,8 +120,7 @@ IP 주소는 깃헙 공식 문서("Managing a custom domain for your GitHub Page
 
 ---
 
-## 공개 전에 남은 일
+## 공개 뒤 참고
 
-- 이용약관과 개인정보처리방침의 `【 】` 자리(운영자 이름, 문의 이메일, 시행일, 보관 기간 등)를 채우고, 페이지 아래의 초안 안내 상자를 지웁니다. 두 문서는 초안이라 법률 검토를 받으시길 권합니다.
-- `_config.yml`의 `contact_email`에 공개 문의 메일을 적으면 바닥글의 "문의하기"가 메일로 이어집니다.
-- 개인정보처리방침의 항목 표에서 카카오톡 오픈채팅 링크는 "선택"으로 적혀 있지만, 신청서에서는 카카오톡을 고르면 꼭 적어야 합니다. 표 문구를 맞춰 주세요.
+- 이용약관과 개인정보처리방침은 운영자 류지영, 문의 develop@bullets.co.kr, 시행일 2026년 12월 14일로 채워져 있습니다. 내용을 바꾸면 시행일과 신청서의 동의 문구 버전(`assets/js/join.js`의 `consent_version`)도 함께 바꿉니다.
+- `join_endpoint`가 비어 있는 동안 신청서는 보내지지 않습니다. 1번을 마치고 1-5를 꼭 해 주세요.
