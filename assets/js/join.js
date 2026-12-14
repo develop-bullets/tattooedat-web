@@ -31,7 +31,7 @@
     applicant_type: "신청 유형을 골라 주세요.",
     channels: "상담 받는 곳을 하나 이상 골라 주세요.",
     booking_status: "지금 상담을 받으시는지 골라 주세요.",
-    styles: "주 장르를 하나 이상 골라 주세요. 3개까지 고를 수 있습니다."
+    styles: "주 장르를 하나 이상 골라 주세요."
   };
 
   var val = function (name) {
@@ -119,7 +119,7 @@
       else if (!/kakao/i.test(k)) e.kakao_link = "format";
     }
     var styles = checkedValues("styles").length;
-    if (!styles || styles > 3) e.styles = "empty";
+    if (!styles) e.styles = "empty";
     var y = val("since_year");
     var now = new Date().getFullYear();
     if (!y) e.since_year = "empty";
