@@ -21,9 +21,6 @@
   }
 }
 
-// 작품 사진 자리 타일 (Figma 그대로)
-$ex-tile-a: linear-gradient(143.13deg, var(--color-surface-2) 14.286%, var(--compact-1) 85.714%);
-$ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--color-surface-2) 85.714%);
 
 .example { position: relative; }
 .example .pre, .ex-tab, .ex-sec__title { white-space: pre-wrap; }
@@ -37,15 +34,36 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
 
 // ── 대표 사진 자리 ────────────────────────────────────────────
 .ex-cover {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  position: relative;
   height: 200px;
-  background: var(--grad-signature-v);
+  background: var(--color-surface-2);
+  overflow: hidden;
 }
-.ex-cover__caption { font-size: 14px; line-height: 20px; color: var(--color-text-on-accent); white-space: nowrap; }
+.ex-cover__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+// 예시 이미지 칩 (Figma ai-notice: 바탕 bg-deep · 글자 11/16 SemiBold · 여백 4/10)
+.ex-chip {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-deep);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+// ── 예시 페이지 안내 띠 (머리글 바로 아래) ───────────────────
+.ex-notice { position: relative; }
+.ex-notice::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--grad-line-soft); pointer-events: none; }
+.ex-notice__inner { display: flex; align-items: center; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+.ex-notice .ex-badge { flex: none; }
+.ex-notice__text { min-width: 0; font-size: 12px; line-height: 18px; color: var(--color-text-tertiary); }
 
 // ── 소개 머리 ─────────────────────────────────────────────────
 .ex-profile {
@@ -64,7 +82,7 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
   background: linear-gradient(var(--color-bg-deep), var(--color-bg-deep)) padding-box, var(--grad-line) border-box;
   overflow: hidden;
 }
-.ex-tk--avatar { --s: 60px; }
+.ex-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .ex-profile__info { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; min-width: 0; }
 
 .ex-badge {
@@ -90,6 +108,8 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
   background-clip: text;
   color: transparent;
 }
+.ex-badge--plain { padding: 4px 10px; }
+.ex-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ex-name { font-size: 32px; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; color: var(--color-text-primary); }
 .ex-intro { font-size: 17px; line-height: normal; color: var(--color-text-secondary); }
 .ex-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; width: 100%; }
@@ -154,7 +174,8 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
   padding: 10px 16px;
 }
 .ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
-.ex-grid[data-filter="all"] .ex-grid__item:nth-child(n+7) { display: none; }
+// 전체 보기에서 처음에는 모바일·태블릿 6장, 데스크톱 12장. "작품 더 보기"를 누르면 24장 모두.
+.ex-grid[data-filter="all"]:not(.is-expanded) .ex-grid__item:nth-child(n+7) { display: none; }
 .ex-tile {
   display: flex;
   align-items: center;
@@ -164,14 +185,15 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
   padding: 0;
   border: 0;
   border-radius: var(--radius-xs);
-  background: $ex-tile-a;
+  background: var(--color-surface-2);
   overflow: hidden;
   position: relative;
 }
-.ex-tile--b { background: $ex-tile-b; }
+.ex-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ex-tile::after { content: ""; position: absolute; inset: 0; background: transparent; transition: background 0.15s ease; pointer-events: none; }
 .ex-tile:hover::after { background: var(--color-state-hover); }
 .ex-tile:focus-visible { border-radius: var(--radius-xs); }
+.ex-caption { font-size: 12px; line-height: 18px; color: var(--color-text-tertiary); }
 .ex-works__foot { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; }
 .example .btn.ex-more { width: 100%; min-height: 52px; height: 52px; }
 .ex-origin {
@@ -196,7 +218,11 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
 
 // 샵 정보
 .ex-studio { gap: 16px; }
-.ex-map { display: flex; align-items: center; justify-content: center; width: 100%; height: 200px; border-radius: var(--radius-md); background: var(--color-surface-2); color: var(--color-text-secondary); }
+.ex-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.ex-photo { aspect-ratio: 192 / 138; border-radius: var(--radius-md); background: var(--color-surface-2); overflow: hidden; }
+.ex-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ex-map { width: 100%; height: 200px; border-radius: var(--radius-md); background: var(--color-surface-2); overflow: hidden; }
+.ex-map img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ex-rows { display: flex; flex-direction: column; gap: 16px; }
 .ex-rows li { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; color: var(--color-text-primary); }
 .ex-rows .ico { flex: none; }
@@ -266,6 +292,7 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
   .ex-profile__actions { flex-direction: row; gap: 12px; }
   .ex-profile__actions .ex-cbtn { flex: 1 1 0; min-width: 0; }
   .ex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ex-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .example .btn.ex-more { width: 360px; max-width: 100%; }
   .ex-map { height: 240px; }
   .ex-band__inner { align-items: flex-start; }
@@ -285,7 +312,7 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
     padding-bottom: 40px;
   }
   .ex-avatar { width: 140px; height: 140px; }
-  .ex-tk--avatar { --s: 87px; }
+  .ex-chip { right: 16px; bottom: 12px; }
   .ex-badge__text { font-size: 12px; letter-spacing: 1.68px; }
   .ex-name { font-size: 36px; }
   .ex-meta { gap: 8px 20px; }
@@ -299,7 +326,8 @@ $ex-tile-b: linear-gradient(143.13deg, var(--color-surface-1) 14.286%, var(--col
   .ex-main { flex: 1 1 0; }
   .ex-card { flex: none; width: 360px; position: sticky; top: calc(var(--header-h) + 24px); }
   .ex-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .ex-grid[data-filter="all"] .ex-grid__item:nth-child(n+7) { display: block; }
+  .ex-grid[data-filter="all"]:not(.is-expanded) .ex-grid__item:nth-child(n+7) { display: block; }
+  .ex-grid[data-filter="all"]:not(.is-expanded) .ex-grid__item:nth-child(n+13) { display: none; }
   .ex-works__foot { flex-direction: row; align-items: center; gap: 20px; }
   .example .btn.ex-more { width: 220px; }
 

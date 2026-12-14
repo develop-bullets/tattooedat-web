@@ -1,20 +1,23 @@
 <!-- 타투이스트 소개 머리 -->
 <section class="ex-profile" aria-labelledby="ex-name">
   <div class="container ex-profile__inner">
-    <div class="ex-avatar" role="img" aria-label="프로필 사진 자리 · 예시">
-      <span class="ex-tk ex-tk--avatar" aria-hidden="true"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt="" width="63" height="132"></span>
+    <div class="ex-avatar">
+      <img src="{{ '/assets/img/example/avatar.webp' | relative_url }}" alt="태블릿에 꽃 도안을 그리는 손 (프로필 사진 · 예시 이미지)" width="320" height="320" decoding="async">
     </div>
     <div class="ex-profile__info">
       <p class="ex-badge">
         {% include example/tk.html size=14 %}
         <span class="ex-badge__text">타투드앳과 함께하는 타투이스트</span>
       </p>
-      <h1 class="ex-name" id="ex-name">스튜디오 결</h1>
+      <div class="ex-name-row">
+        <h1 class="ex-name" id="ex-name">타투드앳 스튜디오 <span class="sr-only">(예시)</span></h1>
+        <span class="ex-badge ex-badge--plain" aria-hidden="true"><span class="ex-badge__text">예시</span></span>
+      </div>
       <p class="ex-intro">“선 하나로 오래 남는 그림을 그려요.”</p>
       <ul class="ex-meta">
-        <li>{% include icons/instagram.html size=18 stroke=1.75 %}<span>@gyeol.example</span></li>
+        <li>{% include icons/instagram.html size=18 stroke=1.75 %}<span>@tattooedat.example</span></li>
         <li>{% include icons/map-pin.html size=18 stroke=1.75 %}<span>서울 마포구</span></li>
-        <li>{% include icons/sparkles.html size=18 stroke=1.75 %}<span>2018년부터 활동</span></li>
+        <li>{% include icons/sparkles.html size=18 stroke=1.75 %}<span>2018년부터</span></li>
         <li>{% include icons/chat.html size=18 stroke=1.75 %}<span>상담 언어 · 한국어 · 영어</span></li>
       </ul>
       <ul class="ex-tags" aria-label="장르">

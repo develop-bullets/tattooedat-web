@@ -11,9 +11,11 @@ scripts:
 {%- comment -%}
   03 타투이스트 페이지 (예시) · artist
   Figma: 데스크톱 21:991 · 태블릿 76:3653 · 모바일 76:2336 / 76:5250
-  예시 타투이스트 "스튜디오 결"로 보여 드립니다. 연결 버튼은 실제 계정으로 가지 않습니다.
+  예시 타투이스트 "타투드앳 스튜디오"로 보여 드립니다. 연결 버튼은 실제 계정으로 가지 않습니다.
+  사진은 모두 예시 이미지입니다(assets/img/example/, 목록과 대체 글은 _data/example.yml).
 {%- endcomment -%}
 <div class="example">
+  {% include example/notice.html %}
   {% include example/cover.html %}
   {% include example/profile.html %}
   {% include example/tabs.html %}

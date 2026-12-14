@@ -84,9 +84,17 @@ br.j-br { display: none; }
 .acard__big { height: 200px; background: linear-gradient(151.82deg, var(--compact-1) 14.286%, var(--compact-2) 85.714%); }
 .acard__thumbs { display: flex; gap: 4px; }
 .acard__thumb { flex: 1 0 0; min-width: 1px; height: 90px; }
-.acard__thumb--1 { background: linear-gradient(143.33deg, var(--compact-2) 14.286%, var(--compact-3) 85.714%); }
-.acard__thumb--2 { background: linear-gradient(143.33deg, var(--compact-3) 14.286%, var(--compact-4) 50%, var(--compact-5) 85.714%); }
-.acard__thumb--3 { background: linear-gradient(143.33deg, var(--compact-3) 14.286%, var(--compact-4) 85.714%); }
+.acard__big { position: relative; }
+.acard__big, .acard__thumb, .acard__avatar { background: var(--color-surface-2); }
+.acard .acard__photo { width: 100%; height: 100%; object-fit: cover; opacity: 1; filter: none; }
+.acard__avatar .acard__photo { border-radius: inherit; }
+// 예시 이미지 칩 (예시 페이지 .ex-chip과 같은 모양)
+.acard__chip {
+  position: absolute; right: 10px; bottom: 10px;
+  padding: 4px 10px; border-radius: var(--radius-full);
+  background: var(--color-bg-deep);
+  font-size: 11px; line-height: 16px; font-weight: 600; color: var(--color-text-primary); white-space: nowrap;
+}
 .acard__body { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
 .acard__who { display: flex; align-items: center; gap: 10px; }
 .acard__avatar {

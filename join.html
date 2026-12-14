@@ -36,26 +36,26 @@ scripts:
     <figure class="join-hero__preview j-d-flex">
       <div class="acard" aria-label="예시 타투이스트 카드">
         <div class="acard__works">
-          <div class="acard__big"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt=""></div>
+          <div class="acard__big"><img class="acard__photo" src="{{ '/assets/img/example/work-lily.webp' | relative_url }}" alt="손목 위 은방울꽃 파인라인 타투 (예시 이미지)" width="640" height="640" decoding="async"><span class="acard__chip" aria-hidden="true">예시 이미지</span></div>
           <div class="acard__thumbs">
-            <div class="acard__thumb acard__thumb--1"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt=""></div>
-            <div class="acard__thumb acard__thumb--2"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt=""></div>
-            <div class="acard__thumb acard__thumb--3"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt=""></div>
+            <div class="acard__thumb"><img class="acard__photo" src="{{ '/assets/img/example/work-snake.webp' | relative_url }}" alt="뱀 블랙워크 타투 (예시 이미지)" width="640" height="640" decoding="async"></div>
+            <div class="acard__thumb"><img class="acard__photo" src="{{ '/assets/img/example/work-letitbe.webp' | relative_url }}" alt="let it be 레터링 타투 (예시 이미지)" width="640" height="640" decoding="async"></div>
+            <div class="acard__thumb"><img class="acard__photo" src="{{ '/assets/img/example/work-cat.webp' | relative_url }}" alt="고양이 얼굴 파인라인 타투 (예시 이미지)" width="640" height="640" decoding="async"></div>
           </div>
         </div>
         <div class="acard__body">
           <div class="acard__who">
-            <div class="acard__avatar"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt=""></div>
+            <div class="acard__avatar"><img class="acard__photo" src="{{ '/assets/img/example/avatar.webp' | relative_url }}" alt="" width="320" height="320" decoding="async"></div>
             <div class="acard__name">
-              <p class="acard__handle">@gyeol.example</p>
-              <p class="acard__loc">서울 마포구 · 스튜디오 결</p>
+              <p class="acard__handle">@tattooedat.example</p>
+              <p class="acard__loc">서울 마포구 · 타투드앳 스튜디오</p>
             </div>
           </div>
           <p class="acard__quote">“선 하나로 오래 남는 그림을 그려요.”</p>
           <div class="acard__tags"><span class="acard__tag">파인라인</span><span class="acard__tag">블랙워크</span></div>
-          <div class="acard__meta"><span class="acard__status"><span class="acard__dot" aria-hidden="true"></span>상담 가능</span><span class="acard__count">작품 48</span></div>
+          <div class="acard__meta"><span class="acard__status"><span class="acard__dot" aria-hidden="true"></span>상담 가능</span><span class="acard__count">작품 24</span></div>
           <div class="acard__contact">
-            <p class="acard__ig">{% include icons/instagram.html size=16 %}@gyeol.example</p>
+            <p class="acard__ig">{% include icons/instagram.html size=16 %}@tattooedat.example</p>
             <div class="acard__btns"><span class="acard__dm">{% include join/icon-send.html size=18 %}DM 상담</span><span class="acard__kakao">{% include icons/chat.html size=18 %}카톡 상담</span></div>
           </div>
         </div>
@@ -119,7 +119,7 @@ scripts:
           <p class="f-group__desc">타투이스트님 페이지 첫 화면에 보이는 정보입니다.</p>
         </header>
         {% include join/chips.html id="f-type" name="applicant_type" label="신청 유형" req=true kind="radio" options="개인 타투이스트|타투샵" checked="개인 타투이스트" %}
-        {% include join/field.html id="f-name" name="artist_name" label="활동명" req=true placeholder="고객에게 보일 이름. 예: 스튜디오 결" max=40 err="활동명을 적어 주세요. 고객에게 보이는 이름입니다." %}
+        {% include join/field.html id="f-name" name="artist_name" label="활동명" req=true placeholder="고객에게 보일 이름. 예: 타투드앳 스튜디오" max=40 err="활동명을 적어 주세요. 고객에게 보이는 이름입니다." %}
         {% include join/field.html id="f-intro" name="intro" label="한 줄 소개" req=true placeholder="작업을 한 문장으로 소개해 주세요" max=40 counter=true helper="타투이스트 카드와 목록에 함께 보입니다." err="한 줄 소개를 적어 주세요. 40자까지 쓸 수 있습니다." %}
       </section>
 
@@ -159,7 +159,7 @@ scripts:
         <div class="f-sub" data-country-other hidden>
           {% include join/field.html id="f-country-other" name="country_other" label="직접 입력한 국가" req=true placeholder="나라 이름을 적어 주세요. 예: 스페인, 멕시코" max=40 err="활동하시는 나라 이름을 적어 주세요." %}
         </div>
-        {% include join/field.html id="f-studio" name="studio_name" label="샵 이름" placeholder="예: 스튜디오 결" max=60 %}
+        {% include join/field.html id="f-studio" name="studio_name" label="샵 이름" placeholder="예: 타투드앳 스튜디오" max=60 %}
         {% include join/field.html id="f-address" name="studio_address" label="샵 상세 주소" placeholder="도로명 주소" max=120 helper="페이지의 샵 정보에 지도와 함께 보입니다." ac="street-address" %}
       </section>
 

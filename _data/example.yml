@@ -1,0 +1,33 @@
+# /example/ 예시 페이지 작품 (그리드 순서 그대로). 사진: assets/img/example/work-<file>.webp (640×640)
+# genre: fine(파인라인) · black(블랙워크) · letter(레터링). 사진과 장르, 대체 글이 꼭 맞아야 합니다.
+works:
+  - { file: lily,      genre: fine,   alt: "손목 위 은방울꽃 파인라인 타투" }
+  - { file: snake,     genre: black,  alt: "팔뚝 안쪽을 따라 올라가는 뱀 블랙워크 타투" }
+  - { file: letitbe,   genre: letter, alt: "팔뚝 안쪽에 필기체로 새긴 let it be 레터링 타투" }
+  - { file: cat,       genre: fine,   alt: "팔뚝 안쪽의 고양이 얼굴 파인라인 타투" }
+  - { file: peony,     genre: black,  alt: "팔뚝을 덮는 작약 블랙워크 타투" }
+  - { file: tulip,     genre: fine,   alt: "위팔 뒤쪽의 튤립 한 송이 파인라인 타투" }
+  - { file: dragon,    genre: black,  alt: "팔뚝을 따라 올라가는 용 블랙워크 타투" }
+  - { file: saranghae, genre: letter, alt: "손목 안쪽에 손글씨로 새긴 사랑해 레터링 타투" }
+  - { file: butterfly, genre: fine,   alt: "쇄골 아래 작은 나비 파인라인 타투" }
+  - { file: cherry,    genre: black,  alt: "어깨뼈를 가로지르는 벚꽃 가지 블랙워크 타투" }
+  - { file: maltese,   genre: fine,   alt: "팔뚝 안쪽의 몰티즈 강아지 파인라인 타투" }
+  - { file: amorfati,  genre: letter, alt: "쇄골 위에 새긴 amor fati 레터링 타투" }
+  - { file: olive,     genre: fine,   alt: "발목을 감싸는 올리브 가지 파인라인 타투" }
+  - { file: tiger,     genre: black,  alt: "팔뚝의 호랑이 블랙워크 타투" }
+  - { file: date,      genre: letter, alt: "위팔 안쪽에 새긴 날짜 1998.03.14 레터링 타투" }
+  - { file: wave,      genre: fine,   alt: "위팔에 새긴 원 안의 해와 파도 파인라인 타투" }
+  - { file: armband,   genre: black,  alt: "위팔을 두르는 두 줄 암밴드 블랙워크 타투" }
+  - { file: moonstar,  genre: fine,   alt: "손목 안쪽의 초승달과 별 파인라인 타투" }
+  - { file: thistoo,   genre: letter, alt: "팔뚝 안쪽에 필기체로 새긴 this too shall pass 레터링 타투" }
+  - { file: sun,       genre: black,  alt: "목 뒤의 해 블랙워크 타투" }
+  - { file: daisy,     genre: fine,   alt: "옆구리의 데이지 꽃다발 파인라인 타투" }
+  - { file: initial,   genre: letter, alt: "손가락 옆면에 새긴 이니셜 J 레터링 타투" }
+  - { file: crescent,  genre: black,  alt: "팔뚝의 초승달 블랙워크 타투" }
+  - { file: rabbit,    genre: fine,   alt: "어깨뼈 위 작은 토끼 파인라인 타투" }
+
+studio:
+  - { file: entrance,    alt: "건물 3층 계단참에서 본 작업실 입구, 열린 문 안쪽에 실내화 선반과 작업 베드" }
+  - { file: consult,     alt: "창가의 테라조 원탁과 나무 의자 두 개, 탁자 위 태블릿과 도안 스케치" }
+  - { file: workstation, alt: "랩을 씌운 작업대 위에 놓인 일회용 카트리지와 잉크 캡, 머신" }
+  - { file: flashwall,   alt: "벽에 집게로 걸어 둔 꽃과 동물 도안 종이들" }

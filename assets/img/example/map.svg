@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="타투드앳 스튜디오 위치 그림 지도 (예시)">
+  <rect width="800" height="300" fill="#151618"/>
+  <!-- 강 -->
+  <path d="M0 246 C 160 226, 300 262, 460 244 S 700 222, 800 236 L800 300 L0 300 Z" fill="#1c2626"/>
+  <path d="M0 246 C 160 226, 300 262, 460 244 S 700 222, 800 236" fill="none" stroke="#61706f" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- 공원 -->
+  <path d="M560 150 L690 138 L700 205 L575 214 Z" fill="#1a211f"/>
+  <!-- 작은 길 -->
+  <g stroke="#232527" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M40 0 L70 230"/>
+    <path d="M150 0 L170 236"/>
+    <path d="M250 0 L262 246"/>
+    <path d="M460 0 L452 242"/>
+    <path d="M540 0 L548 140"/>
+    <path d="M640 0 L630 136"/>
+    <path d="M740 0 L720 232"/>
+    <path d="M0 40 L800 28"/>
+    <path d="M0 128 L540 116"/>
+    <path d="M0 196 L520 190"/>
+    <path d="M300 70 L440 66"/>
+    <path d="M300 166 L440 160"/>
+  </g>
+  <!-- 큰 길 -->
+  <g stroke="#2a2c2f" stroke-width="9" fill="none" stroke-linecap="round">
+    <path d="M0 84 L800 72"/>
+    <path d="M352 0 L362 250"/>
+  </g>
+  <!-- 지하철 출구 표시 -->
+  <circle cx="356" cy="80" r="7" fill="#151618" stroke="#8d8f93" stroke-width="2"/>
+  <!-- 위치 -->
+  <circle cx="410" cy="152" r="26" fill="#d16f4f" fill-opacity="0.12"/>
+  <circle cx="410" cy="152" r="12" fill="#d16f4f" fill-opacity="0.22"/>
+  <path d="M410 152 C 410 152, 392 132, 392 118 A 18 18 0 0 1 428 118 C 428 132, 410 152, 410 152 Z" fill="#d16f4f"/>
+  <circle cx="410" cy="118" r="6.5" fill="#f2efea"/>
+</svg>
