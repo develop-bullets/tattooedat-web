@@ -59,7 +59,9 @@
 // 세로로 쌓는 버튼은 사이트 전체에서 높이 52px, 간격 12px로 맞춥니다
 .pcard__actions { align-self: stretch; display: flex; flex-direction: column; gap: 12px; padding-top: 6px; }
 .pcard__btn { width: 100%; }
-.pcard__dm { padding: 0 14px; gap: 6px; }
+// 상담 연결은 버튼 대신 설명으로 (타투드앳이 DM 상담을 받는 것으로 오해하지 않도록)
+.pcard__note { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
+.pcard__note .ico { flex: none; margin-top: 2px; color: var(--color-text-secondary); }
 @media (min-width: 768px) {
   .pcard__name { font-size: 31px; }
   .pcard__meta { font-size: 14px; }

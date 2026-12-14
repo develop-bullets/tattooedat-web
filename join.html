@@ -160,7 +160,20 @@ scripts:
           {% include join/field.html id="f-country-other" name="country_other" label="직접 입력한 국가" req=true placeholder="나라 이름을 적어 주세요. 예: 스페인, 멕시코" max=40 err="활동하시는 나라 이름을 적어 주세요." %}
         </div>
         {% include join/field.html id="f-studio" name="studio_name" label="샵 이름" placeholder="예: 타투드앳 스튜디오" max=60 %}
-        {% include join/field.html id="f-address" name="studio_address" label="샵 상세 주소" placeholder="도로명 주소" max=120 helper="페이지의 샵 정보에 지도와 함께 보입니다." ac="street-address" %}
+        <!-- 샵 주소: 대한민국이면 카카오 우편번호 검색(화면 안 창)으로 고르고 상세 주소를 따로 적습니다. 다른 나라면 한 칸에 직접 적습니다.
+             보낼 때는 "주소, 상세 주소"를 studio_address 한 칸으로 합칩니다(join.js). -->
+        <div class="field field--address" data-field="studio_address" data-addr>
+          {% include join/label.html for="f-address" label="샵 주소" %}
+          <div class="f-control f-control--search">
+            <span class="f-prefix" aria-hidden="true">{% include icons/search.html size=20 %}</span>
+            <input id="f-address" name="studio_address" type="text" placeholder="주소 검색 · 도로명, 건물명, 지번" maxlength="120" autocomplete="street-address" aria-describedby="f-address-help" data-addr-input>
+            <button type="button" class="f-clear" data-addr-clear hidden aria-label="고른 주소 지우기">{% include icons/close.html size=18 %}</button>
+          </div>
+          <div class="f-control" data-addr-detail-wrap>
+            <input id="f-address-detail" name="studio_address_detail" type="text" placeholder="상세 주소 · 예: 3층" maxlength="60" autocomplete="off" aria-label="상세 주소 (층, 호수)" aria-describedby="f-address-help">
+          </div>
+          <p class="f-help" id="f-address-help" data-help="" data-addr-help>주소를 고르면 도시 칸도 채워 드립니다. 페이지의 샵 정보에 지도와 함께 보입니다.</p>
+        </div>
       </section>
 
       <!-- 3. 상담 채널 -->
@@ -250,7 +263,7 @@ scripts:
           <div class="consent__detail" id="c-optional" hidden>
             <dl>
               <dt>목적</dt><dd>소개 페이지에 샵 정보, 상담 안내, 경력과 이야기를 더 자세히 싣기 위해</dd>
-              <dt>항목</dt><dd>샵 이름, 샵 상세 주소, 그 밖의 상담 링크, 다시 상담 받는 시기, 상담 가능 언어, 꼭 싣고 싶은 작품, 수상·경력·전시, 이야기</dd>
+              <dt>항목</dt><dd>샵 이름, 샵 주소, 그 밖의 상담 링크, 다시 상담 받는 시기, 상담 가능 언어, 꼭 싣고 싶은 작품, 수상·경력·전시, 이야기</dd>
               <dt>보유 기간</dt><dd>필수 항목과 같습니다.</dd>
               <dt>거부할 권리</dt><dd>동의하지 않으셔도 함께하기를 신청하실 수 있습니다. 이때 선택 항목은 빼고 보냅니다.</dd>
             </dl>
@@ -290,11 +303,24 @@ scripts:
       </section>
 
       <div class="join-submit">
-        <button class="btn btn--primary btn--lg is-disabled" type="submit" data-submit aria-disabled="true" aria-describedby="join-note"><span class="pre" data-submit-label>신청서 보내기</span></button>
+        <button class="btn btn--primary is-disabled" type="submit" data-submit aria-disabled="true" aria-describedby="join-note"><span class="pre" data-submit-label>신청서 보내기</span></button>
         <p class="join-note" id="join-note">필수 항목(*)을 모두 채우면 신청하실 수 있으며, 보내주신 내용은 검토와 연락, 타투이스트님 페이지를 만드는 데에만 사용합니다.</p>
         <p class="join-sendfail" data-sendfail role="alert" hidden></p>
       </div>
     </form>
+
+  <!-- 주소 검색 창 (카카오 우편번호 서비스를 화면 안에 끼워 넣음. 스크립트는 처음 열 때 불러옵니다) -->
+  <div class="addr-sheet" data-addr-sheet hidden>
+    <div class="addr-sheet__scrim" data-addr-close></div>
+    <div class="addr-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="addr-sheet-title">
+      <div class="addr-sheet__head">
+        <h2 class="addr-sheet__title" id="addr-sheet-title">주소 검색</h2>
+        <button type="button" class="addr-sheet__close" data-addr-close aria-label="주소 검색 닫기">{% include icons/close.html size=22 %}</button>
+      </div>
+      <div class="addr-sheet__body" data-addr-embed><p class="addr-sheet__loading" data-addr-loading>주소 검색을 불러오는 중입니다…</p></div>
+      <p class="addr-sheet__tip">찾는 주소가 없으면 <button type="button" class="addr-sheet__manual" data-addr-manual>직접 적기</button></p>
+    </div>
+  </div>
   </div>
   <p class="container join-after j-m">보내주신 작품을 살펴보고, 적어 주신 이메일이나 휴대폰으로 연락드립니다.</p>
 </section>

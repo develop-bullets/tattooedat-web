@@ -25,7 +25,7 @@
   $$(".f-help", form).forEach(function (h) { h.setAttribute("data-help-html", h.innerHTML); });
 
   // 선택 동의가 있어야 보내는 항목
-  var OPTIONAL = ["studio_name", "studio_address", "resume_when", "other_links", "languages", "favorite_posts", "awards", "story"];
+  var OPTIONAL = ["studio_name", "studio_address", "studio_address_detail", "resume_when", "other_links", "languages", "favorite_posts", "awards", "story"];
 
   var CHIP_ERR = {
     applicant_type: "신청 유형을 골라 주세요.",
@@ -148,6 +148,158 @@
     syncCountry();
     if (countryOn()) form.elements.country_other.focus();
   });
+
+  // ── 샵 주소: 대한민국이면 카카오 우편번호 검색 ─────────
+  // 공식 안내 https://postcode.map.kakao.com/guide : 키 없이 무료, 모바일·앱 안 브라우저에서는 embed(화면 안에 끼워 넣기) 권장.
+  // 스크립트는 처음 열 때만 불러옵니다. 불러오지 못하면 직접 적도록 돌립니다.
+  (function () {
+    var field = $("[data-addr]", form);
+    if (!field) return;
+    var input = $("[data-addr-input]", field);
+    var detail = form.elements.studio_address_detail;
+    var detailWrap = $("[data-addr-detail-wrap]", field);
+    var clearBtn = $("[data-addr-clear]", field);
+    var help = $("[data-addr-help]", field);
+    var sheet = $("[data-addr-sheet]");
+    // 본문 영역의 쌓임 순서에 갇히지 않도록 페이지 맨 끝으로 옮깁니다(진행 표시줄·머리글 위에 덮이게)
+    document.body.appendChild(sheet);
+    var embedBox = $("[data-addr-embed]", sheet);
+    var loading = $("[data-addr-loading]", sheet);
+    var SRC = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+    var HELP_KR = "주소를 고르면 도시 칸도 채워 드립니다. 페이지의 샵 정보에 지도와 함께 보입니다.";
+    var HELP_MANUAL = "주소를 직접 적어 주세요. 페이지의 샵 정보에 지도와 함께 보입니다.";
+    var HELP_FAIL = "주소 검색을 열지 못했습니다. 주소를 직접 적어 주세요.";
+    var manual = false;
+    var failed = false;
+    var loader = null;
+    var lastFocus = null;
+
+    var isKorea = function () { return form.elements.country.value === "대한민국"; };
+    var searchMode = function () { return isKorea() && !manual; };
+
+    var sync = function () {
+      var kr = isKorea();
+      field.classList.toggle("is-abroad", !kr);
+      detailWrap.hidden = !kr;
+      if (!kr && detail.value.trim()) {
+        input.value = [input.value.trim(), detail.value.trim()].filter(Boolean).join(", ");
+        detail.value = "";
+      }
+      input.readOnly = searchMode();
+      input.setAttribute("placeholder", kr ? (manual ? "도로명 주소" : "주소 검색 · 도로명, 건물명, 지번") : "주소를 적어 주세요");
+      if (searchMode()) input.setAttribute("aria-haspopup", "dialog"); else input.removeAttribute("aria-haspopup");
+      var hasClear = searchMode() && !!input.value;
+      clearBtn.hidden = !hasClear;
+      $(".f-control--search", field).classList.toggle("has-clear", hasClear);
+      var h = !kr ? HELP_MANUAL : (manual ? (failed ? HELP_FAIL : HELP_MANUAL) : HELP_KR);
+      help.textContent = h;
+      help.setAttribute("data-help", h);
+      help.setAttribute("data-help-html", h);
+    };
+
+    var load = function () {
+      if (window.kakao && window.kakao.Postcode) return Promise.resolve();
+      if (loader) return loader;
+      loader = new Promise(function (resolve, reject) {
+        var sc = document.createElement("script");
+        var timer = setTimeout(function () { reject(new Error("timeout")); }, 10000);
+        sc.src = SRC;
+        sc.async = true;
+        sc.onload = function () {
+          clearTimeout(timer);
+          if (window.kakao && window.kakao.Postcode) resolve(); else reject(new Error("no api"));
+        };
+        sc.onerror = function () { clearTimeout(timer); reject(new Error("load")); };
+        document.head.appendChild(sc);
+      });
+      loader.catch(function () { loader = null; });
+      return loader;
+    };
+
+    var onKey = function (ev) { if (ev.key === "Escape") close(); };
+    var close = function () {
+      sheet.hidden = true;
+      document.documentElement.classList.remove("is-sheet-open");
+      document.removeEventListener("keydown", onKey);
+      Array.prototype.slice.call(embedBox.children).forEach(function (c) {
+        if (c !== loading) embedBox.removeChild(c);
+      });
+      loading.hidden = false;
+      if (lastFocus) lastFocus.focus();
+    };
+
+    var toManual = function (didFail) {
+      manual = true;
+      failed = !!didFail;
+      lastFocus = null;
+      close();
+      sync();
+      input.focus();
+    };
+
+    var pick = function (data) {
+      // 공식 안내의 예시대로: 고른 종류(R 도로명 / J 지번)의 주소 + 도로명이면 참고 항목(동, 아파트 이름)
+      var main = data.userSelectedType === "R" ? (data.roadAddress || data.address) : (data.jibunAddress || data.address);
+      var extra = "";
+      if (data.userSelectedType === "R") {
+        if (data.bname !== "" && /[동로가]$/.test(data.bname)) extra += data.bname;
+        if (data.buildingName !== "" && data.apartment === "Y") extra += (extra !== "" ? ", " + data.buildingName : data.buildingName);
+        if (extra !== "") extra = " (" + extra + ")";
+      }
+      input.value = (main + extra).slice(0, 120);
+      var city = form.elements.city;
+      if (city && !city.value.trim()) {
+        city.value = [data.sido, data.sigungu].filter(Boolean).join(" ").slice(0, 60);
+        city.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      lastFocus = null;
+      close();
+      sync();
+      detail.focus();
+    };
+
+    var open = function () {
+      if (!searchMode() || !sheet.hidden) return;
+      lastFocus = input;
+      sheet.hidden = false;
+      document.documentElement.classList.add("is-sheet-open");
+      document.addEventListener("keydown", onKey);
+      $(".addr-sheet__close", sheet).focus();
+      load().then(function () {
+        if (sheet.hidden) return;
+        var box = document.createElement("div");
+        box.style.width = "100%";
+        box.style.height = "100%";
+        embedBox.appendChild(box);
+        new window.kakao.Postcode({
+          width: "100%",
+          height: "100%",
+          theme: {
+            bgColor: "#0D0E0F", searchBgColor: "#1D1F21", contentBgColor: "#151618", pageBgColor: "#0D0E0F",
+            textColor: "#F2EFEA", queryTextColor: "#F2EFEA", postcodeTextColor: "#D39248", emphTextColor: "#D39248", outlineColor: "#2A2C2F"
+          },
+          oncomplete: pick
+        }).embed(box, { q: input.value.replace(/\s*\(.*\)$/, ""), autoClose: false });
+        loading.hidden = true;
+      }).catch(function () { toManual(true); });
+    };
+
+    input.addEventListener("click", open);
+    input.addEventListener("keydown", function (ev) {
+      if (searchMode() && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); open(); }
+    });
+    clearBtn.addEventListener("click", function () {
+      input.value = "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      sync();
+      input.focus();
+    });
+    $$("[data-addr-close]", sheet).forEach(function (b) { b.addEventListener("click", close); });
+    $("[data-addr-manual]", sheet).addEventListener("click", function () { toManual(false); });
+    form.elements.country.addEventListener("change", function () { if (!isKorea()) { manual = false; failed = false; } sync(); });
+    sync();
+  })();
 
   // ── 동의 "내용 보기" ─────────────────────────────────
   $$("button.consent__more", form).forEach(function (b) {
@@ -325,7 +477,11 @@
       var n = el.name;
       if (!n || done[n]) return;
       if (!optionalOk && OPTIONAL.indexOf(n) !== -1) { done[n] = 1; return; }
-      if (/_other$/.test(n)) { done[n] = 1; return; }
+      if (/_other$/.test(n) || n === "studio_address_detail") { done[n] = 1; return; }
+      if (n === "studio_address") {
+        data.append(n, [val("studio_address"), val("studio_address_detail")].filter(Boolean).join(", ").slice(0, 120)); // 앱스 스크립트도 120자까지 받습니다
+        done[n] = 1; return;
+      }
       if (n === "country") {
         data.append(n, countryOn() ? val("country_other").replace(/\s+/g, " ").slice(0, 40) : val("country"));
         done[n] = 1; return;
