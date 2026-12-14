@@ -43,13 +43,13 @@
 .seat__icon { height: 20px; width: auto; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)); }
 .seat--empty .seat__icon { height: 16px; opacity: 0.55; }
 .seat__bottom { display: flex; flex-direction: column; gap: 4px; }
-.seat__name { font-size: 15px; line-height: normal; font-weight: 700; color: var(--color-text-primary); }
+.seat__name { font-size: 15px; line-height: normal; font-weight: 700; color: var(--color-text-primary); white-space: nowrap; }
 .seat--empty .seat__name { font-size: 13px; font-weight: 600; color: var(--color-text-secondary); }
 .seat__note { font-size: 13px; line-height: 1.5; }
 // 이름 아래 보조 문장. 빈 카드는 text/secondary(바탕 대비 AA), 첫 카드는 진한 글자
-// 둘째 줄은 Figma와 같은 자리에서 두 줄로 끊습니다(.ph는 줄 안에서 끊기지 않는 덩어리). 모든 카드가 두 줄이라 "곧 소개됩니다" 높이가 맞습니다.
-.seat__sub { font-size: 12px; line-height: 1.5; color: var(--color-text-secondary); }
-.seat__sub .ph, .seat__note .ph { white-space: nowrap; }
+// 둘째 줄은 Figma와 같은 자리에서 두 줄로 끊습니다(.seat__line은 줄 안에서 끊기지 않는 덩어리). 모든 카드가 두 줄이라 "곧 소개됩니다" 높이가 맞습니다.
+.seat__sub { font-size: 12px; line-height: 1.5; color: var(--color-text-tertiary); }
+.seat__line { white-space: nowrap; }
 @media (max-width: 374px) { .seat__sub { font-size: 11px; } }
 // 520 이상: 세 카드가 폭을 나눠 가짐 (Figma Duo 520, 태블릿 768)
 @media (min-width: 520px) {
@@ -123,7 +123,8 @@
   .seat__bottom { gap: 6px; }
     .seat__icon { height: 28px; }
   .seat--empty .seat__icon { height: 22px; }
-  .seat__name { font-size: 22px; letter-spacing: -0.44px; }
+  // 1024~1279는 카드 폭 150px이라 22px이면 한 줄에 들어가지 않아 20px
+  .seat__name { font-size: 20px; letter-spacing: -0.4px; }
   .seat--empty .seat__name { font-size: 16px; }
   .seat__sub { font-size: 13px; line-height: 1.5; }
   .seats__caption { margin-top: 20px; font-size: 14px; }
@@ -134,4 +135,4 @@
   .glance__en { font-size: 13px; }
   .glance__desc { font-size: 14px; line-height: 1.5; }
 }
-@media (min-width: 1280px) { .seat { width: 176px; padding: 24px 22px; } .seat--first { height: 372px; } .seat--empty:nth-child(2) { height: 336px; } .seat--empty:nth-child(3) { height: 300px; } }
+@media (min-width: 1280px) { .seat { width: 176px; padding: 24px 22px; } .seat--first .seat__name { font-size: 22px; letter-spacing: -0.44px; } .seat--first { height: 372px; } .seat--empty:nth-child(2) { height: 336px; } .seat--empty:nth-child(3) { height: 300px; } }
