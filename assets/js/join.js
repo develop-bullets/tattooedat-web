@@ -165,6 +165,7 @@
     document.body.appendChild(sheet);
     var embedBox = $("[data-addr-embed]", sheet);
     var loading = $("[data-addr-loading]", sheet);
+    var desktop = window.matchMedia("(min-width: 1024px)");
     var SRC = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
     var HELP_KR = "주소를 고르면 도시 칸도 채워 드립니다. 페이지의 샵 정보에 지도와 함께 보입니다.";
     var HELP_MANUAL = "주소를 직접 적어 주세요. 페이지의 샵 정보에 지도와 함께 보입니다.";
@@ -225,6 +226,7 @@
         if (c !== loading) embedBox.removeChild(c);
       });
       loading.hidden = false;
+      embedBox.style.height = "";
       if (lastFocus) lastFocus.focus();
     };
 
@@ -275,9 +277,18 @@
         new window.kakao.Postcode({
           width: "100%",
           height: "100%",
+          // 공식 옵션: 쓰지 않는 "지도"·"영문보기" 버튼 숨김, 입력 중 추천은 5줄까지
+          hideMapBtn: true,
+          hideEngBtn: true,
+          maxSuggestItems: 5,
+          // 배경은 창과 같은 색(상자가 겹쳐 보이지 않게), 우편번호는 받지 않으니 회색으로 낮춤
           theme: {
-            bgColor: "#0D0E0F", searchBgColor: "#1D1F21", contentBgColor: "#151618", pageBgColor: "#0D0E0F",
-            textColor: "#F2EFEA", queryTextColor: "#F2EFEA", postcodeTextColor: "#D39248", emphTextColor: "#D39248", outlineColor: "#2A2C2F"
+            bgColor: "#0D0E0F", searchBgColor: "#1D1F21", contentBgColor: "#0D0E0F", pageBgColor: "#0D0E0F",
+            textColor: "#F2EFEA", queryTextColor: "#F2EFEA", postcodeTextColor: "#8D8F93", emphTextColor: "#D39248", outlineColor: "#2A2C2F"
+          },
+          // 1024 이상 가운데 창은 내용 높이에 맞춥니다(최소 400px, 넘치면 CSS의 최대 높이 안에서 카카오 화면이 스크롤)
+          onresize: function (size) {
+            if (desktop.matches && size && size.height) embedBox.style.height = Math.max(400, Math.ceil(size.height)) + "px";
           },
           oncomplete: pick
         }).embed(box, { q: input.value.replace(/\s*\(.*\)$/, ""), autoClose: false });
