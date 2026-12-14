@@ -180,7 +180,7 @@ scripts:
         </div>
         {% include join/field.html id="f-kakao" name="kakao_link" label="카카오톡 오픈채팅 링크" cond=true type="url" placeholder="open.kakao.com/…" max=200 helper="카카오톡을 고르면 꼭 적어 주세요." err="카카오톡을 고르셨다면 오픈채팅 링크를 적어 주세요." im="url" %}
         {% include join/field.html id="f-links" name="other_links" label="그 밖의 상담 링크" placeholder="이메일, 웹사이트 주소, 그 밖의 연락처" max=300 helper="고른 채널의 연락처나 링크를 적어 주세요." %}
-        {% include join/field.html id="f-hours" name="hours" label="운영 시간" placeholder="예: 화–토 12:00–20:00 · 일·월 휴무" max=100 %}
+        {% include join/field.html id="f-hours" name="hours" label="운영 시간" req=true placeholder="예: 화–토 12:00–20:00 · 일·월 휴무" max=100 err="운영 시간을 적어 주세요." %}
         {% include join/chips.html id="f-langs" name="languages" label="상담 가능 언어" kind="checkbox" options="한국어|영어|일본어|중국어|직접 입력" checked="한국어" helper="해외 고객에게 상담 가능한 언어를 안내해 드립니다." %}
         <div class="f-sub" data-other-for="languages" hidden>
           {% include join/field.html id="f-langs-other" name="languages_other" label="직접 입력한 언어" req=true placeholder="언어를 적어 주세요. 예: 스페인어, 태국어" max=60 helper="여러 개는 쉼표로 나눠 적어 주세요." err="직접 입력할 언어를 적어 주세요." %}
@@ -235,7 +235,7 @@ scripts:
           <div class="consent__detail" id="c-privacy" hidden>
             <dl>
               <dt>목적</dt><dd>함께하기 신청 검토와 결과 안내, 타투이스트 소개 페이지 제작과 게시, 소개 내용 확인을 위한 연락</dd>
-              <dt>항목</dt><dd>활동 정보(신청 유형, 활동명, 한 줄 소개, 국가와 도시, 인스타그램 계정, 상담 받는 곳, 상담 상태, 주 장르, 활동 시작 연도, 카카오톡을 고르신 경우 오픈채팅 링크)와 연락 정보(담당자 이름, 이메일, 휴대폰). 활동 정보는 소개 페이지에 공개하고, 연락 정보는 공개하지 않습니다.</dd>
+              <dt>항목</dt><dd>활동 정보(신청 유형, 활동명, 한 줄 소개, 국가와 도시, 인스타그램 계정, 상담 받는 곳, 상담 상태, 주 장르, 운영 시간, 활동 시작 연도, 카카오톡을 고르신 경우 오픈채팅 링크)와 연락 정보(담당자 이름, 이메일, 휴대폰). 활동 정보는 소개 페이지에 공개하고, 연락 정보는 공개하지 않습니다.</dd>
               <dt>보유 기간</dt><dd>소개하는 경우 페이지를 게시하는 동안, 소개하지 않기로 한 경우 결과 안내 후 30일 안에 지웁니다.</dd>
               <dt>거부할 권리</dt><dd>동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 함께하기를 신청하실 수 없습니다.</dd>
             </dl>
@@ -250,7 +250,7 @@ scripts:
           <div class="consent__detail" id="c-optional" hidden>
             <dl>
               <dt>목적</dt><dd>소개 페이지에 샵 정보, 상담 안내, 경력과 이야기를 더 자세히 싣기 위해</dd>
-              <dt>항목</dt><dd>샵 이름, 샵 상세 주소, 그 밖의 상담 링크, 다시 상담 받는 시기, 운영 시간, 상담 가능 언어, 꼭 싣고 싶은 작품, 수상·경력·전시, 이야기</dd>
+              <dt>항목</dt><dd>샵 이름, 샵 상세 주소, 그 밖의 상담 링크, 다시 상담 받는 시기, 상담 가능 언어, 꼭 싣고 싶은 작품, 수상·경력·전시, 이야기</dd>
               <dt>보유 기간</dt><dd>필수 항목과 같습니다.</dd>
               <dt>거부할 권리</dt><dd>동의하지 않으셔도 함께하기를 신청하실 수 있습니다. 이때 선택 항목은 빼고 보냅니다.</dd>
             </dl>

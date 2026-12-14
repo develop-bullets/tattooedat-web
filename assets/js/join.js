@@ -25,7 +25,7 @@
   $$(".f-help", form).forEach(function (h) { h.setAttribute("data-help-html", h.innerHTML); });
 
   // 선택 동의가 있어야 보내는 항목
-  var OPTIONAL = ["studio_name", "studio_address", "resume_when", "other_links", "hours", "languages", "favorite_posts", "awards", "story"];
+  var OPTIONAL = ["studio_name", "studio_address", "resume_when", "other_links", "languages", "favorite_posts", "awards", "story"];
 
   var CHIP_ERR = {
     applicant_type: "신청 유형을 골라 주세요.",
@@ -182,6 +182,7 @@
     }
     var styles = checkedValues("styles").length;
     if (!styles) e.styles = "empty";
+    if (!val("hours")) e.hours = "empty";
     Object.keys(OTHER_FIELD).forEach(function (name) {
       if (otherOn(name) && !otherList(name).length) e[OTHER_FIELD[name]] = "empty";
     });
@@ -218,7 +219,7 @@
 
   var render = function () {
     var e = check();
-    var names = ["applicant_type", "artist_name", "intro", "country", "country_other", "city", "instagram", "channels", "channels_other", "booking_status", "kakao_link", "styles", "styles_other", "languages_other", "since_year", "contact_name", "email", "phone"];
+    var names = ["applicant_type", "artist_name", "intro", "country", "country_other", "city", "instagram", "channels", "channels_other", "booking_status", "kakao_link", "styles", "styles_other", "hours", "languages_other", "since_year", "contact_name", "email", "phone"];
     names.forEach(function (n) { showField(n, (attempted || touched[n]) && e[n]); });
     var consentBad = false;
     ["privacy", "photos", "terms", "age"].forEach(function (c) {
