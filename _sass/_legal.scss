@@ -50,19 +50,6 @@
 // ── 본문 ───────────────────────────────────────────────────────
 .legal-body { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 
-// 한눈에 보기 카드
-.legal-glance {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-deep);
-}
-.legal-glance__title { font-size: 12px; line-height: normal; font-weight: 600; color: var(--color-text-secondary); }
-.legal-glance__list { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; color: var(--color-text-primary); }
-
 // 조항: 모바일은 "조항 · 펼쳐 보기" 카드 안의 접는 목록
 .legal-arts {
   padding: 4px 16px;
@@ -140,10 +127,6 @@
     scrollbar-color: var(--color-border-subtle) transparent;
   }
   .legal-body { flex: 1 1 0; gap: 44px; }
-
-  .legal-glance { gap: 10px; padding: 24px; }
-  .legal-glance__title { font-size: 13px; }
-  .legal-glance__list { gap: 10px; font-size: 15px; }
 
   .legal-arts { display: flex; flex-direction: column; gap: 44px; padding: 0; border: 0; border-radius: 0; background: none; }
   .legal-art { padding: 0; border-bottom: 0; }
