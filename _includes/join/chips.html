@@ -1,0 +1,20 @@
+{%- comment -%}
+  칩 묶음. id, name, label, en, req, kind(radio|checkbox), options(| 로 나눔), checked(선택된 값, | 로 나눔), helper(^ 는 1024 아래 줄바꿈), max, en_same
+{%- endcomment -%}
+{%- assign opts = include.options | split: "|" -%}
+{%- assign on = include.checked | default: "" | split: "|" -%}
+<fieldset class="field field--chips" data-field="{{ include.name }}"{% if include.max %} data-max="{{ include.max }}"{% endif %}{% if include.req %} data-required{% endif %} aria-describedby="{{ include.id }}-help">
+  <legend class="f-label">
+    <span class="f-label__ko">{{ include.label }}{% if include.en %}<span class="f-label__en{% if include.en_same %} f-label__en--same{% endif %}">  {{ include.en }}</span>{% endif %}</span>
+    {%- if include.req %}<span class="f-label__req" aria-hidden="true">*</span><span class="sr-only">(필수)</span>{% else %}<span class="f-label__opt">선택</span>{% endif %}
+  </legend>
+  <div class="chips">
+    {%- for o in opts %}
+    {%- assign v = o | strip %}
+    <label class="chip chip--input"><input type="{{ include.kind }}" name="{{ include.name }}" value="{{ v }}"{% if on contains v %} checked{% endif %}><span>{{ v }}</span></label>
+    {%- endfor %}
+  </div>
+  {%- if include.helper or include.req %}
+  <p class="f-help" id="{{ include.id }}-help" data-help="{{ include.helper | remove: '^' }}">{{ include.helper | replace: '^', '<br class="j-br">' }}</p>
+  {%- endif %}
+</fieldset>

@@ -1,0 +1,5 @@
+{%- comment -%} 라벨: include.for, include.label, include.en, include.req(true면 *), include.cond(조건부 필수), include.en_same(영문도 같은 글꼴) {%- endcomment -%}
+<label class="f-label" for="{{ include.for }}">
+  <span class="f-label__ko">{{ include.label }}{% if include.en %}<span class="f-label__en{% if include.en_same %} f-label__en--same{% endif %}">  {{ include.en }}</span>{% endif %}</span>
+  {%- if include.req %}<span class="f-label__req" aria-hidden="true">*</span><span class="sr-only">(필수)</span>{% elsif include.cond %}<span class="f-label__req" aria-hidden="true" data-cond-star hidden>*</span><span class="f-label__opt" data-cond-opt>선택</span>{% else %}<span class="f-label__opt">선택</span>{% endif %}
+</label>

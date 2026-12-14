@@ -1,0 +1,39 @@
+// ── 마지막 안내 ───────────────────────────────────────────────
+// Figma 마지막 신청 안내: 모바일 390/360 · 태블릿 768(모바일 배치) · 데스크톱 1440
+.final {
+  --glow-x: 50%; --glow-y: 50%; --glow-w: 124%; --glow-h: 94%;
+  overflow: hidden;
+  padding: 48px 0;
+}
+.final::before { background: radial-gradient(closest-side, rgba(199, 107, 64, 0.22) 0%, rgba(199, 107, 64, 0.08) 50%, rgba(199, 107, 64, 0) 100%); }
+.final__inner { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.final__title { width: 100%; font-size: 26px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; }
+.final .final__sub { width: 100%; font-size: 14px; line-height: normal; color: var(--color-text-secondary); }
+.final__note { width: 100%; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); order: 5; }
+// 4px 간격 칸 + 위아래 14px 간격 = 32px
+.final__actions { order: 4; width: 100%; margin-top: 18px; justify-content: center; }
+.final__actions .btn { white-space: pre; }
+.final__actions .btn--lg { flex: 0 1 auto; width: 100%; min-height: 52px; }
+.final__client { order: 6; margin: 0; font-size: 16px; line-height: 24px; color: var(--color-text-tertiary); }
+@media (min-width: 520px) {
+  .final__actions .btn--lg { width: 360px; max-width: 100%; }
+}
+@media (min-width: 768px) {
+  .final__title { font-size: 34px; }
+  .final .final__sub { font-size: 15px; }
+  .final__note { font-size: 14px; }
+}
+@media (min-width: 1024px) {
+  .final { --glow-w: 980px; --glow-h: 551px; padding: 104px 0; }
+  .final::before { background: var(--glow); }
+  .final__inner { gap: 24px; }
+  .final__title { width: auto; font-size: 44px; line-height: 1.35; }
+  .final .final__sub { width: auto; font-size: 18px; letter-spacing: 0.01em; }
+  .final__note { width: auto; order: 0; font-size: 16px; line-height: 24px; color: var(--color-text-tertiary); }
+  .final__actions { order: 0; width: auto; margin: 0; gap: 12px; flex-wrap: nowrap; }
+  .final__actions .btn--lg { width: 248px; min-height: 60px; height: 60px; }
+  .final__client { order: 0; }
+}
+
+.notfound { padding: 120px 0 160px; --glow-x: 50%; --glow-y: 40%; overflow: hidden; }
+.notfound__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }

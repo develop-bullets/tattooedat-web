@@ -1,0 +1,44 @@
+{%- comment -%}
+  개인정보처리방침 표. 한 곳에 적은 내용으로 두 가지 모양을 만듭니다.
+  - 1024 이상: 표 (Figma 데스크톱 table)
+  - 1024 미만: 줄마다 카드 (Figma 모바일 row)
+  include.cols   : t5 (5칸) · t2 (2칸) · t3 (3칸)  → 칸 너비
+  include.head   : 머리 칸, " | " 로 나눔
+  include.rows   : 줄은 "^^" 로, 칸은 " | " 로 나눔 (첫 칸이 줄 제목)
+  include.mobile : split (1·2칸 / 나머지) · pair (1칸 / 2칸) · label (1칸 / 머리 이름 · 칸)
+{%- endcomment -%}
+{%- assign heads = include.head | split: " | " -%}
+{%- assign rows = include.rows | strip | split: "^^" -%}
+<div class="legal-table">
+  <table class="legal-table--{{ include.cols }}">
+    <thead>
+      <tr>{% for h in heads %}<th scope="col">{{ h | strip }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {%- for r in rows %}
+      {%- assign cells = r | strip | split: " | " %}
+      <tr>{% for c in cells %}{% if forloop.first %}<th scope="row">{{ c | strip }}</th>{% else %}<td>{{ c | strip }}</td>{% endif %}{% endfor %}</tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+<ul class="legal-rows">
+  {%- for r in rows %}
+  {%- assign cells = r | strip | split: " | " %}
+  <li class="legal-row">
+    {%- if include.mobile == "split" %}
+    <p class="legal-row__a">{{ cells[0] | strip }}<span class="legal-sep">  ·  </span>{{ cells[1] | strip }}</p>
+    <p class="legal-row__b">{% for c in cells offset: 2 %}{% unless forloop.first %}<span class="legal-sep">  ·  </span>{% endunless %}{{ c | strip }}{% endfor %}</p>
+    {%- elsif include.mobile == "label" %}
+    <p class="legal-row__a">{{ cells[0] | strip }}</p>
+    {%- for c in cells offset: 1 %}
+    {%- assign hi = forloop.index %}
+    <p class="legal-row__b">{{ heads[hi] | strip }}<span class="legal-sep">  ·  </span>{{ c | strip }}</p>
+    {%- endfor %}
+    {%- else %}
+    <p class="legal-row__a">{{ cells[0] | strip }}</p>
+    <p class="legal-row__b">{% for c in cells offset: 1 %}{% unless forloop.first %}<span class="legal-sep">  ·  </span>{% endunless %}{{ c | strip }}{% endfor %}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>

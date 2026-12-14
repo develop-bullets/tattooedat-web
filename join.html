@@ -1,0 +1,318 @@
+---
+title: 함께하기 신청
+description: 타투드앳에 함께하기를 신청해 주세요. 함께하기는 무료이며, 해외에서 활동하시는 타투이스트님도 신청하실 수 있습니다.
+permalink: /join/
+body_class: join
+scripts:
+  - /assets/js/join.js
+---
+<div data-join-view="form">
+
+<!-- 첫 화면: 데스크톱은 소개 + 카드 예시, 모바일은 짧은 소개 -->
+<section class="join-hero glow" aria-labelledby="join-title">
+  <div class="container join-hero__inner">
+    <div class="join-hero__copy">
+      <p class="eyebrow eyebrow--lg pre">함께하기 신청</p>
+      <h1 class="join-hero__title" id="join-title">
+        <span class="j-d">타투드앳에서<br><span class="grad-text">타투이스트님</span>을 소개하고 싶습니다</span>
+        <span class="j-m">타투드앳과<br>함께해 주세요</span>
+      </h1>
+      <p class="join-hero__en">
+        <span class="j-d">We would love to feature your work. Free to join, from anywhere.</span>
+        <span class="j-m">Join TattooedAt. Free, from anywhere.</span>
+      </p>
+      <p class="join-hero__intro j-d">신청서를 보내주시면 작품을 살펴본 뒤 직접 연락드립니다.<br>함께하기는 무료이며, 해외에서 활동하시는 타투이스트님도 신청하실 수 있습니다.</p>
+      <ol class="join-steps j-d-flex" aria-label="함께하는 순서">
+        <li class="join-steps__pill"><span class="join-steps__num">1</span><span class="pre">신청서 작성</span></li>
+        <li class="join-steps__pill"><span class="join-steps__num">2</span><span class="pre">검토와 연락</span></li>
+        <li class="join-steps__pill"><span class="join-steps__num">3</span><span class="pre">페이지 공개</span></li>
+      </ol>
+      <ul class="join-facts j-m-flex" aria-label="함께하기 안내">
+        <li>{% include icons/shield-check.html size=14 %}함께하기 무료</li>
+        <li>{% include icons/shield-check.html size=14 %}수수료 없음</li>
+        <li>{% include icons/shield-check.html size=14 %}해외 신청 가능</li>
+      </ul>
+    </div>
+
+    <figure class="join-hero__preview j-d-flex">
+      <div class="acard" aria-label="가상 예시 타투이스트 카드">
+        <div class="acard__works">
+          <div class="acard__big"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt=""></div>
+          <div class="acard__thumbs">
+            <div class="acard__thumb acard__thumb--1"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt=""></div>
+            <div class="acard__thumb acard__thumb--2"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt=""></div>
+            <div class="acard__thumb acard__thumb--3"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt=""></div>
+          </div>
+        </div>
+        <div class="acard__body">
+          <div class="acard__who">
+            <div class="acard__avatar"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt=""></div>
+            <div class="acard__name">
+              <p class="acard__handle">@gyeol.example</p>
+              <p class="acard__loc">서울 마포구 · 스튜디오 결</p>
+            </div>
+          </div>
+          <p class="acard__quote">“선 하나로 오래 남는 그림을 그려요.”</p>
+          <div class="acard__tags"><span class="acard__tag">파인라인</span><span class="acard__tag">블랙워크</span></div>
+          <div class="acard__meta"><span class="acard__status"><span class="acard__dot" aria-hidden="true"></span>상담 가능</span><span class="acard__count">작품 48</span></div>
+          <div class="acard__contact">
+            <p class="acard__ig">{% include icons/instagram.html size=16 %}@gyeol.example</p>
+            <div class="acard__btns"><span class="acard__dm">{% include join/icon-send.html size=18 %}DM 상담</span><span class="acard__kakao">{% include icons/chat.html size=18 %}카톡 상담</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="pre">이렇게 소개됩니다 (예시)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 모바일: 진행 표시 (스크롤하면 바뀝니다) -->
+<div class="join-progress j-m" data-progress aria-hidden="true">
+  <div class="container">
+    <div class="join-progress__row">
+      <span class="join-progress__now pre" data-progress-now>1 / 5  ·  프로필</span>
+      <span class="join-progress__next" data-progress-next>다음: 활동 지역</span>
+    </div>
+    <div class="join-progress__bars"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<section class="join-body glow" aria-label="함께하기 신청서">
+  <div class="container join-body__inner">
+
+    <aside class="join-side j-d-flex">
+      <h2 class="join-side__title">함께하기 신청서</h2>
+      
+      <p class="join-side__text">타투이스트님의 페이지는 이 신청서를<br> 바탕으로 만들어집니다. 고객은 페이지에서<br> 작품을 보고 타투이스트님께 직접<br> 상담을 요청합니다.</p>
+      <div class="join-need">
+        <p class="join-need__title">미리 준비해 두시면 좋습니다</p>
+        <ul>
+          <li>{% include icons/instagram.html size=18 stroke=1.6 %}인스타그램 계정</li>
+          <li>{% include icons/chat.html size=18 stroke=1.6 %}상담 채널과 지금 상담 받는지 여부</li>
+          <li>{% include icons/sparkles.html size=18 stroke=1.6 %}장르와 활동 시작 연도</li>
+          <li>{% include icons/map-pin.html size=18 stroke=1.6 %}작업하는 도시와 샵 정보</li>
+        </ul>
+      </div>
+    </aside>
+
+    <form class="join-form" id="join-form" novalidate data-endpoint="{{ site.join_endpoint }}" accept-charset="UTF-8">
+
+      <div class="join-alert" data-alert hidden tabindex="-1" role="alert">
+        <div class="infobox">
+          {% include icons/shield-check.html size=24 stroke=1.6 %}
+          <div>
+            <p data-alert-title>빈 칸 2곳을 채워 주세요</p>
+            <p data-alert-text>표시된 두 칸을 채우시면 바로 신청하실 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 스팸 방지용 숨은 칸: 사람은 보지 못하고 비워 둡니다 -->
+      <div class="hp" aria-hidden="true">
+        <label for="f-website">웹사이트 (비워 두세요)</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <!-- 1. 프로필 -->
+      <section class="f-group" data-step="1" data-step-name="프로필" aria-labelledby="g1">
+        <header class="f-group__head">
+          <h3 class="f-group__title" id="g1">프로필</h3>
+          <p class="f-group__desc">타투이스트님 페이지 첫 화면에 보이는 정보입니다.</p>
+        </header>
+        {% include join/chips.html id="f-type" name="applicant_type" label="신청 유형" req=true kind="radio" options="개인 타투이스트|타투샵" checked="개인 타투이스트" %}
+        {% include join/field.html id="f-name" name="artist_name" label="활동명" req=true placeholder="고객에게 보일 이름. 예: 스튜디오 결" max=40 err="활동명을 적어 주세요. 고객에게 보이는 이름입니다." %}
+        {% include join/field.html id="f-intro" name="intro" label="한 줄 소개" req=true placeholder="작업을 한 문장으로 소개해 주세요" max=40 counter=true helper="타투이스트 카드와 목록에 함께 보입니다." err="한 줄 소개를 적어 주세요. 40자까지 쓸 수 있습니다." %}
+      </section>
+
+      <!-- 2. 활동 지역 -->
+      <section class="f-group" data-step="2" data-step-name="활동 지역" aria-labelledby="g2">
+        <header class="f-group__head">
+          <h3 class="f-group__title" id="g2">활동 지역</h3>
+          <p class="f-group__desc">해외에서 활동하시는 타투이스트님도 신청하실 수 있습니다.<br class="j-br"> 신청서는 영어로 쓰셔도 됩니다.</p>
+        </header>
+        <div class="f-pair">
+          <div class="field" data-field="country">
+            {% include join/label.html for="f-country" label="국가" req=true %}
+            <div class="f-control f-control--select">
+              <select id="f-country" name="country" required aria-describedby="f-country-help" data-err="국가를 골라 주세요.">
+                <option selected>대한민국</option>
+                <option>일본</option>
+                <option>대만</option>
+                <option>중국</option>
+                <option>홍콩</option>
+                <option>태국</option>
+                <option>베트남</option>
+                <option>싱가포르</option>
+                <option>미국</option>
+                <option>캐나다</option>
+                <option>영국</option>
+                <option>독일</option>
+                <option>프랑스</option>
+                <option>호주</option>
+                <option>그 밖의 나라</option>
+              </select>
+              <span class="f-suffix" aria-hidden="true">▾</span>
+            </div>
+            <p class="f-help" id="f-country-help" data-help=""></p>
+          </div>
+          {% include join/field.html id="f-city" name="city" label="도시" req=true placeholder="예: 서울 마포구, 도쿄 시부야" max=60 helper="고객이 지역으로 찾을 때 쓰입니다." err="활동하시는 도시를 적어 주세요." %}
+        </div>
+        {% include join/field.html id="f-studio" name="studio_name" label="샵 이름" placeholder="예: 스튜디오 결" max=60 %}
+        {% include join/field.html id="f-address" name="studio_address" label="샵 상세 주소" placeholder="도로명 주소" max=120 helper="페이지의 샵 정보에 지도와 함께 보입니다." ac="street-address" %}
+      </section>
+
+      <!-- 3. 상담 채널 -->
+      <section class="f-group" data-step="3" data-step-name="상담 채널" aria-labelledby="g3">
+        <header class="f-group__head">
+          <h3 class="f-group__title" id="g3">상담 채널</h3>
+          <p class="f-group__desc">페이지의 상담 버튼이 이곳으로 바로 연결됩니다.<br class="j-br"> 상담은 타투이스트님과 고객이 직접 나눕니다.</p>
+        </header>
+        {% include join/field.html id="f-instagram" name="instagram" label="인스타그램 계정" req=true placeholder="@ 없이 계정 이름만" max=30 helper="프로필·작품·작업 공간 사진은 타투드앳이^ 이 계정의 게시물에서 골라 싣습니다." err="인스타그램 계정 이름을 적어 주세요. 영문, 숫자, 마침표, 밑줄만 쓸 수 있습니다." %}
+        {% include join/chips.html id="f-channels" name="channels" label="상담 받는 곳" req=true kind="checkbox" options="인스타그램 DM|카카오톡|WhatsApp|이메일|웹사이트·예약 페이지" checked="인스타그램 DM" helper="여러 개를 고를 수 있습니다." %}
+        {% include join/chips.html id="f-status" name="booking_status" label="지금 상담을 받으시나요?" req=true kind="radio" options="상담 받는 중|잠시 쉬는 중" checked="상담 받는 중" helper="타투이스트 카드에 상담 가능 여부로 보입니다.^ 바뀌면 언제든 알려 주세요." %}
+        {% include join/field.html id="f-kakao" name="kakao_link" label="카카오톡 오픈채팅 링크" cond=true type="url" placeholder="open.kakao.com/…" max=200 helper="카카오톡을 고르면 꼭 적어 주세요." err="카카오톡을 고르셨다면 오픈채팅 링크를 적어 주세요." im="url" %}
+        {% include join/field.html id="f-links" name="other_links" label="그 밖의 상담 링크" placeholder="WhatsApp 번호, 이메일, 웹사이트 주소" max=300 helper="고른 채널의 연락처나 링크를 적어 주세요." %}
+        {% include join/field.html id="f-hours" name="hours" label="운영 시간" placeholder="예: 화–토 12:00–20:00 · 일·월 휴무" max=100 %}
+        {% include join/chips.html id="f-langs" name="languages" label="상담 가능 언어" kind="checkbox" options="한국어|영어|일본어|중국어|그 밖의 언어" checked="한국어" helper="해외 고객에게 상담 가능한 언어를 안내해 드립니다." %}
+      </section>
+
+      <!-- 4. 작품과 경력 -->
+      <section class="f-group" data-step="4" data-step-name="작품과 경력" aria-labelledby="g4">
+        <header class="f-group__head">
+          <h3 class="f-group__title" id="g4">작품과 경력</h3>
+          <p class="f-group__desc">고객이 타투이스트님을 찾게 되는 가장 큰 이유입니다.</p>
+        </header>
+        {% include join/chips.html id="f-styles" name="styles" label="주 장르" en="최대 3개" req=true kind="checkbox" max=3 options="블랙워크|파인라인|블랙앤그레이|이레즈미|레터링|컬러|도트워크|미니 타투|커버업|그 밖의 장르" %}
+        <div class="infobox">
+          {% include icons/camera.html size=24 stroke=1.6 %}
+          <div>
+            <p>사진은 따로 올리지 않으셔도 됩니다</p>
+            <p>인스타그램에 올리신 작품 중에서 타투드앳이 골라 장르별로 정리해 페이지에 싣습니다.</p>
+          </div>
+        </div>
+        {% include join/field.html id="f-favs" name="favorite_posts" label="꼭 싣고 싶은 작품" placeholder="인스타그램 게시물 링크, 3개까지" max=400 helper="비워 두시면 타투드앳이 고르고,^ 페이지 공개 전에 함께 확인합니다." %}
+        {% include join/field.html id="f-since" name="since_year" label="활동 시작 연도" req=true placeholder="예: 2016" max=4 im="numeric" pattern="[0-9]{4}" err="활동을 시작한 연도를 네 자리 숫자로 적어 주세요." %}
+        {% include join/field.html id="f-awards" name="awards" label="수상 · 경력 · 전시" placeholder="예: 2023 서울 타투 컨벤션 참가" max=300 %}
+        {% include join/field.html id="f-story" name="story" label="이야기" area=true placeholder="무엇을, 왜 그리는지 자유롭게 적어 주세요" max=2000 helper="비워 두셔도 됩니다. 인터뷰에서 함께 채웁니다." %}
+      </section>
+
+      <!-- 5. 연락받을 곳 -->
+      <section class="f-group" data-step="5" data-step-name="연락받을 곳" aria-labelledby="g5">
+        <header class="f-group__head">
+          <h3 class="f-group__title" id="g5">연락받을 곳</h3>
+          <p class="f-group__desc">신청 결과를 알려드릴 연락처입니다. 페이지에는 보이지 않습니다.</p>
+        </header>
+        {% include join/field.html id="f-contact" name="contact_name" label="담당자 이름" req=true placeholder="실명 또는 활동명" max=40 ac="name" err="연락받으실 분의 이름을 적어 주세요." %}
+        <div class="f-pair">
+          {% include join/field.html id="f-email" name="email" label="이메일" req=true type="email" placeholder="name@example.com" max=120 ac="email" im="email" err="이메일 주소를 확인해 주세요. 예: name@example.com" %}
+          {% include join/field.html id="f-phone" name="phone" label="휴대폰" req=true type="tel" placeholder="국가번호 포함 · 예: +82 10-0000-0000" max=30 ac="tel" im="tel" err="휴대폰 번호를 국가번호와 함께 적어 주세요." %}
+        </div>
+      </section>
+
+      <!-- 동의 -->
+      <section class="f-consents" aria-labelledby="g-consent">
+        <h3 class="sr-only" id="g-consent">동의</h3>
+
+        <div class="consent" data-consent="privacy">
+          <div class="consent__row">
+            <label class="check"><input type="checkbox" name="agree_privacy" value="yes" required><span class="check__box" aria-hidden="true">{% include icons/check.html size=14 stroke=2.2 %}</span><span class="check__text">개인정보 수집·이용에 동의합니다 (필수)</span></label>
+            <button type="button" class="consent__more" aria-expanded="false" aria-controls="c-privacy">내용 보기</button>
+          </div>
+          <div class="consent__detail" id="c-privacy" hidden>
+            <dl>
+              <dt>목적</dt><dd>함께하기 신청 검토와 결과 안내, 타투이스트 소개 페이지 제작과 게시, 소개 내용 확인을 위한 연락</dd>
+              <dt>항목</dt><dd>활동 정보(신청 유형, 활동명, 한 줄 소개, 국가와 도시, 인스타그램 계정, 상담 받는 곳, 상담 상태, 주 장르, 활동 시작 연도, 카카오톡을 고르신 경우 오픈채팅 링크)와 연락 정보(담당자 이름, 이메일, 휴대폰). 활동 정보는 소개 페이지에 공개하고, 연락 정보는 공개하지 않습니다.</dd>
+              <dt>보유 기간</dt><dd>소개하는 경우 페이지를 게시하는 동안, 소개하지 않기로 한 경우 결과 안내 후 <span class="ph">【30일】</span> 안에 지웁니다.</dd>
+              <dt>거부할 권리</dt><dd>동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 함께하기를 신청하실 수 없습니다.</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="consent" data-consent="optional">
+          <div class="consent__row">
+            <label class="check"><input type="checkbox" name="agree_optional" value="yes"><span class="check__box" aria-hidden="true">{% include icons/check.html size=14 stroke=2.2 %}</span><span class="check__text">선택 항목 수집·이용에 동의합니다 (선택)</span></label>
+            <button type="button" class="consent__more" aria-expanded="false" aria-controls="c-optional">내용 보기</button>
+          </div>
+          <div class="consent__detail" id="c-optional" hidden>
+            <dl>
+              <dt>목적</dt><dd>소개 페이지에 샵 정보, 상담 안내, 경력과 이야기를 더 자세히 싣기 위해</dd>
+              <dt>항목</dt><dd>샵 이름, 샵 상세 주소, 그 밖의 상담 링크, 운영 시간, 상담 가능 언어, 꼭 싣고 싶은 작품, 수상·경력·전시, 이야기</dd>
+              <dt>보유 기간</dt><dd>필수 항목과 같습니다.</dd>
+              <dt>거부할 권리</dt><dd>동의하지 않으셔도 함께하기를 신청하실 수 있습니다. 이때 선택 항목은 빼고 보냅니다.</dd>
+            </dl>
+          </div>
+          <p class="consent__hint" data-optional-hint hidden>선택 항목을 적으셨습니다. 동의하지 않으시면 선택 항목은 빼고 보냅니다.</p>
+        </div>
+
+        <div class="consent" data-consent="photos">
+          <div class="consent__row">
+            <label class="check"><input type="checkbox" name="agree_photos" value="yes" required><span class="check__box" aria-hidden="true">{% include icons/check.html size=14 stroke=2.2 %}</span><span class="check__text">인스타그램의 프로필·작품·작업 공간 사진을<br class="j-br"> 타투드앳이 타투이스트님 소개에 쓰는 데<br class="j-br"> 동의합니다 (필수)</span></label>
+            <button type="button" class="consent__more" aria-expanded="false" aria-controls="c-photos">내용 보기</button>
+          </div>
+          <div class="consent__detail" id="c-photos" hidden>
+            <dl>
+              <dt>목적</dt><dd>타투이스트 소개 페이지에 작품과 작업 공간을 싣기 위해</dd>
+              <dt>항목</dt><dd>적어 주신 인스타그램 계정의 공개 게시물 사진(프로필, 작품, 작업 공간). 고객의 얼굴처럼 누구인지 알아볼 수 있는 모습은 싣지 않거나 가립니다.</dd>
+              <dt>보유 기간</dt><dd>소개 페이지를 게시하는 동안. 게시 중단을 요청하시면 지체 없이 내리고 지웁니다.</dd>
+              <dt>거부할 권리</dt><dd>동의하지 않으실 수 있습니다. 다만 사진 없이는 소개 페이지를 만들 수 없어 함께하기를 신청하실 수 없습니다.</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="consent" data-consent="terms">
+          <div class="consent__row">
+            <label class="check"><input type="checkbox" name="agree_terms" value="yes" required><span class="check__box" aria-hidden="true">{% include icons/check.html size=14 stroke=2.2 %}</span><span class="check__text">이용약관에 동의합니다 (필수)</span></label>
+            <a class="consent__more" href="{{ '/terms/' | relative_url }}" target="_blank" rel="noopener">내용 보기</a>
+          </div>
+        </div>
+
+        <div class="consent" data-consent="age">
+          <div class="consent__row">
+            <label class="check"><input type="checkbox" name="agree_age" value="yes" required><span class="check__box" aria-hidden="true">{% include icons/check.html size=14 stroke=2.2 %}</span><span class="check__text">만 19세 이상입니다 (필수)</span></label>
+          </div>
+        </div>
+
+        <p class="consent__notice">신청 정보는 구글 서버(미국 등)로 옮겨져 저장됩니다. 자세한 내용은 <a href="{{ '/privacy/#art-7' | relative_url }}" target="_blank" rel="noopener">개인정보처리방침 7번</a>에 있습니다.</p>
+        <p class="f-error" data-consent-error hidden>필수 동의에 모두 체크해 주세요.</p>
+      </section>
+
+      <div class="join-submit">
+        <button class="btn btn--primary btn--lg is-disabled" type="submit" data-submit aria-disabled="true" aria-describedby="join-note"><span class="pre" data-submit-label>신청서 보내기</span></button>
+        <p class="join-note" id="join-note">함께하기는 무료입니다. 필수 항목(*)을 모두 채우면 신청하실 수<br class="j-br"> 있으며, 보내주신 내용은 검토와 연락, 타투이스트님<br class="j-br"> 페이지를 만드는 데에만 사용합니다.</p>
+        <p class="join-sendfail" data-sendfail role="alert" hidden></p>
+      </div>
+    </form>
+  </div>
+  <p class="container join-after j-m">신청서를 살펴본 뒤 이메일이나 휴대폰으로 직접 연락드립니다.</p>
+</section>
+</div>
+
+<!-- 신청 완료 -->
+<section class="join-done glow" data-join-view="done" hidden aria-labelledby="done-title">
+  <div class="container">
+    <div class="join-done__col">
+      <div class="join-done__badge">{% include icons/shield-check.html size=32 stroke=1.6 %}</div>
+      <p class="eyebrow join-done__eyebrow pre">신청 완료</p>
+      <h1 class="join-done__title" id="done-title" tabindex="-1">신청서를<br class="j-m-inline"> 잘 받았습니다</h1>
+      <p class="join-done__en">Thank you. We have received your application.</p>
+      <p class="join-done__body">인스타그램의 작품을 살펴본 뒤, 적어 주신<br class="j-m-inline"> 이메일이나 휴대폰으로 직접 연락드리겠습니다.<br>타투드앳과 함께해 주셔서 고맙습니다.</p>
+      <ol class="done-card done-steps" aria-label="다음 순서">
+        <li><span class="done-steps__num">1</span><span class="done-steps__title pre">신청서 작성</span><span class="done-steps__state">완료</span></li>
+        <li class="is-now"><span class="done-steps__num">2</span><span class="done-steps__title pre">검토와 연락</span><span class="done-steps__state grad-text">지금 이 단계</span></li>
+        <li><span class="done-steps__num">3</span><span class="done-steps__title pre">페이지 공개</span><span class="done-steps__state">인터뷰·사진 정리 뒤</span></li>
+      </ol>
+      <div class="done-card done-summary">
+        <p class="done-summary__title pre" data-summary-title>보내주신 내용</p>
+        <dl data-summary>
+          <div><dt>활동명</dt><dd data-sum="artist_name"></dd></div>
+          <div><dt>인스타그램</dt><dd data-sum="instagram"></dd></div>
+          <div><dt>사진</dt><dd>인스타그램에서 골라 싣기</dd></div>
+          <div><dt>상담 받는 곳</dt><dd data-sum="channels"></dd></div>
+          <div><dt>연락받을 곳</dt><dd data-sum="email"></dd></div>
+        </dl>
+      </div>
+      <a class="btn btn--secondary join-done__btn" href="{{ '/' | relative_url }}">타투드앳 둘러보기</a>
+      <p class="join-done__note">신청 내용을 고치고 싶으시면 {% if site.contact_email != "" %}<a href="mailto:{{ site.contact_email }}">문의하기</a>{% else %}문의하기{% endif %}로 알려 주세요.</p>
+    </div>
+  </div>
+</section>

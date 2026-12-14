@@ -1,27 +1,47 @@
 {%- assign home = '/' | relative_url -%}
+{%- assign join_url = '/join/' | relative_url -%}
 <header class="site-header" data-header>
   <div class="container site-header__inner">
     {% include logo.html %}
     <nav class="site-nav" aria-label="주 메뉴">
       <a href="{{ home }}#about">타투드앳 소개</a>
-      <a href="{{ home }}#how">함께하는 방법</a>
+      <a href="{{ home }}#how">함께하기</a>
       <a href="{{ home }}#faq">자주 묻는 질문</a>
     </nav>
     <div class="site-header__actions">
-      <a class="btn btn--primary btn--sm" href="{{ '/join/' | relative_url }}">함께하기</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-        <span class="menu-btn__open">{% include icons/menu.html size=22 %}</span>
-        <span class="menu-btn__close">{% include icons/close.html size=22 %}</span>
-        <span class="sr-only">메뉴</span>
+      <a class="btn btn--primary site-header__join" href="{{ join_url }}">함께하기</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-haspopup="dialog" data-menu-toggle>
+        <svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+        <span class="sr-only">메뉴 열기</span>
       </button>
     </div>
   </div>
-  <nav class="mobile-menu" id="mobile-menu" aria-label="모바일 메뉴" hidden data-menu>
-    <div class="container mobile-menu__inner">
-      <a href="{{ home }}#about">타투드앳 소개</a>
-      <a href="{{ home }}#how">함께하는 방법</a>
-      <a href="{{ home }}#faq">자주 묻는 질문</a>
-      <a class="btn btn--primary" href="{{ '/join/' | relative_url }}">함께하기 · Join</a>
-    </div>
-  </nav>
 </header>
+<div class="mobile-menu" id="mobile-menu" hidden data-menu>
+  <div class="mobile-menu__scrim" data-menu-close></div>
+  <div class="mobile-menu__sheet" role="dialog" aria-modal="true" aria-label="메뉴" tabindex="-1" data-menu-sheet>
+    <div class="mobile-menu__top">
+      {% include logo.html class="logo--menu" %}
+      <button class="mobile-menu__close" type="button" data-menu-close>
+        {% include icons/close.html size=24 %}
+        <span class="sr-only">메뉴 닫기</span>
+      </button>
+    </div>
+    <nav class="mobile-menu__links" aria-label="모바일 메뉴">
+      <a class="mobile-menu__link" href="{{ home }}#about">
+        <span class="mobile-menu__t"><span class="mobile-menu__ko">타투드앳 소개</span></span>
+        {% include icons/chevron-right.html size=20 %}
+      </a>
+      <a class="mobile-menu__link" href="{{ home }}#how">
+        <span class="mobile-menu__t"><span class="mobile-menu__ko">함께하기</span></span>
+        {% include icons/chevron-right.html size=20 %}
+      </a>
+      <a class="mobile-menu__link" href="{{ home }}#faq">
+        <span class="mobile-menu__t"><span class="mobile-menu__ko">자주 묻는 질문</span></span>
+        {% include icons/chevron-right.html size=20 %}
+      </a>
+    </nav>
+    <a class="btn btn--primary btn--block mobile-menu__join" href="{{ join_url }}">함께하기</a>
+    <p class="mobile-menu__note pre">함께하기는 무료이며 수수료가 없습니다.</p>
+  </div>
+</div>

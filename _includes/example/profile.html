@@ -1,0 +1,32 @@
+<!-- 타투이스트 소개 머리 -->
+<section class="ex-profile" aria-labelledby="ex-name">
+  <div class="container ex-profile__inner">
+    <div class="ex-avatar" role="img" aria-label="프로필 사진 자리 · 가상 예시">
+      <span class="ex-tk ex-tk--avatar" aria-hidden="true"><img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt="" width="63" height="132"></span>
+    </div>
+    <div class="ex-profile__info">
+      <p class="ex-badge">
+        {% include example/tk.html size=14 %}
+        <span class="ex-badge__text">타투드앳과 함께하는 타투이스트</span>
+      </p>
+      <h1 class="ex-name" id="ex-name">스튜디오 결</h1>
+      <p class="ex-intro">“선 하나로 오래 남는 그림을 그려요.”</p>
+      <ul class="ex-meta">
+        <li>{% include icons/instagram.html size=18 stroke=1.75 %}<span>@gyeol.example</span></li>
+        <li>{% include icons/map-pin.html size=18 stroke=1.75 %}<span>서울 마포구</span></li>
+        <li>{% include icons/sparkles.html size=18 stroke=1.75 %}<span>2018년부터 활동</span></li>
+        <li>{% include icons/chat.html size=18 stroke=1.75 %}<span>상담 언어 · 한국어 · 영어</span></li>
+      </ul>
+      <ul class="ex-tags" aria-label="장르">
+        <li class="ex-tag">파인라인</li>
+        <li class="ex-tag">블랙워크</li>
+        <li class="ex-tag">레터링</li>
+      </ul>
+    </div>
+    <div class="ex-profile__actions">
+      <button class="btn btn--primary ex-cbtn ex-cbtn--dm" type="button" data-ex-demo>{% include example/send.html size=18 %}DM 상담 ↗</button>
+      <button class="btn btn--secondary ex-cbtn ex-cbtn--kakao" type="button" data-ex-demo>{% include icons/chat.html size=18 %}카톡 상담 ↗</button>
+      <button class="btn btn--secondary ex-cbtn ex-cbtn--ig" type="button" data-ex-demo>{% include icons/instagram.html size=18 %}인스타그램 ↗</button>
+    </div>
+  </div>
+</section>

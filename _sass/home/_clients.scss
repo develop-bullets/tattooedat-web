@@ -1,0 +1,79 @@
+// ── 고객께 ─────────────────────────────────────────────────────
+// Figma: 모바일 390·360 (57:1636, 76:4514), 태블릿 768 (76:3174, 모바일 상자 배치), 데스크톱 1440 (52:1568)
+.section.clients { padding: 8px 0 40px; }
+.clients.glow::before { display: none; } // 빛은 데스크톱에만
+.clients__box {
+  // 테두리 1px + 여백 24/20 → 글자가 25/21 안쪽에서 시작 (Figma와 같음)
+  padding: 24px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-deep);
+}
+.clients__copy { display: flex; flex-direction: column; gap: 10px; }
+.clients .eyebrow { line-height: normal; }
+.clients__copy .title-lg { font-size: 18px; line-height: normal; font-weight: 700; letter-spacing: -0.01em; }
+.clients__copy .lead { font-size: 14px; line-height: 1.6; color: var(--color-text-secondary); }
+.clients__steps { display: none; }
+
+// 태블릿 768–1023: 모바일 상자 그대로, 글자만 조금 큽니다.
+@media (min-width: 768px) {
+  .clients__copy .lead { font-size: 15px; }
+}
+
+// 데스크톱 1024+
+@media (min-width: 1024px) {
+  .section.clients {
+    --glow-x: 80%; --glow-y: 50%; --glow-w: 800px; --glow-h: 760px;
+    overflow: hidden;
+    padding: 104px 0;
+  }
+  .clients.glow::before { display: block; opacity: 0.95; } // Figma 빛 세기 0.247 (기본 0.26의 95%)
+  .clients__box {
+    display: grid;
+    grid-template-columns: 400px minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .clients__copy { gap: 12px; }
+  .clients .eyebrow { line-height: 24px; }
+  .clients__eyebrow-ko { letter-spacing: 0.32px; }
+  .clients__copy .title-lg { font-size: 40px; line-height: 1.35; letter-spacing: -0.02em; }
+  .clients__copy .subline { font-size: 18px; line-height: normal; letter-spacing: 0.01em; color: var(--color-text-secondary); }
+  .clients__copy .lead { font-size: 16px; line-height: 24px; }
+  .clients__steps { display: flex; flex-direction: column; gap: 12px; }
+  .clients__steps li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-deep);
+    border: 1px solid var(--color-border-subtle);
+  }
+  .clients__num {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: var(--color-accent-coral);
+    color: var(--color-text-on-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    line-height: normal;
+    font-weight: 700;
+  }
+  .clients__text { flex: 1 1 0; min-width: 0; }
+  .clients__steps h3 { font-size: 20px; line-height: 1.4; font-weight: 600; }
+  .clients__steps p { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--color-text-secondary); }
+}
+
+// 1280+: Figma 그대로 480px + 나머지, 간격 80
+@media (min-width: 1280px) {
+  .clients__box { grid-template-columns: 480px minmax(0, 1fr); gap: 80px; }
+}

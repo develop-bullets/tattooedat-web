@@ -1,0 +1,32 @@
+---
+layout: default
+title: 예시 페이지
+description: 타투드앳과 함께하는 타투이스트의 페이지가 어떻게 보이는지, 가상의 타투이스트로 보여 드리는 예시입니다.
+permalink: /example/
+body_class: example
+sitemap: false
+scripts:
+  - /assets/js/example.js
+---
+{%- comment -%}
+  03 타투이스트 페이지 (가상 예시) · artist
+  Figma: 데스크톱 21:991 · 태블릿 76:3653 · 모바일 76:2336 / 76:5250
+  가상의 타투이스트 "스튜디오 결"로 보여 드리는 예시입니다. 연결 버튼은 실제 계정으로 가지 않습니다.
+{%- endcomment -%}
+<div class="example">
+  {% include example/cover.html %}
+  {% include example/profile.html %}
+  {% include example/tabs.html %}
+  <div class="ex-body">
+    <div class="container ex-body__inner">
+      <div class="ex-main">
+        {% include example/works.html %}
+        {% include example/story.html %}
+        {% include example/studio.html %}
+      </div>
+      {% include example/contact.html %}
+    </div>
+  </div>
+  {% include example/band.html %}
+  {% include example/toast.html %}
+</div>

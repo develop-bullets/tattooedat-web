@@ -1,0 +1,107 @@
+// ── 타투이스트 페이지 ─────────────────────────────────────────
+// Figma: 데스크톱 52:1652 · 태블릿 76:3095 · 모바일 55:1679 / 76:4435
+// 1023 이하: 아이콘 목록(태블릿은 2열), 1024부터 카드.
+
+// 사진 자리 타일 (Figma TA/PortfolioTile 그라디언트 그대로)
+$artist-tiles: (
+  1: (var(--compact-1) 14.286%, var(--compact-2) 85.714%),
+  2: (var(--compact-3) 14.286%, var(--compact-4) 50%, var(--compact-5) 85.714%),
+  3: (var(--compact-2) 14.286%, var(--compact-4) 85.714%),
+  4: (var(--compact-2) 14.286%, var(--compact-3) 85.714%),
+  5: (var(--compact-4) 14.286%, var(--compact-5) 85.714%),
+  6: (var(--compact-3) 14.286%, var(--compact-4) 85.714%)
+);
+
+.artist.section { padding: 40px 0; }
+
+// 제목
+.artist__head { gap: 10px; }
+.artist__eyebrow { font-size: 12px; line-height: normal; letter-spacing: 1.2px; }
+.artist__title { font-size: 24px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; color: var(--color-text-primary); }
+.artist__subline { font-size: 16px; line-height: normal; letter-spacing: 0.01em; color: var(--color-text-secondary); }
+.artist__lead { font-size: 16px; line-height: 24px; color: var(--color-text-secondary); }
+
+// 목록 (모바일)
+.features { display: flex; flex-direction: column; margin-top: 20px; }
+.feature { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; }
+.feature + .feature { border-top: 1px solid var(--color-border-subtle); }
+.feature__visual { display: none; }
+.feature__icon { flex: none; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--grad-tint); color: var(--color-text-primary); }
+.feature__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.feature__text h3 { font-size: 16px; line-height: normal; font-weight: 600; color: var(--color-text-primary); }
+.feature__text p { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
+
+// 태블릿 (768–1023): 2열 아이콘 목록
+@media (min-width: 768px) {
+  .artist__title { font-size: 31px; }
+  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; align-items: start; }
+  .feature + .feature { border-top: 0; }
+  .feature__text p { font-size: 15px; }
+}
+
+// 데스크톱 (1024 이상): 카드
+@media (min-width: 1024px) {
+  .artist.section { padding: 104px 0; }
+  .artist__head { gap: 12px; }
+  .artist__eyebrow { font-size: 16px; line-height: 24px; letter-spacing: 2.24px; }
+  .artist__eyebrow-ko { letter-spacing: 0.32px; }
+  .artist__title { font-size: 40px; line-height: 1.35; }
+
+  .features { gap: 24px; margin-top: 48px; align-items: stretch; }
+  .feature {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    min-height: 382px;
+    padding: 24px 24px 28px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-1);
+    overflow: hidden;
+  }
+  .feature__icon { display: none; }
+  .feature__text { flex: none; gap: 20px; }
+  .feature__text h3 { font-size: 22px; line-height: 30px; font-weight: 700; }
+  .feature__text p { font-size: 14px; line-height: 20px; }
+
+  .feature__visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    height: 200px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-base);
+    overflow: hidden;
+  }
+
+  // 포트폴리오: 64px 타일 3×2
+  .feature__tiles { display: grid; grid-template-columns: repeat(3, 64px); gap: 6px; }
+  .feature__tile { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); overflow: hidden; }
+  .feature__tile img { height: 48px; width: auto; opacity: 0.92; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)); }
+
+  // 공간
+  .feature__visual--rows { gap: 12px; }
+  .feature__visual--rows p { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+  .feature__visual--rows img { flex: none; }
+  .feature__visual--rows .feature__shop { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--color-text-primary); }
+
+  // 이야기
+  .feature__visual--quote { gap: 12px; }
+  .feature__qicon { height: 20px; width: auto; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)); }
+  .feature__quote { font-size: 17px; line-height: 1.5; font-weight: 600; letter-spacing: -0.02em; color: var(--color-text-primary); }
+  .feature__by { font-size: 12px; line-height: 18px; color: var(--color-text-secondary); }
+
+  // 상담 연결
+  .feature__visual--chat { gap: 10px; }
+  .artist .bubble { max-width: 100%; padding: 10px 12px; border-radius: var(--radius-md); font-size: 12px; line-height: 18px; }
+  .artist .bubble--in { border: 1px solid transparent; background: linear-gradient(var(--color-surface-2), var(--color-surface-2)) padding-box, var(--grad-line) border-box; color: var(--color-text-primary); }
+  .artist .bubble--out { background: var(--color-border-selected); color: var(--color-text-on-accent); }
+}
+// 1024–1279는 카드 네 개를 한 줄에 두면 그림이 잘려 2×2로 둡니다.
+@media (min-width: 1280px) {
+  .features { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@each $n, $stops in $artist-tiles {
+  .feature__tile--#{$n} { background: linear-gradient(143.13deg, $stops); }
+}

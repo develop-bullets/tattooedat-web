@@ -1,0 +1,24 @@
+<!-- 작품 -->
+{%- assign genres = "fine,black,fine,letter,black,fine,fine,black,letter,fine,black,fine" | split: "," -%}
+{%- assign tones = "a,b,a,b,a,b,a,b,a,a,b,a" | split: "," -%}
+<section class="ex-sec ex-works" id="works" aria-labelledby="works-title" data-ex-works>
+  <div class="ex-sec__head">
+    <h2 class="ex-sec__title" id="works-title">작품</h2>
+    <p class="ex-sec__desc">인스타그램에 올린 작품을 장르별로 정돈해<br class="ex-br-m"> 보여드립니다. 작품을 누르면 원본 게시물로 이어집니다.</p>
+  </div>
+  <div class="ex-filter" role="group" aria-label="장르로 보기">
+    <button class="chip is-selected" type="button" aria-pressed="true" data-ex-filter="all">전체</button>
+    <button class="chip" type="button" aria-pressed="false" data-ex-filter="fine">파인라인 24</button>
+    <button class="chip" type="button" aria-pressed="false" data-ex-filter="black">블랙워크 16</button>
+    <button class="chip" type="button" aria-pressed="false" data-ex-filter="letter">레터링 8</button>
+  </div>
+  <ul class="ex-grid" data-filter="all">
+    {%- for g in genres %}
+    <li class="ex-grid__item" data-genre="{{ g }}"><button class="ex-tile ex-tile--{{ tones[forloop.index0] }}" type="button" data-ex-demo aria-label="작품 {{ forloop.index }} · 사진 자리 · 가상 예시">{% include example/tk.html size=48 class="ex-tk--photo" %}</button></li>
+    {%- endfor %}
+  </ul>
+  <div class="ex-works__foot">
+    <button class="btn btn--secondary ex-more" type="button" data-ex-demo>작품 더 보기</button>
+    <button class="ex-origin" type="button" data-ex-demo>{% include icons/instagram.html size=16 stroke=1.75 %}인스타그램에서 작품 더 보기 ↗</button>
+  </div>
+</section>

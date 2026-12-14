@@ -1,15 +1,24 @@
 {%- assign home = '/' | relative_url -%}
+{%- if site.contact_email and site.contact_email != "" -%}
+  {%- capture contact_href %}mailto:{{ site.contact_email }}{% endcapture -%}
+{%- else -%}
+  {%- capture contact_href %}{{ home }}#faq{% endcapture -%}
+{%- endif -%}
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <a class="logo logo--footer" href="{{ home }}" aria-label="타투드앳 홈">
           <img src="{{ '/assets/img/logo-ticket.png' | relative_url }}" alt="" width="19" height="40">
-          <span class="logo__name">타투드앳 <span class="logo__en-inline">TattooedAt</span></span>
+          <span class="logo__name">타투드앳<span class="d-only" lang="en"> TattooedAt</span></span>
         </a>
-        <p class="site-footer__tagline">타투이스트가 머무는 곳, 타투드앳<span class="d-only">&nbsp;&nbsp;·&nbsp;&nbsp;Where tattoo artists are at.</span></p>
+        <p class="site-footer__tagline">타투이스트가 머무는 곳, 타투드앳</p>
       </div>
-      <div class="site-footer__cols">
+      <nav class="site-footer__rows" aria-label="바닥글 메뉴">
+        <p class="site-footer__row"><a href="{{ home }}#how">함께하기</a><span class="site-footer__sep" aria-hidden="true">   ·   </span><a href="{{ home }}#faq">자주 묻는 질문</a><span class="site-footer__sep" aria-hidden="true">   ·   </span><a href="{{ contact_href }}">문의하기</a></p>
+        <p class="site-footer__row site-footer__row--legal"><a href="{{ '/terms/' | relative_url }}">이용약관</a><span class="site-footer__sep" aria-hidden="true">   ·   </span><a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a></p>
+      </nav>
+      <nav class="site-footer__cols" aria-label="바닥글 메뉴">
         <div class="site-footer__col">
           <p class="site-footer__head">타투드앳</p>
           <a href="{{ home }}#artist-page">타투이스트</a>
@@ -18,16 +27,16 @@
         <div class="site-footer__col">
           <p class="site-footer__head">타투이스트</p>
           <a href="{{ '/join/' | relative_url }}">함께하기 신청</a>
-          <a href="{{ home }}#how">함께하는 방법</a>
+          <a href="{{ home }}#how">함께하기</a>
           <a href="{{ home }}#faq">자주 묻는 질문</a>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__head">고객 지원</p>
-          {% if site.contact_email != "" %}<a href="mailto:{{ site.contact_email }}">문의하기</a>{% else %}<span>문의하기</span>{% endif %}
+          <a href="{{ contact_href }}">문의하기</a>
           <a href="{{ '/terms/' | relative_url }}">이용약관</a>
           <a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a>
         </div>
-      </div>
+      </nav>
     </div>
     <p class="site-footer__copy">© 2026 TattooedAt.</p>
   </div>

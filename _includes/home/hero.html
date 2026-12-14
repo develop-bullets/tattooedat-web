@@ -1,0 +1,69 @@
+<!-- 첫 화면 -->
+<section class="hero glow" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow pre">타투이스트님께</p>
+      <h1 class="title-xl hero__title" id="hero-title">타투이스트가<br><span class="grad-text">머무는 곳</span></h1>
+      <p class="subline hero__en">Where tattoo artists are at.</p>
+      <p class="lead hero__body">
+        <span class="d-only">타투드앳은 타투이스트 한 분 한 분의 작업 세계와<br>그 작업이 태어나는 공간을 깊이 있게 소개하는 곳입니다.<br>이제 막 문을 열고, 처음 머물 타투이스트님을 기다리고 있습니다.</span>
+        <span class="m-only">타투드앳은 타투이스트 한 분 한 분의<br>작업 세계와 공간을 깊이 있게 소개합니다.<br>처음 머물 타투이스트님을 기다리고 있습니다.</span>
+      </p>
+    </div>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary hero__btn pre" href="{{ join }}">함께하기</a>
+      <a class="btn btn--secondary hero__btn show-d" href="{{ '/example/' | relative_url }}">내 페이지 예시 보기</a>
+      <a class="text-link hero__more show-m" href="{{ '/example/' | relative_url }}">내 페이지 예시 보기  →</a>
+    </div>
+
+    <figure class="seats" aria-label="첫 자리">
+      <div class="seats__row">
+        <div class="seat seat--first">
+          <div class="seat__top"><span class="seat__num">01</span><img src="{{ icon }}" alt="" class="seat__icon"></div>
+          <div class="seat__bottom">
+            <p class="seat__name">첫 번째 자리</p>
+            
+            <p class="seat__note d-only">이 자리에 머물<br>타투이스트를 기다립니다</p>
+          </div>
+        </div>
+        <div class="seat seat--empty">
+          <div class="seat__top"><span class="seat__num">02</span><img src="{{ icon }}" alt="" class="seat__icon"></div>
+          <div class="seat__bottom"><p class="seat__name">두 번째 자리</p><p class="seat__en">곧 채워질 자리</p></div>
+        </div>
+        <div class="seat seat--empty">
+          <div class="seat__top"><span class="seat__num">03</span><img src="{{ icon }}" alt="" class="seat__icon"></div>
+          <div class="seat__bottom"><p class="seat__name">세 번째 자리</p><p class="seat__en">곧 채워질 자리</p></div>
+        </div>
+      </div>
+      <figcaption class="seats__caption">가장 먼저 머무는 타투이스트의 이야기로 타투드앳이 시작됩니다.</figcaption>
+    </figure>
+
+    <ul class="glance" aria-label="한눈에 보기">
+      <li class="glance__cell">
+        <span class="glance__num d-only">01</span>
+        <p class="glance__title"><span class="d-only">함께하기는 무료입니다</span><span class="m-only">함께하기는 무료</span></p>
+        
+        <p class="glance__desc"><span class="d-only">비용도, 수수료도 받지 않습니다.</span><span class="m-only">비용·수수료 없음</span></p>
+      </li>
+      <li class="glance__cell">
+        <span class="glance__num d-only">02</span>
+        <p class="glance__title"><span class="d-only">타투이스트님만의 페이지</span><span class="m-only">나만의 페이지</span></p>
+        
+        <p class="glance__desc"><span class="d-only">작품과 공간, 작업 이야기를 한 페이지에 담습니다.</span><span class="m-only">작품·공간·이야기</span></p>
+      </li>
+      <li class="glance__cell">
+        <span class="glance__num d-only">03</span>
+        <p class="glance__title"><span class="d-only">상담은 직접 받으세요</span><span class="m-only">상담은 직접</span></p>
+        
+        <p class="glance__desc"><span class="d-only">고객은 인스타그램 DM·카카오톡으로 바로 연락합니다.</span><span class="m-only">인스타 DM·카카오톡</span></p>
+      </li>
+      <li class="glance__cell glance__cell--tint">
+        <span class="glance__num d-only">04</span>
+        <p class="glance__title">신청 · 인터뷰 · 공개</p>
+        
+        <p class="glance__desc"><span class="d-only">신청서를 보내주시면 직접 연락드립니다.</span><span class="m-only">직접 연락드립니다</span></p>
+      </li>
+    </ul>
+  </div>
+</section>

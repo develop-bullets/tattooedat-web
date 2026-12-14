@@ -1,0 +1,66 @@
+<!-- 타투이스트 페이지 -->
+<section class="section artist" id="artist-page" aria-labelledby="artist-title">
+  <div class="container">
+    <div class="section__head artist__head">
+      <p class="eyebrow artist__eyebrow pre"><span class="artist__eyebrow-ko">타투이스트 페이지</span></p>
+      <h2 class="artist__title" id="artist-title">작품에서 공간까지,<br><span class="grad-text">오롯이</span> 타투이스트의 페이지</h2>
+      <p class="artist__subline d-only-block">A page that is entirely yours.</p>
+      <p class="artist__lead d-only-block">고객은 작품을 보고 타투이스트를 찾습니다. 그래서 작품이 가장 먼저, 가장 크게 보이도록 설계했습니다.</p>
+    </div>
+    <ul class="features">
+      <li class="feature">
+        <div class="feature__visual feature__visual--grid" aria-hidden="true">
+          <div class="feature__tiles">
+            <div class="feature__tile feature__tile--1"><img src="{{ icon }}" alt=""></div>
+            <div class="feature__tile feature__tile--2"><img src="{{ icon }}" alt=""></div>
+            <div class="feature__tile feature__tile--3"><img src="{{ icon }}" alt=""></div>
+            <div class="feature__tile feature__tile--4"><img src="{{ icon }}" alt=""></div>
+            <div class="feature__tile feature__tile--5"><img src="{{ icon }}" alt=""></div>
+            <div class="feature__tile feature__tile--6"><img src="{{ icon }}" alt=""></div>
+          </div>
+        </div>
+        <span class="feature__icon" aria-hidden="true">{% include icons/camera.html size=18 %}</span>
+        <div class="feature__text">
+          <h3>포트폴리오</h3>
+          <p>대표작을 크게, <br class="d-only">장르별로 정돈해 보여드립니다.</p>
+        </div>
+      </li>
+      <li class="feature">
+        <div class="feature__visual feature__visual--rows" aria-hidden="true">
+          <p class="feature__shop">스튜디오 달선</p>
+          <p><img src="{{ '/assets/img/icon-map-pin.svg' | relative_url }}" alt="" width="16" height="16">서울 성동구 성수동</p>
+          <p><img src="{{ '/assets/img/icon-clock.svg' | relative_url }}" alt="" width="16" height="16">화–일 12:00–20:00</p>
+          <p><img src="{{ '/assets/img/icon-user-check.svg' | relative_url }}" alt="" width="16" height="16">함께하는 타투이스트 3분</p>
+        </div>
+        <span class="feature__icon" aria-hidden="true">{% include icons/map-pin.html size=18 %}</span>
+        <div class="feature__text">
+          <h3>공간</h3>
+          <p>위치와 운영 시간, 함께 일하는<br>타투이스트까지 소개합니다.</p>
+        </div>
+      </li>
+      <li class="feature">
+        <div class="feature__visual feature__visual--quote" aria-hidden="true">
+          <img src="{{ icon }}" alt="" class="feature__qicon">
+          <p class="feature__quote">“처음 타투하는 고객과<br>그림을 함께 고르는 시간이<br>가장 좋아요.”</p>
+          <p class="feature__by">@moonline.example 인터뷰 중</p>
+        </div>
+        <span class="feature__icon" aria-hidden="true">{% include icons/sparkles.html size=18 %}</span>
+        <div class="feature__text">
+          <h3>이야기</h3>
+          <p>무엇을, 왜 그리는지. <br class="d-only">인터뷰로 작업 세계를 전합니다.</p>
+        </div>
+      </li>
+      <li class="feature">
+        <div class="feature__visual feature__visual--chat" aria-hidden="true">
+          <p class="bubble bubble--in">이 작품처럼 손목에 하고 싶어요</p>
+          <p class="bubble bubble--out">사진 보내주시면 상담해 드릴게요</p>
+        </div>
+        <span class="feature__icon" aria-hidden="true">{% include icons/chat.html size=18 %}</span>
+        <div class="feature__text">
+          <h3>상담 연결</h3>
+          <p>고객은 페이지에서 바로 <br class="d-only">인스타그램 <br class="m-only">DM·카카오톡으로 <br class="d-only">상담을 요청합니다.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
