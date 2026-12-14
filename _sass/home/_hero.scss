@@ -55,7 +55,6 @@
 .glance__cell { padding: 16px; display: flex; flex-direction: column; gap: 4px; background: var(--color-bg-deep); }
 .glance__cell:nth-child(odd) { border-right: 1px solid var(--color-border-subtle); }
 .glance__cell:nth-child(-n+2) { border-bottom: 1px solid var(--color-border-subtle); }
-.glance__cell--tint { background: var(--grad-tint), var(--color-bg-deep); }
 .glance__num {
   font-size: 13px;
   font-weight: 600;
