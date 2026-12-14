@@ -74,12 +74,11 @@ join_endpoint: "https://script.google.com/macros/s/AKfy...../exec"
 
 ## 2. 깃헙 페이지 켜기
 
-1. 이 저장소의 작업 브랜치(`claude/project-thread-nbda4i`)를 `main`에 합칩니다 (풀 리퀘스트를 검토한 뒤 Merge).
-2. 저장소 **Settings > Pages**로 갑니다.
-3. **Build and deployment > Source: Deploy from a branch**, **Branch: `main` / `(root)`**를 고르고 저장합니다.
-4. 몇 분 뒤 `https://develop-bullets.github.io/tattooedat-web/`에서 열립니다. (도메인을 연결하면 그 주소로 바뀝니다.)
-
-저장소가 비공개라면 깃헙 무료 요금제에서는 페이지를 켤 수 없습니다. 이때는 저장소를 공개로 바꾸거나 유료 요금제가 필요합니다.
+1. 저장소가 **공개**인지 확인합니다. 깃헙 무료 요금제에서는 비공개 저장소로 페이지를 켤 수 없습니다. 비공개로 두려면 조직(`develop-bullets`)에 유료 요금제가 필요하고, 이때 페이지 자체는 누구나 볼 수 있습니다.
+   공개로 바꾸려면 **Settings > General > Danger Zone > Change repository visibility**에서 바꿉니다. 저장소에는 비밀값이나 개인정보가 없습니다.
+2. 사이트로 내보낼 브랜치를 정합니다. 보통은 `main` 브랜치를 만들어 검토가 끝난 내용만 합치고, 그 브랜치를 내보냅니다.
+3. 저장소 **Settings > Pages**에서 **Build and deployment > Source: Deploy from a branch**, **Branch: (2에서 정한 브랜치) / `(root)`**를 고르고 저장합니다.
+4. 몇 분 뒤 `https://develop-bullets.github.io/tattooedat-web/`에서 열립니다. 도메인을 연결하면 그 주소로 바뀝니다.
 
 ---
 
