@@ -1,0 +1,52 @@
+// ── 머리글 ─────────────────────────────────────────────────────
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(8, 9, 10, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sig-034);
+}
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-h); }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; flex: none; }
+.logo img { width: auto; height: 32px; }
+.logo__en-inline { font-weight: 700; }
+@media (min-width: 1024px) { .logo { font-size: 22px; gap: 10px; } .logo img { height: 40px; } }
+.site-nav { display: none; }
+@media (min-width: 1024px) {
+  .site-nav { display: flex; gap: 32px; margin-left: auto; margin-right: 32px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--color-text-secondary); }
+  .site-nav a:hover { color: var(--color-text-primary); }
+}
+.site-header__actions { display: flex; align-items: center; gap: 8px; }
+.site-header__actions .btn--sm { min-width: 0; }
+@media (min-width: 1024px) { .site-header__actions .btn--sm { width: 140px; } }
+.menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-text-primary); }
+.menu-btn:hover { background: var(--color-state-hover); }
+.menu-btn__close { display: none; }
+.menu-btn[aria-expanded="true"] .menu-btn__open { display: none; }
+.menu-btn[aria-expanded="true"] .menu-btn__close { display: block; }
+@media (min-width: 1024px) { .menu-btn, .mobile-menu { display: none !important; } }
+.mobile-menu { border-top: 1px solid var(--color-border-subtle); background: var(--color-bg-deep); }
+.mobile-menu__inner { display: flex; flex-direction: column; padding-top: 8px; padding-bottom: 20px; }
+.mobile-menu__inner a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle); font-size: 16px; font-weight: 500; }
+.mobile-menu__inner .btn { margin-top: 16px; }
+
+// ── 바닥글 ─────────────────────────────────────────────────────
+.site-footer { border-top: 1px solid var(--color-border-subtle); padding: 32px 0 40px; color: var(--color-text-secondary); }
+.site-footer__top { display: flex; flex-direction: column; gap: 24px; }
+.logo--footer { font-size: 18px; color: var(--color-text-primary); }
+.logo--footer img { height: 32px; }
+.site-footer__tagline { margin-top: 10px; font-size: 13px; line-height: 20px; color: var(--color-text-tertiary); }
+.site-footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+.site-footer__col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 20px; color: var(--color-text-tertiary); }
+.site-footer__col a:hover { color: var(--color-text-primary); }
+.site-footer__head { color: var(--color-text-primary); font-weight: 500; }
+.site-footer__copy { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-border-subtle); font-size: 12px; line-height: 18px; color: var(--color-text-tertiary); }
+@media (min-width: 768px) {
+  .site-footer { border-top-color: var(--sig-034); padding: 64px 0 48px; }
+  .site-footer__top { flex-direction: row; justify-content: space-between; gap: 48px; }
+  .site-footer__cols { display: flex; gap: 48px; }
+  .site-footer__copy { margin-top: 48px; padding-top: 24px; }
+}
+@media (min-width: 1024px) { .site-footer__cols { gap: 80px; } .logo--footer img { height: 40px; } }

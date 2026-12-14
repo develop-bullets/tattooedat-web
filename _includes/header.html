@@ -1,0 +1,27 @@
+{%- assign home = '/' | relative_url -%}
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    {% include logo.html %}
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="{{ home }}#about">타투드앳 소개</a>
+      <a href="{{ home }}#how">함께하는 방법</a>
+      <a href="{{ home }}#faq">자주 묻는 질문</a>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--primary btn--sm" href="{{ '/join/' | relative_url }}">함께하기</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="menu-btn__open">{% include icons/menu.html size=22 %}</span>
+        <span class="menu-btn__close">{% include icons/close.html size=22 %}</span>
+        <span class="sr-only">메뉴</span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="모바일 메뉴" hidden data-menu>
+    <div class="container mobile-menu__inner">
+      <a href="{{ home }}#about">타투드앳 소개</a>
+      <a href="{{ home }}#how">함께하는 방법</a>
+      <a href="{{ home }}#faq">자주 묻는 질문</a>
+      <a class="btn btn--primary" href="{{ '/join/' | relative_url }}">함께하기 · Join</a>
+    </div>
+  </nav>
+</header>

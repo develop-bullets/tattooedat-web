@@ -1,0 +1,8 @@
+.bundle
+.sass-cache
+.jekyll-cache
+_site
+Gemfile.lock
+vendor
+.idea/
+.DS_Store

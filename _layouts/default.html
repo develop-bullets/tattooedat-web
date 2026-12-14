@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+{% include head.html %}
+<body class="page-{{ page.body_class | default: 'default' }}">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  {% include header.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  {%- for s in page.scripts %}
+  <script src="{{ s | relative_url }}" defer></script>
+  {%- endfor %}
+</body>
+</html>
