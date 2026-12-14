@@ -1,6 +1,8 @@
-<!-- 작품 -->
-{%- assign genres = "fine,black,fine,letter,black,fine,fine,black,letter,fine,black,fine" | split: "," -%}
-{%- assign tones = "a,b,a,b,a,b,a,b,a,a,b,a" | split: "," -%}
+<!-- 작품 (예시 이미지 24장 · 목록은 _data/example.yml) -->
+{%- assign works = site.data.example.works -%}
+{%- assign n_fine = works | where: "genre", "fine" | size -%}
+{%- assign n_black = works | where: "genre", "black" | size -%}
+{%- assign n_letter = works | where: "genre", "letter" | size -%}
 <section class="ex-sec ex-works" id="works" aria-labelledby="works-title" data-ex-works>
   <div class="ex-sec__head">
     <h2 class="ex-sec__title" id="works-title">작품</h2>
@@ -8,17 +10,18 @@
   </div>
   <div class="ex-filter" role="group" aria-label="장르로 보기">
     <button class="chip is-selected" type="button" aria-pressed="true" data-ex-filter="all">전체</button>
-    <button class="chip" type="button" aria-pressed="false" data-ex-filter="fine">파인라인 24</button>
-    <button class="chip" type="button" aria-pressed="false" data-ex-filter="black">블랙워크 16</button>
-    <button class="chip" type="button" aria-pressed="false" data-ex-filter="letter">레터링 8</button>
+    <button class="chip" type="button" aria-pressed="false" data-ex-filter="fine">파인라인 {{ n_fine }}</button>
+    <button class="chip" type="button" aria-pressed="false" data-ex-filter="black">블랙워크 {{ n_black }}</button>
+    <button class="chip" type="button" aria-pressed="false" data-ex-filter="letter">레터링 {{ n_letter }}</button>
   </div>
-  <ul class="ex-grid" data-filter="all">
-    {%- for g in genres %}
-    <li class="ex-grid__item" data-genre="{{ g }}"><button class="ex-tile ex-tile--{{ tones[forloop.index0] }}" type="button" data-ex-demo aria-label="작품 {{ forloop.index }} · 사진 자리 · 예시">{% include example/tk.html size=48 class="ex-tk--photo" %}</button></li>
+  <ul class="ex-grid" id="ex-grid" data-filter="all">
+    {%- for w in works %}
+    <li class="ex-grid__item" data-genre="{{ w.genre }}"><button class="ex-tile" type="button" data-ex-demo><img src="{{ '/assets/img/example/work-' | append: w.file | append: '.webp' | relative_url }}" alt="{{ w.alt }} (예시 이미지)" width="640" height="640" loading="lazy" decoding="async"></button></li>
     {%- endfor %}
   </ul>
+  <p class="ex-caption">이 페이지의 사진은 예시 이미지입니다. 실제 페이지에는 타투이스트가 올린 작품이 보입니다.</p>
   <div class="ex-works__foot">
-    <button class="btn btn--secondary ex-more" type="button" data-ex-demo>작품 더 보기</button>
+    <button class="btn btn--secondary ex-more" type="button" aria-controls="ex-grid" aria-expanded="false" data-ex-more>작품 더 보기</button>
     <button class="ex-origin" type="button" data-ex-demo>{% include icons/instagram.html size=16 stroke=1.75 %}인스타그램에서 작품 더 보기 ↗</button>
   </div>
 </section>

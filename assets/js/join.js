@@ -415,11 +415,11 @@
   };
   if (previewState === "error") {
     setVal("city", "서울 마포구");
-    setVal("instagram", "gyeol.example");
+    setVal("instagram", "tattooedat.example");
     tick("styles", "블랙워크");
     setVal("since_year", "2016");
     setVal("contact_name", "예시");
-    setVal("email", "name@example.com");
+    setVal("email", "hello@tattooedat.example");
     setVal("phone", "+82 10-0000-0000");
     ["agree_privacy", "agree_photos", "agree_terms", "agree_age"].forEach(function (n) { form.elements[n].checked = true; });
     $$(".field--chips", form).forEach(syncChips);
@@ -429,8 +429,8 @@
     var sumTitle = $("[data-summary-title]");
     if (sumTitle) sumTitle.textContent = "보내주신 내용  ·  예시";
     var demo = new URLSearchParams();
-    demo.append("artist_name", "스튜디오 결");
-    demo.append("instagram", "gyeol.example");
+    demo.append("artist_name", "타투드앳 스튜디오");
+    demo.append("instagram", "tattooedat.example");
     demo.append("channels", "인스타그램 DM · 카카오톡");
     demo.append("email", "name@example.com");
     showDone(demo);

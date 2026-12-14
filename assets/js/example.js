@@ -26,12 +26,26 @@
     if (e.target.closest("[data-ex-demo]")) { e.preventDefault(); showToast(); }
   });
 
-  // 장르 칩
+  // 장르 칩 · 작품 더 보기
+  // 전체 보기는 처음에 모바일·태블릿 6장, 데스크톱 12장만 보이고(CSS), "작품 더 보기"로 나머지를 펼칩니다.
+  // 장르를 고르면 그 장르 작품이 모두 보이므로 더 보기 버튼은 감춥니다.
   var works = document.querySelector("[data-ex-works]");
   if (works) {
     var grid = works.querySelector(".ex-grid");
     var chips = works.querySelectorAll("[data-ex-filter]");
     var items = works.querySelectorAll(".ex-grid__item");
+    var more = works.querySelector("[data-ex-more]");
+    var syncMore = function () {
+      if (!more) return;
+      more.hidden = grid.classList.contains("is-expanded") || grid.getAttribute("data-filter") !== "all";
+    };
+    if (more) {
+      more.addEventListener("click", function () {
+        grid.classList.add("is-expanded");
+        more.setAttribute("aria-expanded", "true");
+        syncMore();
+      });
+    }
     Array.prototype.forEach.call(chips, function (chip) {
       chip.addEventListener("click", function () {
         var f = chip.getAttribute("data-ex-filter");
@@ -44,6 +58,7 @@
         Array.prototype.forEach.call(items, function (it) {
           it.hidden = f !== "all" && it.getAttribute("data-genre") !== f;
         });
+        syncMore();
       });
     });
   }

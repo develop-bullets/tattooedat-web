@@ -1,5 +1,6 @@
 <!-- 함께하면 이렇게 보입니다 -->
 {%- assign example = '/example/' | relative_url -%}
+{%- assign exi = '/assets/img/example/' | relative_url -%}
 <section class="section preview glow spot spot--r" id="preview" aria-labelledby="preview-title">
   <span id="about" class="anchor" aria-hidden="true"></span>
   <div class="container preview__grid">
@@ -18,49 +19,49 @@
     </div>
 
     <!-- 1024 이상: 브라우저 모양 미리보기 -->
-    <div class="mock" role="img" aria-label="예시: 타투이스트 @moonline.example의 페이지 미리보기">
+    <div class="mock" role="img" aria-label="예시: 타투드앳 스튜디오(@tattooedat.example)의 페이지 미리보기. 사진은 예시 이미지입니다.">
       <div class="mock__bar">
         <span class="mock__dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="mock__url">
-          <span class="mock__url-text">타투드앳 / @moonline.example</span>
+          <span class="mock__url-text">타투드앳 / @tattooedat.example</span>
           <span class="mock__chip">예시</span>
         </span>
       </div>
-      <div class="mock__cover"></div>
+      <div class="mock__cover"><img class="mock__photo" src="{{ exi | append: 'cover.webp' }}" alt="" width="1600" height="685" loading="lazy" decoding="async"><span class="mock__img-chip">예시 이미지</span></div>
       <div class="mock__body">
         <div class="mock__profile">
-          <div class="mock__avatar"><img src="{{ icon }}" alt=""></div>
+          <div class="mock__avatar"><img class="mock__photo" src="{{ exi | append: 'avatar.webp' }}" alt="" width="320" height="320" loading="lazy" decoding="async"></div>
           <div class="mock__who">
-            <p class="mock__name">@moonline.example · 스튜디오 달선</p>
-            <p class="mock__meta">서울 성동구 · 파인라인 · 5년차</p>
+            <p class="mock__name">@tattooedat.example · 타투드앳 스튜디오</p>
+            <p class="mock__meta">서울 마포구 · 파인라인 · 2018년부터</p>
           </div>
           <span class="mock__dm">DM 상담 ↗</span>
         </div>
-        <div class="mock__tags"><span class="mock__tag">파인라인</span><span class="mock__tag">미니 타투</span><span class="mock__tag">레터링</span></div>
+        <div class="mock__tags"><span class="mock__tag">파인라인</span><span class="mock__tag">블랙워크</span><span class="mock__tag">레터링</span></div>
         <div class="mock__tiles">
-          <div class="mock__tile mock__tile--1"><img src="{{ icon }}" alt=""></div>
-          <div class="mock__tile mock__tile--2"><img src="{{ icon }}" alt=""></div>
-          <div class="mock__tile mock__tile--3"><img src="{{ icon }}" alt=""></div>
-          <div class="mock__tile mock__tile--4"><img src="{{ icon }}" alt=""></div>
-          <div class="mock__tile mock__tile--5"><img src="{{ icon }}" alt=""></div>
-          <div class="mock__tile mock__tile--6"><img src="{{ icon }}" alt=""></div>
+          <div class="mock__tile"><img class="mock__photo" src="{{ exi | append: 'work-lily.webp' }}" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <div class="mock__tile"><img class="mock__photo" src="{{ exi | append: 'work-snake.webp' }}" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <div class="mock__tile"><img class="mock__photo" src="{{ exi | append: 'work-letitbe.webp' }}" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <div class="mock__tile"><img class="mock__photo" src="{{ exi | append: 'work-cat.webp' }}" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <div class="mock__tile"><img class="mock__photo" src="{{ exi | append: 'work-peony.webp' }}" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <div class="mock__tile"><img class="mock__photo" src="{{ exi | append: 'work-tulip.webp' }}" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
         </div>
-        <div class="mock__story"><span class="mock__pill"><img src="{{ icon }}" alt="">이야기</span><p>“얇은 선 하나도 그 사람의 이야기가 되도록 그려요.”</p></div>
+        <div class="mock__story"><span class="mock__pill"><img src="{{ icon }}" alt="">이야기</span><p>“선 하나로 오래 남는 그림을 그려요.”</p></div>
       </div>
       <span class="mock__pill mock__callout mock__callout--shop" aria-hidden="true"><img src="{{ icon }}" alt="">샵 정보</span>
       <span class="mock__pill mock__callout mock__callout--works" aria-hidden="true"><img src="{{ icon }}" alt="">대표 작품</span>
     </div>
 
     <!-- 1023 이하: 예시 카드 -->
-    <div class="pcard" aria-label="예시: 스튜디오 결의 페이지 미리보기">
+    <div class="pcard" aria-label="예시: 타투드앳 스튜디오의 페이지 미리보기">
       <div class="pcard__cover">
-        <img class="pcard__icon" src="{{ icon }}" alt="">
-        <p class="pcard__caption">대표 작품 자리 · 예시</p>
+        <img class="pcard__photo" src="{{ exi | append: 'cover.webp' }}" alt="밝은 1인 작업실, 아이보리 작업 베드와 원목 수납장 (예시 이미지)" width="1600" height="685" loading="lazy" decoding="async">
+        <span class="pcard__chip" aria-hidden="true">예시 이미지</span>
       </div>
       <div class="pcard__info">
         <p class="pcard__eyebrow pre">예시</p>
-        <p class="pcard__name">스튜디오 결</p>
-        <p class="pcard__meta pre">@gyeol.example  ·  서울 마포구</p>
+        <p class="pcard__name">타투드앳 스튜디오</p>
+        <p class="pcard__meta pre">@tattooedat.example  ·  서울 마포구</p>
         <div class="pcard__genres"><span class="chip">파인라인</span><span class="chip">블랙워크</span><span class="chip">레터링</span></div>
         <p class="pcard__quote">“선 하나로 오래 남는 그림을 그려요.”</p>
         <div class="pcard__actions">
