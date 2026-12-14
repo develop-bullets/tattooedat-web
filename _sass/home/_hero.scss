@@ -25,7 +25,7 @@
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
-  padding: 16px 14px;
+  padding: 16px 12px;
   border-radius: 18px;
 }
 .seat--first { height: 196px; background: var(--grad-signature-v); box-shadow: 0 16px 20px rgba(217, 115, 64, 0.25); }
@@ -43,7 +43,13 @@
 .seat--empty .seat__name { font-size: 13px; font-weight: 600; color: var(--color-text-secondary); }
 .seat__note { font-size: 13px; line-height: 1.5; }
 // 이름 아래 보조 문장. 빈 카드는 text/secondary(바탕 대비 AA), 첫 카드는 진한 글자
-.seat__sub { font-size: 11px; line-height: 1.45; color: var(--color-text-secondary); }
+// 둘째 줄은 의미 단위(.ph)에서만 줄을 바꿉니다. 빈 두 카드의 "곧 소개됩니다"가 같은 높이에 오도록 줄 수만큼 자리를 같게 잡습니다.
+.seat__sub { --sub-lines: 2; font-size: 11px; line-height: 1.45; color: var(--color-text-secondary); word-break: keep-all; }
+.seat--empty .seat__sub { min-height: calc(var(--sub-lines) * 1.45em); }
+.seat__sub .ph { display: inline-block; white-space: nowrap; }
+// 좁은 폰에서는 "고객과 바로 / 이어지는 / 소개가 됩니다."로 세 줄이 되므로 빈 두 카드 모두 세 줄 자리를 잡습니다.
+@media (max-width: 407px) { .seat__sub { --sub-lines: 3; } }
+@media (max-width: 374px) { .seat { padding: 14px 10px; } .seat__sub { font-size: 10.5px; } }
 .seat--first .seat__sub { color: var(--color-text-on-accent); }
 .seats__caption { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
 
@@ -102,7 +108,7 @@
   .hero__actions .btn { width: 248px; }
   .seats { margin: 0; align-self: center; }
   .seats__row { gap: 16px; }
-  .seat { flex: none; width: 150px; padding: 24px 22px; border-radius: var(--radius-3xl); }
+  .seat { flex: none; width: 150px; padding: 24px 20px; border-radius: var(--radius-3xl); }
   .seat--first { height: 340px; box-shadow: 0 24px 30px rgba(217, 115, 64, 0.28); }
   .seat--empty:nth-child(2) { height: 308px; }
   .seat--empty:nth-child(3) { height: 276px; }
@@ -112,6 +118,7 @@
   .seat__name { font-size: 22px; letter-spacing: -0.44px; }
   .seat--empty .seat__name { font-size: 16px; }
   .seat__sub { font-size: 13px; line-height: 1.5; }
+  .seat--empty .seat__sub { min-height: calc(var(--sub-lines) * 1.5em); }
   .seats__caption { margin-top: 20px; font-size: 14px; }
   .glance { margin-top: 56px; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--radius-2xl); }
   .glance__cell { padding: 28px; gap: 8px; border: 0 !important; }
