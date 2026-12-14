@@ -19,7 +19,7 @@ join_endpoint: ""
 
 # 바닥글 "문의하기"에 쓸 공개 문의 이메일. 정해지면 적어 주세요.
 # 비워 두면 "문의하기"는 링크 없이 글자만 보입니다.
-contact_email: ""
+contact_email: "develop@bullets.co.kr"
 
 # jekyll-seo-tag 와 jekyll-sitemap 은 github-pages gem 안에 들어 있어서
 # 이 목록만으로 깃헙 페이지가 켜 줍니다. 따로 빌드 과정은 없습니다.
