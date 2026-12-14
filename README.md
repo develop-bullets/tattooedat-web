@@ -1,6 +1,6 @@
 # 타투드앳 (TattooedAt) 웹사이트
 
-tattooedat.com 의 정적 사이트입니다. 깃헙 페이지가 Jekyll 로 그대로 빌드합니다. 따로 서버는 없습니다.
+www.tattooedat.com 의 정적 사이트입니다. 깃헙 페이지가 Jekyll 로 그대로 빌드합니다. 따로 서버는 없습니다.
 
 ## 페이지
 
