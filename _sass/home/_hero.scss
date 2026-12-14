@@ -60,6 +60,10 @@
   .seat__sub { font-size: 13px; }
 }
 .seat--first .seat__sub { color: var(--color-text-on-accent); }
+// 카드 윗부분이 계단처럼 내려가는 만큼 "곧 소개됩니다"도 같이 내려가도록, 카드마다 아래 여백을 더 줍니다.
+// 둘째 카드: 셋째와의 높이 차. 첫 카드: 높이 차에서 첫 카드 내용이 더 큰 만큼(이름 글자 차 1.194배, PC는 두 줄 문장+간격 45px)을 뺀 값.
+.seat--first .seat__bottom { margin-bottom: 45.6px; }        // 48 - 2×1.194
+.seat--empty:nth-child(2) .seat__bottom { margin-bottom: 24px; }
 .seats__caption { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
 
 // 한눈에 보기
@@ -138,4 +142,12 @@
 }
 // 1024~1279는 카드 폭 150px이라 "한곳에서 보여 드립니다."가 한 줄에 들어가도록 좌우 여백 16px, 글자 12px
 @media (min-width: 1024px) and (max-width: 1279px) { .seat { padding-left: 16px; padding-right: 16px; } .seat__sub { font-size: 12px; } }
+@media (min-width: 1024px) {
+  .seat--first .seat__bottom { margin-bottom: 14.2px; }      // 64 - (4×1.194 + 45)
+  .seat--empty:nth-child(2) .seat__bottom { margin-bottom: 32px; }
+}
+@media (min-width: 1280px) {
+  .seat--first .seat__bottom { margin-bottom: 19.8px; }      // 72 - (6×1.194 + 45)
+  .seat--empty:nth-child(2) .seat__bottom { margin-bottom: 36px; }
+}
 @media (min-width: 1280px) { .seat { width: 176px; padding: 24px 22px; } .seat--first .seat__name { font-size: 22px; letter-spacing: -0.44px; } .seat--first { height: 372px; } .seat--empty:nth-child(2) { height: 336px; } .seat--empty:nth-child(3) { height: 300px; } }
