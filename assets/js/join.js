@@ -122,6 +122,21 @@
     });
   });
 
+  // ── 국가 "직접 입력"을 고르면 입력칸이 열리고 필수 ─────
+  var countryOn = function () { return form.elements.country.value === OTHER; };
+  var syncCountry = function () {
+    var on = countryOn();
+    var input = form.elements.country_other;
+    $("[data-country-other]", form).hidden = !on;
+    input.required = on;
+    input.disabled = !on;
+  };
+  syncCountry();
+  form.elements.country.addEventListener("change", function () {
+    syncCountry();
+    if (countryOn()) form.elements.country_other.focus();
+  });
+
   // ── 동의 "내용 보기" ─────────────────────────────────
   $$("button.consent__more", form).forEach(function (b) {
     b.addEventListener("click", function () {
@@ -141,6 +156,7 @@
     if (!val("artist_name")) e.artist_name = "empty";
     if (!val("intro")) e.intro = "empty";
     if (!val("country")) e.country = "empty";
+    else if (countryOn() && !val("country_other").replace(/\s+/g, " ").trim()) e.country_other = "empty";
     if (!val("city")) e.city = "empty";
     var ig = val("instagram").replace(/^@/, "");
     if (!ig) e.instagram = "empty";
@@ -190,7 +206,7 @@
 
   var render = function () {
     var e = check();
-    var names = ["applicant_type", "artist_name", "intro", "country", "city", "instagram", "channels", "channels_other", "booking_status", "kakao_link", "styles", "styles_other", "languages_other", "since_year", "contact_name", "email", "phone"];
+    var names = ["applicant_type", "artist_name", "intro", "country", "country_other", "city", "instagram", "channels", "channels_other", "booking_status", "kakao_link", "styles", "styles_other", "languages_other", "since_year", "contact_name", "email", "phone"];
     names.forEach(function (n) { showField(n, (attempted || touched[n]) && e[n]); });
     var consentBad = false;
     ["privacy", "photos", "terms", "age"].forEach(function (c) {
@@ -297,6 +313,10 @@
       if (!n || done[n]) return;
       if (!optionalOk && OPTIONAL.indexOf(n) !== -1) { done[n] = 1; return; }
       if (/_other$/.test(n)) { done[n] = 1; return; }
+      if (n === "country") {
+        data.append(n, countryOn() ? val("country_other").replace(/\s+/g, " ").slice(0, 40) : val("country"));
+        done[n] = 1; return;
+      }
       if (OTHER_FIELD[n]) { data.append(n, withOther(n).join(" · ")); done[n] = 1; return; }
       if (multi[n]) { data.append(n, checkedValues(n).join(" · ")); done[n] = 1; return; }
       if (el.type === "radio") { data.append(n, checkedValues(n)[0] || ""); done[n] = 1; return; }

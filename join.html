@@ -148,13 +148,16 @@ scripts:
                 <option>독일</option>
                 <option>프랑스</option>
                 <option>호주</option>
-                <option>그 밖의 나라</option>
+                <option>직접 입력</option>
               </select>
               <span class="f-suffix" aria-hidden="true">▾</span>
             </div>
             <p class="f-help" id="f-country-help" data-help=""></p>
           </div>
           {% include join/field.html id="f-city" name="city" label="도시" req=true placeholder="예: 서울 마포구, 도쿄 시부야" max=60 helper="고객이 지역으로 찾을 때 쓰입니다." err="활동하시는 도시를 적어 주세요." %}
+        </div>
+        <div class="f-sub" data-country-other hidden>
+          {% include join/field.html id="f-country-other" name="country_other" label="직접 입력한 국가" req=true placeholder="나라 이름을 적어 주세요. 예: 스페인, 멕시코" max=40 err="활동하시는 나라 이름을 적어 주세요." %}
         </div>
         {% include join/field.html id="f-studio" name="studio_name" label="샵 이름" placeholder="예: 스튜디오 결" max=60 %}
         {% include join/field.html id="f-address" name="studio_address" label="샵 상세 주소" placeholder="도로명 주소" max=120 helper="페이지의 샵 정보에 지도와 함께 보입니다." ac="street-address" %}
