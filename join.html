@@ -176,7 +176,10 @@ scripts:
         {% include join/field.html id="f-kakao" name="kakao_link" label="카카오톡 오픈채팅 링크" cond=true type="url" placeholder="open.kakao.com/…" max=200 helper="카카오톡을 고르면 꼭 적어 주세요." err="카카오톡을 고르셨다면 오픈채팅 링크를 적어 주세요." im="url" %}
         {% include join/field.html id="f-links" name="other_links" label="그 밖의 상담 링크" placeholder="이메일, 웹사이트 주소, 그 밖의 연락처" max=300 helper="고른 채널의 연락처나 링크를 적어 주세요." %}
         {% include join/field.html id="f-hours" name="hours" label="운영 시간" placeholder="예: 화–토 12:00–20:00 · 일·월 휴무" max=100 %}
-        {% include join/chips.html id="f-langs" name="languages" label="상담 가능 언어" kind="checkbox" options="한국어|영어|일본어|중국어|그 밖의 언어" checked="한국어" helper="해외 고객에게 상담 가능한 언어를 안내해 드립니다." %}
+        {% include join/chips.html id="f-langs" name="languages" label="상담 가능 언어" kind="checkbox" options="한국어|영어|일본어|중국어|직접 입력" checked="한국어" helper="해외 고객에게 상담 가능한 언어를 안내해 드립니다." %}
+        <div class="f-sub" data-other-for="languages" hidden>
+          {% include join/field.html id="f-langs-other" name="languages_other" label="직접 입력한 언어" req=true placeholder="예: 스페인어, 태국어" max=60 helper="여러 개는 쉼표로 나눠 적어 주세요." err="직접 입력할 언어를 적어 주세요." %}
+        </div>
       </section>
 
       <!-- 4. 작품과 경력 -->

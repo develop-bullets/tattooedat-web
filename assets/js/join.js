@@ -88,9 +88,9 @@
   };
   syncKakao();
 
-  // ── "직접 입력"을 고르면 입력칸이 열리고 필수 (주 장르, 상담 받는 곳) ─
+  // ── "직접 입력"을 고르면 입력칸이 열리고 필수 (주 장르, 상담 받는 곳, 상담 가능 언어) ─
   var OTHER = "직접 입력";
-  var OTHER_FIELD = { styles: "styles_other", channels: "channels_other" };
+  var OTHER_FIELD = { styles: "styles_other", channels: "channels_other", languages: "languages_other" };
   var otherOn = function (name) { return checkedValues(name).indexOf(OTHER) !== -1; };
   var syncOther = function (name) {
     var on = otherOn(name);
@@ -190,7 +190,7 @@
 
   var render = function () {
     var e = check();
-    var names = ["applicant_type", "artist_name", "intro", "country", "city", "instagram", "channels", "channels_other", "booking_status", "kakao_link", "styles", "styles_other", "since_year", "contact_name", "email", "phone"];
+    var names = ["applicant_type", "artist_name", "intro", "country", "city", "instagram", "channels", "channels_other", "booking_status", "kakao_link", "styles", "styles_other", "languages_other", "since_year", "contact_name", "email", "phone"];
     names.forEach(function (n) { showField(n, (attempted || touched[n]) && e[n]); });
     var consentBad = false;
     ["privacy", "photos", "terms", "age"].forEach(function (c) {
@@ -296,7 +296,7 @@
       var n = el.name;
       if (!n || done[n]) return;
       if (!optionalOk && OPTIONAL.indexOf(n) !== -1) { done[n] = 1; return; }
-      if (n === "styles_other" || n === "channels_other") { done[n] = 1; return; }
+      if (/_other$/.test(n)) { done[n] = 1; return; }
       if (OTHER_FIELD[n]) { data.append(n, withOther(n).join(" · ")); done[n] = 1; return; }
       if (multi[n]) { data.append(n, checkedValues(n).join(" · ")); done[n] = 1; return; }
       if (el.type === "radio") { data.append(n, checkedValues(n)[0] || ""); done[n] = 1; return; }
